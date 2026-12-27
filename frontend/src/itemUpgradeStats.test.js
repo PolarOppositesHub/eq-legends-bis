@@ -32,6 +32,12 @@ const SASH_LINES = [
   'Drops From: Lower Guk: a frenzied ghoul',
 ]
 
+test('Cloak of Flames at +11 uses the rank-11 haste and AC rules', () => {
+  const stats = itemStatsAtLevel(CLOAK, 11)
+  assert.equal(stats.Haste, 52)
+  assert.equal(stats.AC, 23)
+})
+
 test('Cloak of Flames tooltip and chips are 36 haste and AC 10 at +0', () => {
   const lines = scaleTooltipLines(CLOAK_LINES, 0)
   assert.deepEqual(lines, CLOAK_LINES)

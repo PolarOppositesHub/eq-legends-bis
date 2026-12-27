@@ -1,0 +1,16 @@
+{
+  "zone": "The Field of Bone",
+  "slug": "the-field-of-bone",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 1-15 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "1-15",
+    "sources": [
+      "https://eqlegendstools.com/zones/the-field-of-bone/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [],
+  "sources": [
+    "https://eqlegendstools.com/zones/the-field-of-bone/"
+  ]
+}

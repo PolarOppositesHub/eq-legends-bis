@@ -107,6 +107,10 @@ def main():
             shutil.rmtree(spell_icons_dst)
         shutil.copytree(spell_icons_src, spell_icons_dst)
         print('  spell-icons ->', spell_icons_dst, f'({sum(1 for _ in spell_icons_dst.glob("*.png"))} png)')
+    stances_json = ROOT / 'data' / 'stances_artes.json'
+    if stances_json.exists():
+        shutil.copy2(stances_json, RES / 'data' / 'stances_artes.json')
+        print('  stances_artes.json ->', RES / 'data' / 'stances_artes.json')
     buffs_json = ROOT / 'data' / 'spell_buffs.json'
     if buffs_json.exists():
         shutil.copy2(buffs_json, RES / 'data' / 'spell_buffs.json')

@@ -40,8 +40,9 @@ DEFAULT_TRIO = list(bx.DEFAULT_TRIO)
 # Prefer scoring PLANNER_SLOTS (includes ANY1/ANY2) over vendor build_planner list.
 PLANNER_SLOTS = list(sc.PLANNER_SLOTS)
 
-MAX_CHARACTER_LEVEL = 50
-DEFAULT_CHARACTER_LEVEL = 50
+MAX_CHARACTER_LEVEL = 55
+DEFAULT_CHARACTER_LEVEL = 55
+MAX_UPGRADE = 11
 # Prefer enhanced priority list (includes regen labels) while keeping vendor keys.
 PRIORITY_STATS = list(sc.PRIORITY_STATS)
 PRIORITY_LABELS = list(sc.PRIORITY_LABELS)
@@ -98,9 +99,9 @@ def apply_worn_haste(stats: dict, s0: dict | None, level: int, s10: dict | None 
     if k0 is None and k10 is None:
         return stats
     key = k0 or k10
-    level = max(0, min(10, int(level)))
+    level = max(0, min(MAX_UPGRADE, int(level)))
     if (
-        level >= 10
+        level == 10
         and b0 is not None
         and b10 is not None
         and abs(b0 - b10) > 1e-6
@@ -115,17 +116,20 @@ def apply_worn_haste(stats: dict, s0: dict | None, level: int, s10: dict | None 
 
 
 def scale_slider_stats(stats0: dict, level: int) -> dict:
-    """Stats for +0…+10 sliders (Item Search / Quest Hub rewards)."""
+    """Stats for +0…+11 sliders (Item Search / Quest Hub rewards)."""
     return scale_stats_to_level(stats0, level)
 
 
-def scale_stats_to_level(stats0: dict, level: int) -> dict:
-    """Scale +0 stats to upgrade level 0..10. DLY/FIRE_DMG/COLD_DMG do not scale.
+def scale_stats_to_level(stats0: dict, level: int, item_name: str = "") -> dict:
+    """Scale +0 stats to upgrade level 0..11. DLY/FIRE_DMG/COLD_DMG do not scale.
 
-    Worn haste follows eqlegendstools: tooltip base + integer level.
-    Scoring uses the same rule (default +10, one point per tier).
+    Worn haste follows eqlegendstools: tooltip base + integer level through +10.
+    At +11 the published rank-11 rules apply, including haste base + 16.
     """
-    level = max(0, min(10, int(level)))
+    level = max(0, min(MAX_UPGRADE, int(level)))
+    if level >= 11:
+        from .upgrade_scale import apply_rank11
+        return apply_rank11(stats0 or {}, item_name)
     out: dict[str, Any] = {}
     for k, v in (stats0 or {}).items():
         if k == "DMG":
@@ -192,6 +196,8 @@ def _public_item(item: dict, level: int = 10) -> dict:
     s0 = dict(item.get("stats_plus0") or {})
     s10_raw = item.get("stats_plus10") or {}
     s_lvl = scale_stats_to_level(s0, level) if level != 10 else dict(s10_raw or scale_stats_to_level(s0, 10))
+    if level >= 11:
+        s_lvl = scale_stats_to_level(s0, level, str(item.get("name") or ""))
     if level == 0:
         s_lvl = dict(s0)
         # ensure numeric
@@ -382,7 +388,7 @@ def item_score_upgrade(item: dict | None, upgrade: int) -> int:
     if raw is None or raw == "":
         return upgrade
     try:
-        return max(0, min(10, int(raw)))
+        return max(0, min(MAX_UPGRADE, int(raw)))
     except (TypeError, ValueError):
         return upgrade
 
@@ -404,7 +410,7 @@ def _owned_entry_count(entry: dict) -> int:
 def _apply_owned_upgrade_view(item: dict, level: int) -> dict:
     """Score this copy at its +N using the existing scale and haste rules."""
     clone = copy.deepcopy(item)
-    level = max(0, min(10, int(level)))
+    level = max(0, min(MAX_UPGRADE, int(level)))
     s0 = dict(clone.get("stats_plus0") or {})
     catalog10 = dict(clone.get("stats_plus10") or {})
     clone["_catalog_stats_plus10"] = catalog10
@@ -450,7 +456,7 @@ def restrict_pool_to_owned(
             level = None
         else:
             try:
-                level = max(0, min(10, int(raw)))
+                level = max(0, min(MAX_UPGRADE, int(raw)))
             except (TypeError, ValueError):
                 level = None
         count = _owned_entry_count(entry)
@@ -459,7 +465,7 @@ def restrict_pool_to_owned(
         iid = item_id_text(entry.get("id") if entry.get("id") not in (None, "") else entry.get("itemID") or entry.get("item_id"))
         if iid:
             _bump(by_id, iid, level, count)
-    fallback = max(0, min(10, int(fallback_upgrade)))
+    fallback = max(0, min(MAX_UPGRADE, int(fallback_upgrade)))
     out: list[dict] = []
     for item in pool:
         key = _owned_name_key(str(item.get("name") or ""))
@@ -528,7 +534,7 @@ def recommend_bis(
     alts: int = 5,
     upgrade: int = 10,
     prefer_ranged_damage: bool = True,
-    character_level: int = 50,
+    character_level: int = 55,
     primary_stats: list[str] | None = None,
     secondary_stats: list[str] | None = None,
     tertiary_stats: list[str] | None = None,
@@ -543,7 +549,7 @@ def recommend_bis(
     pair vs best 2H under eqlwiki Game_Mechanics working Legends expected-damage
     model (not raw ratio alone). Otherwise: ratio-only ranking at `upgrade`.
     """
-    upgrade = max(0, min(10, int(upgrade)))
+    upgrade = max(0, min(MAX_UPGRADE, int(upgrade)))
     character_level = max(1, min(MAX_CHARACTER_LEVEL, int(character_level or DEFAULT_CHARACTER_LEVEL)))
     mode_n = sc.normalize_mode(mode)
     # Accept label or key
@@ -1001,7 +1007,7 @@ def items_for_slot(
     """
     slot_u = (slot or "").upper()
     pool = build_pool_for_classes(classes, mode="any")
-    upgrade = max(0, min(10, int(upgrade)))
+    upgrade = max(0, min(MAX_UPGRADE, int(upgrade)))
     qn = (q or "").strip().lower()
     out = []
     for item in pool:
@@ -1073,11 +1079,11 @@ def simulate(
 
     ``slot_upgrades`` optionally overrides ``upgrade`` per planner slot (0..10).
     """
-    upgrade = max(0, min(10, int(upgrade)))
+    upgrade = max(0, min(MAX_UPGRADE, int(upgrade)))
     slot_upg: dict[str, int] = {}
     for k, v in (slot_upgrades or {}).items():
         try:
-            slot_upg[str(k).upper()] = max(0, min(10, int(v)))
+            slot_upg[str(k).upper()] = max(0, min(MAX_UPGRADE, int(v)))
         except (TypeError, ValueError):
             continue
     cleaned = [c for c in classes if c in ALL_CLASSES]
@@ -1350,7 +1356,7 @@ def meta_payload() -> dict:
         "data_root": str(DECODED),
         "summary_counts": summary.get("counts") or {},
         "catalog_weapons": len(catalog.get("weapons") or []),
-        "upgrade_levels": list(range(0, 11)),
+        "upgrade_levels": list(range(0, MAX_UPGRADE + 1)),
         "character_levels": list(range(1, MAX_CHARACTER_LEVEL + 1)),
         "prefer_ranged_damage_default": True,
         "version": __version__,

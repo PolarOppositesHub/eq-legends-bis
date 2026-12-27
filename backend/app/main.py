@@ -1,6 +1,7 @@
 """EQ Legends BiS + build-sim FastAPI - engine-backed, UI-compatible."""
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -53,7 +54,7 @@ class BisRequest(BaseModel):
     upgrade: int = 10
     usable_by: str = "any"  # weapons/gear: any selected class (union)
     prefer_ranged_damage: bool = True
-    character_level: int = 50
+    character_level: int = 55
     # When set, BiS is re-ranked from these owned names. upgrade is the copy's +N, or null.
     owned_items: list[dict[str, Any]] | None = None
 
@@ -64,7 +65,7 @@ class SimulateRequest(BaseModel):
     upgrade: int = 10
     # Per-slot enchant overrides (0..10). Missing slots use ``upgrade``.
     slot_upgrades: dict[str, int] = Field(default_factory=dict)
-    character_level: int | None = 50
+    character_level: int | None = 55
     equipment: dict[str, Any] = Field(default_factory=dict)
     slots: dict[str, Any] | None = None
     equipped: dict[str, Any] | None = None
@@ -87,7 +88,7 @@ class UpgradeSuggestRequest(BaseModel):
     equipment: dict[str, Any] = Field(default_factory=dict)
     upgrade: int = 10
     slot_upgrades: dict[str, int] = Field(default_factory=dict)
-    character_level: int = 50
+    character_level: int = 55
     prefer_ranged_damage: bool = True
     inventory_text: str | None = None
     mode: str = "ai"
@@ -166,7 +167,7 @@ def get_classes():
         "races": m["races"],
         "class_roles": m.get("class_roles"),
         "upgrade_levels": m["upgrade_levels"],
-        "character_levels": m.get("character_levels") or list(range(1, 51)),
+        "character_levels": m.get("character_levels") or list(range(1, 56)),
         "prefer_ranged_damage_default": m.get("prefer_ranged_damage_default", True),
         "catalog_weapons": m["catalog_weapons"],
         "version": m.get("version") or __version__,
@@ -185,7 +186,7 @@ def post_bis(body: BisRequest):
     if not classes:
         raise HTTPException(400, "Select at least one class (up to 3)")
     try:
-        level = max(1, min(50, int(body.character_level or 50)))
+        level = max(1, min(55, int(body.character_level or 55)))
         return engine.recommend_bis(
             classes,
             mode=body.mode,
@@ -235,7 +236,7 @@ def api_item_search(
     usable_class: Optional[str] = Query(default=None),
     usable_classes: Optional[str] = Query(default=None),
     usable_match: Optional[str] = Query(default=None),
-    compare_level: int = Query(default=0, ge=0, le=10),
+    compare_level: int = Query(default=0, ge=0, le=11),
     stat: Optional[str] = Query(default=None),
     stat_min: Optional[float] = Query(default=None),
     ratio_min: Optional[float] = Query(default=None),
@@ -338,7 +339,7 @@ def get_items(
     usable_by: str = Query(default="any"),
     prefer_ranged: Optional[bool] = Query(default=True),
     prefer_ranged_damage: Optional[bool] = Query(default=None),
-    character_level: int = Query(default=50, ge=1, le=50),
+    character_level: int = Query(default=55, ge=1, le=55),
     include_loadout: bool = Query(default=False),
 ):
     cls_list: list[str] = []
@@ -386,7 +387,7 @@ def get_items(
         alts=min(8, limit),
         upgrade=upgrade,
         prefer_ranged_damage=bool(prefer),
-        character_level=character_level or 50,
+        character_level=character_level or 55,
     )
     by_slot: dict[str, list] = {}
     for row in bis["slots"]:
@@ -427,13 +428,13 @@ def post_simulate(body: SimulateRequest):
         raise HTTPException(400, "Select at least one class (up to 3)")
     equipment = _equipment_map(body)
     try:
-        level = None if body.character_level is None else max(1, min(50, int(body.character_level)))
+        level = None if body.character_level is None else max(1, min(55, int(body.character_level)))
         return engine.simulate(
             classes,
             body.race,
             equipment,
             upgrade=body.upgrade,
-            character_level=level if level is not None else 50,
+            character_level=level if level is not None else 55,
             cast_buffs=body.cast_buffs or "off",
             active_buff_ids=list(body.active_buff_ids or []),
             assume_max_aas=bool(body.assume_max_aas),
@@ -446,7 +447,7 @@ def post_simulate(body: SimulateRequest):
 @app.get("/api/spell-buffs")
 def api_spell_buffs(
     classes: Optional[list[str]] = Query(default=None),
-    character_level: int = Query(default=50, ge=1, le=50),
+    character_level: int = Query(default=55, ge=1, le=55),
 ):
     """Buff catalog filtered to selected trio classes at character_level."""
     from . import spell_buffs as sb
@@ -464,6 +465,21 @@ def api_spell_buffs(
         character_level=character_level,
     )
 
+
+
+@app.get("/api/stances")
+def api_stances():
+    """Sourced Kunark stances, invocations, and Artes. Not a combat score."""
+    from .paths import APP_ROOT
+    candidates = [
+        APP_ROOT / "data" / "stances_artes.json",
+        APP_ROOT / "resources" / "data" / "stances_artes.json",
+        APP_ROOT / "desktop" / "resources" / "data" / "stances_artes.json",
+    ]
+    for path in candidates:
+        if path.is_file():
+            return json.loads(path.read_text(encoding="utf-8"))
+    return {"artes": [], "kunark_stances": [], "kunark_invocations": [], "note": "Stance data is not packaged."}
 
 
 @app.get("/api/zones")
@@ -577,12 +593,12 @@ def api_upgrade_suggestions(body: UpgradeSuggestRequest):
         except ValueError as e:
             raise HTTPException(400, str(e)) from e
         equipment = {**equipment, **(parsed.get("equipment") or {})}
-    level = max(1, min(50, int(body.character_level or 50)))
+    level = max(1, min(55, int(body.character_level or 55)))
     try:
         out = inventory_mod.suggest_upgrades(
             classes,
             equipment,
-            upgrade=max(0, min(10, int(body.upgrade))),
+            upgrade=max(0, min(11, int(body.upgrade))),
             slot_upgrades=dict(body.slot_upgrades or {}),
             character_level=level,
             prefer_ranged_damage=bool(body.prefer_ranged_damage),
@@ -699,7 +715,7 @@ class QuestDetailRequest(BaseModel):
     # Imported inventory rows or names for ownership check against components.
     inventory_items: list[Any] = Field(default_factory=list)
     # Enchant level for reward item stats (+0..+10). Full stats_by_upgrade is also returned.
-    upgrade: int = Field(default=0, ge=0, le=10)
+    upgrade: int = Field(default=0, ge=0, le=11)
 
 
 @app.post("/api/quest-detail")

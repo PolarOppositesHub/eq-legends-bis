@@ -48,7 +48,10 @@ def _fallback_scale(base, level: int):
 
 
 def scale_stats(stats0: dict, level: int) -> dict:
-    level = max(0, min(10, int(level)))
+    level = max(0, min(11, int(level)))
+    if level >= 11:
+        from .engine import scale_stats_to_level
+        return scale_stats_to_level(stats0, level)
     if level == 0:
         return {k: num(v) for k, v in (stats0 or {}).items()}
     out = {}
@@ -82,7 +85,7 @@ def simulate_loadout(
     upgrade: int = 10,
 ) -> dict:
     """Sum gear (+ race bases). Only highest worn haste counts; warn on multiples."""
-    upgrade = max(0, min(10, int(upgrade)))
+    upgrade = max(0, min(11, int(upgrade)))
 
     bases = race_bases(race)
     totals = {k: float(bases.get(k, 0) or 0) for k in TOTAL_KEYS}
@@ -106,8 +109,10 @@ def simulate_loadout(
             s0 = dict(raw["item"].get("stats_plus0") or {})
             s10 = dict(raw["item"].get("stats_plus10") or {})
 
-        if upgrade >= 10 and s10:
+        if upgrade == 10 and s10:
             stats = dict(s10)
+        elif upgrade >= 11 and s0:
+            stats = scale_stats(s0, upgrade)
         elif upgrade == 0 and s0:
             stats = {k: num(v) for k, v in s0.items()}
         elif s0:
@@ -128,7 +133,7 @@ def simulate_loadout(
         if k0 or k10:
             key = k0 or k10
             if (
-                upgrade >= 10
+                upgrade == 10
                 and b0 is not None
                 and b10 is not None
                 and abs(b0 - b10) > 1e-6
@@ -148,7 +153,7 @@ def simulate_loadout(
             if h <= 0:
                 h = num(stats.get("Haste"))
 
-        ratio = raw.get("ratio_plus10") if upgrade >= 10 else raw.get("ratio_plus0")
+        ratio = raw.get("ratio_plus10") if upgrade == 10 else raw.get("ratio_plus0")
         if ratio is None:
             ratio = raw.get("ratio10") if upgrade >= 10 else raw.get("ratio0")
         dmg = num(stats.get("DMG"))
@@ -175,6 +180,12 @@ def simulate_loadout(
             if k == "Haste":
                 continue
             totals[k] = totals.get(k, 0) + num(stats.get(k))
+        heroic = stats.get("heroic") if isinstance(stats.get("heroic"), dict) else {}
+        for k, v in heroic.items():
+            if str(k).lower() == "haste":
+                continue
+            if k in TOTAL_KEYS:
+                totals[k] = totals.get(k, 0) + num(v)
 
     warnings: list[str] = []
     applied_haste = 0.0

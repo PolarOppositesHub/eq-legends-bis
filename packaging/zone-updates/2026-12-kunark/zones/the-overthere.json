@@ -1,0 +1,29 @@
+{
+  "zone": "The Overthere",
+  "slug": "the-overthere",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 14-39 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "14-39",
+    "sources": [
+      "https://eqlegendstools.com/zones/the-overthere/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "a Sarnak enthusiast",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Sarnak enthusiast, A sarnak partisan",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/the-overthere/"
+  ]
+}

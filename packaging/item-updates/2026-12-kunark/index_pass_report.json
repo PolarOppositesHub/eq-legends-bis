@@ -1,0 +1,35 @@
+{
+  "index_slugs": 1532,
+  "requested_new": 1129,
+  "added_or_replaced": 108,
+  "items_total": 514,
+  "failed": [
+    {
+      "slug": "focus-effects",
+      "status": 200,
+      "reason": "no tooltip"
+    },
+    {
+      "slug": "worn-effects",
+      "status": 200,
+      "reason": "no tooltip"
+    },
+    {
+      "slug": "clickies",
+      "status": 200,
+      "reason": "no tooltip"
+    },
+    {
+      "slug": "handmaidens-wristwraps",
+      "status": 404
+    },
+    {
+      "slug": "claw-of-the-savage-spirit-claw-1",
+      "status": 404
+    },
+    {
+      "slug": "claw-of-the-savage-spirit-claw-2",
+      "status": 404
+    }
+  ]
+}

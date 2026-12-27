@@ -1,0 +1,47 @@
+{
+  "zone": "Lake of Ill Omen",
+  "slug": "lake-of-ill-omen",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 1-28 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "1-28",
+    "sources": [
+      "https://eqlegendstools.com/zones/lake-of-ill-omen/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Chancellor of Di`Zok",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Faydedar",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Sarnak adherant, a Sarnak gem oracle, a Sarnak revealer, a Sarnak revenant",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Sarnak adherant, a Sarnak revealer, a Sarnak revenant",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "pond sturgeon",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/lake-of-ill-omen/"
+  ]
+}

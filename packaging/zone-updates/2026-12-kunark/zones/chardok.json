@@ -1,0 +1,395 @@
+{
+  "zone": "Chardok",
+  "slug": "chardok",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 44-60 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "44-60",
+    "sources": [
+      "https://eqlegendstools.com/zones/chardok/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "A Alchemist`s Acolyte",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "A Dizok Sergeant, a Scarred Overseer, Watch Sergeant Riz`oul, a sarnak janissary, An Apprentice Herbalist, A Di`Zok Partisan, A Di`zok Recruit, A Veteran Overseer, Battle Master Ska`tu",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "An Alchemist`s Acolyte",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "An Iksar Trustee",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Arch Inspector Nibi`zi",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Battle Master Ska`tu",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Captain Di'ouz",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Captain Di`ouz",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Captain Diouz",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Deathfang",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Di'Zok Cryptmaster",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Di`Zok Royal Guard",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Di`Zok elite guard",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Drill Master Dih`roul",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Foreman Ku`lul",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Foreman Mirt'akk's",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Foreman Mirt'akk, a Di`Zok Cryptmaster, a Di`Zok Legionnaire, a Di`zok Underling, a Reanimated Berserker, a Reanimated Partisan, a Reanimated Champion, Overseer Dal`guur, Kennel Master Al`ele",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Foreman Mirt`akk",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Grand Herbalist Mak`ha",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Grand Lorekeeper Kino Shai`din",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Grave Master Zo`lun",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Guard Captain",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Interrogator Gi`mok",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Kennel Master Al`ele",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Korocust",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Korocust, a Security Advisor",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Korucust's Courier",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Korucust`s Courier",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Loremaster Piza`tak",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Observer Aq`touz",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Overking",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Overking Bathezid",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Overking Bathezid, a sarnak aruspex, an apprentice kennelmaster, A Di`zok Channeler, A Di`zok Evoker, A Di`zok Invoker, A Di`Zok Partisan, A Di`zok Revealer, Overseer Dal`guur",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Overseer Dal`guur",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Prince Selrach Di'Zok",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Prince Selrach Di'zok",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Queen Velazul Di`zok",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Sarnak Collective Auditor",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "The Bridge Keeper",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Underboss Myli'ki",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Underboss Myli`ki",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Watch Captain Hir'roul",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Watch Captain Hir`roul",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Watch Sergeant Riz`oul",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Alchemist`s Acolyte",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Chokidai Fleshripper",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Chokidai Fleshripper, a Chokidai Growler, a Chokidai Sniffer, a Chokidai Whelp, A Chokidai Rootdigger, A Chokidai Tearer",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Chokidai Fleshripper, a chokidai mangler, a Chokidai Rootdigger, a Chokidai Wardog, A Chokidai Growler, A Chokidai Watchdog",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Di`Zok Cryptmaster",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Di`Zok Cryptmaster, a Di`Zok Legionnaire, Watch Sergeant Riz`oul, a sarnak janissary, A Di`zok Underling, Kennel Master Al`ele, A Di'zok Revealer, A Dizok Sergeant, A Di`Zok Partisan, A Sarnak Accoucheur, A Shai`din Hemlock, A Veteran Overseer, Battle Master Ska`tu, Judicator of Di`zok",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Di`Zok Cryptmaster, a Di`Zok Legionnaire, a Scarred Overseer, Overseer Dal`guur, Arch Inspector Nibi`zi, A Di`zok Channeler, A Di`zok Evoker, A Di`zok Invoker, A Di`zok Recruit, A Di`zok Revealer, A sarnak caedosaur, A Veteran Overseer",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Di`Zok Dragoon, a Di`Zok Legionnaire, A Di`zok Recruit, a Di`zok Underling, A Di`Zok Partisan, A Royal Library Guard, a Treasury Guard, A Di`zok Channeler, A Di`zok Evoker, A Di`zok Invoker, A Di`zok Revealer, A Veteran Overseer, Kennel Master Al`ele, Sarnak Collective Auditor",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Di`zok Herbalist, a Sarnak Herb Collector, a goblin herbcollector, an Apprentice Herbalist",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Di`zok Invoker, a Di`zok Librarian, a Di`zok Soldier, a Shai`din Soldier, Arch Inspector Nibi`zi, A Di`zok Channeler, A Di`zok Evoker, A Di`zok Revealer, A Veteran Overseer",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Di`zok Recruit, A Di`Zok Legionnaire, A Di`Zok Partisan, A Di`zok Underling, A sarnak caedosaur, A Veteran Overseer, Battle Master Ska`tu, Korucust`s Courier",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Reanimated Berserker, a Reanimated Conscript, A Reanimated Dragoon, a Reanimated Partisan, a Tortured Iksar Miner, an Enslaved Iksar Miner, an iksar collaborator",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Security Advisor",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Wizened Herb Collector",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a chardoki golem, A Lesser Guardian",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a chardoki golem, a crystal shard golem, an Ancient Guardian, an imperial construct, Ancient Guardian, A Di`zok Guardian, A Greater Guardian, A Lesser Guardian",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a chokidai mangler, a Di`Zok Cryptmaster, a Di`Zok Legionnaire, a Di`zok Soldier, a Di`zok Underling, a Sarnak pitboss, a Sarnak Whipcracker, A Veteran Drillmaster, a Veteran Overseer, Overseer Dal`guur, A Di`zok Channeler, A Di`zok Evoker, A Di`zok Invoker, A Di`Zok Partisan, A Di`zok Revealer, Watch Sergeant Riz`oul",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "an Imperial Defender",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "crystal shard golem",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/chardok/"
+  ]
+}

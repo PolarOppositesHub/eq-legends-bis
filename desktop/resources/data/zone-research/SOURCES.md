@@ -79,3 +79,16 @@
 ## Gaps
 - No map images found (eqlwiki map section is a placeholder). Nektropos Undercroft not cataloged. Lake Nerius trash/level detail thin. Spawn coords missing for most castle named. Quest-only items (sister robes, Chef's Surprise, Fractured Malice, Remnant of the Betrayer) not in items.csv.
 - Weapon ratios: dmg10 = floor(DMG*2), DLY unchanged (eqlegendstools formula); ratio0 values match tools page.
+
+# Sources — Rulers of Kunark zones (fetched 2026-12-27)
+
+- https://eqlwiki.com/Zones
+- https://eqlwiki.com/Recommended_Levels_and_ZEM_List
+- https://eqlegendstools.com/zones/
+- Zone pages under https://eqlegendstools.com/zones/<slug>/
+- Item drop lines from https://eqlegendstools.com/items/<slug>/
+
+## Gaps
+- Sources list 25 Kunark zones, not 27.
+- Mob levels and spawn locations are unknown.
+- Several outdoor zone pages say details are still being collected and list few items.

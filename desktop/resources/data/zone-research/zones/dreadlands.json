@@ -1,0 +1,23 @@
+{
+  "zone": "Dreadlands",
+  "slug": "dreadlands",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 32-40 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "32-40",
+    "sources": [
+      "https://eqlegendstools.com/zones/dreadlands/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Mountain Giant Brae",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/dreadlands/"
+  ]
+}

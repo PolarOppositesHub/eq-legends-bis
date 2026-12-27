@@ -1,0 +1,16 @@
+{
+  "zone": "Mines of Nurga",
+  "slug": "mines-of-nurga",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 28-35 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "28-35",
+    "sources": [
+      "https://eqlegendstools.com/zones/mines-of-nurga/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [],
+  "sources": [
+    "https://eqlegendstools.com/zones/mines-of-nurga/"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "zone": "Firiona Vie",
+  "slug": "firiona-vie",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 25-35 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "25-35",
+    "sources": [
+      "https://eqlegendstools.com/zones/tomars-terrorfields/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [],
+  "sources": [
+    "https://eqlegendstools.com/zones/tomars-terrorfields/"
+  ]
+}

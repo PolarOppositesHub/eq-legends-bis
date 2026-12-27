@@ -21,16 +21,17 @@ def any_dual_wield_class(classes: list[str]) -> bool:
     return any(c in DUAL_WIELD_CLASSES for c in classes)
 
 
-MAX_CHARACTER_LEVEL = 50
+MAX_CHARACTER_LEVEL = 55
 
 
 def estimate_dw_skill(character_level: int) -> int:
     """No verified per-class skill table in decoded data.
 
-    High-skill default: skill≈min(252, level*252/50) so L50 ≈ 252 (EQ Legends cap).
+    High-skill default stays the level-50 working model: skill≈min(252, level*252/50).
+    A skill cap above 252 for levels 51–55 is unverified, so the estimate stays at 252.
     """
     lv = max(1, min(MAX_CHARACTER_LEVEL, int(character_level)))
-    return min(252, int(lv * 252 / MAX_CHARACTER_LEVEL))
+    return min(252, int(lv * 252 / 50))
 
 
 def dual_wield_chance(character_level: int, skill: int | None = None) -> float:
@@ -155,7 +156,7 @@ def evaluate_dw_vs_2h(
         if raw is None or raw == "":
             return upgrade
         try:
-            return max(0, min(10, int(raw)))
+            return max(0, min(11, int(raw)))
         except (TypeError, ValueError):
             return upgrade
 

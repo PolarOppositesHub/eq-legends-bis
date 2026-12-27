@@ -30,12 +30,13 @@
         "Loam Encrusted Sash",
         "Pyrosilk Sash",
         "Sash of Ferocity",
+        "Sash of the Dragonborn",
         "Thaumaturgist's Sash"
       ],
       "offset": 0,
       "query": "sash",
       "slot": "WAIST",
-      "total": 7
+      "total": 8
     },
     {
       "limit": 8,
@@ -45,14 +46,14 @@
         "Back Straps of Mastery",
         "Bracelet of Clarification",
         "Brewer's Mesh Cloak",
-        "Cloak of Flames",
-        "Cloak of Leaves",
-        "Cloak of Scales"
+        "Burynai Hide Cloak",
+        "Cape of the Battle Captain",
+        "Cloak of Flames"
       ],
       "offset": 0,
       "query": "",
       "slot": "BACK",
-      "total": 29
+      "total": 38
     }
   ]
 }

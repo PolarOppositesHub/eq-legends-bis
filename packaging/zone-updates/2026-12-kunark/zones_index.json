@@ -1,0 +1,258 @@
+{
+  "batches": "update_2026-12_kunark",
+  "generated": "2026-12-27",
+  "zone_file_count": 25,
+  "note": "25 Kunark zones from eqlwiki Zones and eqlegendstools. A 27-zone count was not found in those sources. Mob levels are unknown.",
+  "zones": [
+    {
+      "zone": "The Field of Bone",
+      "slug": "the-field-of-bone",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/the-field-of-bone.json",
+      "status": "partial",
+      "mobs_total": 0,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "1-15"
+    },
+    {
+      "zone": "Swamp of No Hope",
+      "slug": "swamp-of-no-hope",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/swamp-of-no-hope.json",
+      "status": "partial",
+      "mobs_total": 4,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "1-21"
+    },
+    {
+      "zone": "Lake of Ill Omen",
+      "slug": "lake-of-ill-omen",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/lake-of-ill-omen.json",
+      "status": "partial",
+      "mobs_total": 5,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "1-28"
+    },
+    {
+      "zone": "Kurn's Tower",
+      "slug": "kurns-tower",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/kurns-tower.json",
+      "status": "partial",
+      "mobs_total": 6,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "7-18"
+    },
+    {
+      "zone": "The Overthere",
+      "slug": "the-overthere",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/the-overthere.json",
+      "status": "partial",
+      "mobs_total": 2,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "14-39"
+    },
+    {
+      "zone": "Timorous Deep",
+      "slug": "timorous-deep",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/timorous-deep.json",
+      "status": "partial",
+      "mobs_total": 1,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "17-42"
+    },
+    {
+      "zone": "Warsliks Woods",
+      "slug": "warsliks-woods",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/warsliks-woods.json",
+      "status": "partial",
+      "mobs_total": 1,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "20-26"
+    },
+    {
+      "zone": "Firiona Vie",
+      "slug": "firiona-vie",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/firiona-vie.json",
+      "status": "partial",
+      "mobs_total": 0,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "25-35"
+    },
+    {
+      "zone": "Crypt of Dalnir",
+      "slug": "crypt-of-dalnir",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/crypt-of-dalnir.json",
+      "status": "partial",
+      "mobs_total": 5,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "26-33"
+    },
+    {
+      "zone": "Frontier Mountains",
+      "slug": "frontier-mountains",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/frontier-mountains.json",
+      "status": "partial",
+      "mobs_total": 2,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "27-33"
+    },
+    {
+      "zone": "Mines of Nurga",
+      "slug": "mines-of-nurga",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/mines-of-nurga.json",
+      "status": "partial",
+      "mobs_total": 0,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "28-35"
+    },
+    {
+      "zone": "Kaesora",
+      "slug": "kaesora",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/kaesora.json",
+      "status": "partial",
+      "mobs_total": 6,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "30-36"
+    },
+    {
+      "zone": "Temple of Droga",
+      "slug": "temple-of-droga",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/temple-of-droga.json",
+      "status": "partial",
+      "mobs_total": 6,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "30-37"
+    },
+    {
+      "zone": "The Emerald Jungle",
+      "slug": "the-emerald-jungle",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/the-emerald-jungle.json",
+      "status": "partial",
+      "mobs_total": 0,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "32-39"
+    },
+    {
+      "zone": "Dreadlands",
+      "slug": "dreadlands",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/dreadlands.json",
+      "status": "partial",
+      "mobs_total": 1,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "32-40"
+    },
+    {
+      "zone": "Trakanon's Teeth",
+      "slug": "trakanons-teeth",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/trakanons-teeth.json",
+      "status": "partial",
+      "mobs_total": 2,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "32-41"
+    },
+    {
+      "zone": "Burning Woods",
+      "slug": "burning-woods",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/burning-woods.json",
+      "status": "partial",
+      "mobs_total": 5,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "37-46"
+    },
+    {
+      "zone": "City of Mist",
+      "slug": "city-of-mist",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/city-of-mist.json",
+      "status": "partial",
+      "mobs_total": 10,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "37-48"
+    },
+    {
+      "zone": "Karnor's Castle",
+      "slug": "karnors-castle",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/karnors-castle.json",
+      "status": "partial",
+      "mobs_total": 37,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "41-51"
+    },
+    {
+      "zone": "Charasis",
+      "slug": "charasis",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/charasis.json",
+      "status": "partial",
+      "mobs_total": 21,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "42-52"
+    },
+    {
+      "zone": "Skyfire Mountains",
+      "slug": "skyfire-mountains",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/skyfire-mountains.json",
+      "status": "partial",
+      "mobs_total": 2,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "43-51"
+    },
+    {
+      "zone": "Chardok",
+      "slug": "chardok",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/chardok.json",
+      "status": "partial",
+      "mobs_total": 63,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "44-60"
+    },
+    {
+      "zone": "Sebilis",
+      "slug": "sebilis",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/sebilis.json",
+      "status": "partial",
+      "mobs_total": 57,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "47-60"
+    },
+    {
+      "zone": "Veeshan's Peak",
+      "slug": "veeshans-peak",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/veeshans-peak.json",
+      "status": "partial",
+      "mobs_total": 7,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "50+"
+    },
+    {
+      "zone": "Cabilis",
+      "slug": "cabilis",
+      "path": "packaging/zone-updates/2026-12-kunark/zones/cabilis.json",
+      "status": "partial",
+      "mobs_total": 0,
+      "mobs_with_level": 0,
+      "mobs_with_spawn": 0,
+      "level_requirement": "City"
+    }
+  ]
+}

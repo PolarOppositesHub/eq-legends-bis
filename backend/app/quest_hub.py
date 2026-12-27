@@ -215,7 +215,7 @@ def rewards_for_quest(name: str, *, upgrade: int = 0) -> list[dict[str, Any]]:
     from . import item_catalog as ic
     from .engine import ratio_at_level, scale_slider_stats
 
-    upgrade = max(0, min(10, int(upgrade)))
+    upgrade = max(0, min(11, int(upgrade)))
     out: list[dict[str, Any]] = []
     for iname in reward_item_names_for_quest(name):
         it = ic.get_item_by_name(iname)
@@ -459,7 +459,7 @@ def quest_detail(
         "imported": bool(inventory_items),
     }
 
-    upgrade_n = max(0, min(10, int(upgrade)))
+    upgrade_n = max(0, min(11, int(upgrade)))
     rewards = rewards_for_quest(name, upgrade=upgrade_n)
     enriched["rewards"] = rewards
     enriched["reward_upgrade"] = upgrade_n

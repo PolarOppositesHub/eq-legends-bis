@@ -1,28 +1,16 @@
 {
   "zone": "Firiona Vie",
   "slug": "firiona-vie",
-  "aliases": [],
   "overview": {
-    "brief": "The land of Firiona Vie, named after a High Elf princess, is a very wild forest, and also happens to be the site of a beachhead established long ago by the elves of Faydwer. After being long-abandoned, the elves are now returning to this land to rebuild their fortress.",
-    "level_requirement": null,
-    "access_keys": [],
-    "walkthrough_urls": [
-      {
-        "title": "eqlwiki",
-        "url": "https://eqlwiki.com/Firiona_Vie",
-        "preferred": true
-      }
-    ],
-    "map_urls": [],
+    "brief": "Rulers of Kunark zone. Recommended levels 25-35 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "25-35",
     "sources": [
-      "https://eqlwiki.com/Firiona_Vie"
+      "https://eqlegendstools.com/zones/tomars-terrorfields/",
+      "https://eqlwiki.com/Zones"
     ]
   },
   "mobs": [],
-  "coverage": {
-    "mobs_total": 0,
-    "mobs_with_level": 0,
-    "mobs_with_spawn": 0,
-    "status": "partial"
-  }
+  "sources": [
+    "https://eqlegendstools.com/zones/tomars-terrorfields/"
+  ]
 }

@@ -25,7 +25,7 @@ INDEX = ZONE / "zones_index.json"
 
 class Release118Tests(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "1.1.19")
+        self.assertEqual(__version__, "1.1.20")
 
     def test_packaged_zone_index_is_a_tracked_file(self):
         self.assertTrue(INDEX.is_file())
@@ -50,21 +50,23 @@ class Release118Tests(unittest.TestCase):
         self.assertEqual(found, ZONE.resolve())
         index = json.loads(INDEX.read_text(encoding="utf-8"))
         slugs = [row.get("slug") for row in index.get("zones") or []]
-        self.assertEqual(len(slugs), 56)
-        self.assertEqual(len(set(slugs)), 56)
+        self.assertEqual(len(slugs), 79)
+        self.assertEqual(len(set(slugs)), 79)
         self.assertIn("nektropos-castle", slugs)
         self.assertIn("lake-nerius", slugs)
         self.assertIn("befallen", slugs)
-        self.assertEqual(index.get("zone_file_count"), 56)
+        self.assertEqual(index.get("zone_file_count"), 79)
         self.assertEqual(index.get("generated"), "2026-09-06")
         self.assertIn("update_2026-10_nektropos", str(index.get("batches")))
-        self.assertEqual(len(list((ZONE / "zones").glob("*.json"))), 56)
+        self.assertEqual(len(list((ZONE / "zones").glob("*.json"))), 79)
+        self.assertIn("chardok", slugs)
+        self.assertIn("update_2026-12_kunark", str(index.get("batches")))
         update = ROOT / "packaging" / "zone-updates" / "2026-10-nektropos" / "zones"
         for name in ("nektropos-castle.json", "lake-nerius.json"):
             self.assertEqual((ZONE / "zones" / name).read_bytes(), (update / name).read_bytes())
         with (ZONE / "mobs.csv").open(encoding="utf-8", newline="") as handle:
             mobs = list(csv.DictReader(handle))
-        self.assertEqual(len(mobs), 448)
+        self.assertEqual(len(mobs), 691)
         self.assertEqual(sum(1 for row in mobs if row["zone"] == "Nektropos Castle"), 24)
         self.assertEqual(sum(1 for row in mobs if row["zone"] == "Lake Nerius"), 4)
         crysta = next(row for row in mobs if row["mob"] == "Crysta Everling")
@@ -171,7 +173,7 @@ class Release118Tests(unittest.TestCase):
         body = json.loads(raw)
         self.assertEqual(sent[0]["status"], 200)
         self.assertTrue(body["ok"])
-        self.assertEqual(body["version"], "1.1.19")
+        self.assertEqual(body["version"], "1.1.20")
 
     def test_overlay_subscriber_skips_progress(self):
         hub = EventHub()

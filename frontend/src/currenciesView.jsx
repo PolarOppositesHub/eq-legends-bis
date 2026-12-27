@@ -26,7 +26,10 @@ function CountCells({ row }) {
 function currencyRows(view) {
   return [
     ...(view?.motes || []),
+    ...(view?.fragments || []),
     ...(view?.void_touched ? [view.void_touched] : []),
+    ...(view?.void_fragment ? [view.void_fragment] : []),
+    ...(view?.reincarnation_tokens || []),
     ...(view?.wind_runes || []),
   ]
 }
@@ -77,7 +80,10 @@ export function CurrenciesPanel({
   const voidTouched = view?.void_touched
   const names = [
     ...motes.map((row) => row.name),
+    ...(view?.fragments || []).map((row) => row.name),
     voidTouched?.name,
+    view?.void_fragment?.name,
+    ...(view?.reincarnation_tokens || []).map((row) => row.name),
     ...runes.map((row) => row.name),
   ].filter(Boolean)
   const ledger = (view?.ledger && ledgerName && view.ledger[ledgerName]) || []
@@ -220,6 +226,20 @@ export function CurrenciesPanel({
                         Combine into next grade
                       </button>
                     ) : null}
+                    <button type="button" title="Every change to this count: looted, given, used, or set by you." onClick={() => setLedgerName(row.name)}>History</button>
+                  </td>
+                </tr>
+              ))}
+              {[...(view?.fragments || []), ...(view?.void_fragment ? [view.void_fragment] : []), ...(view?.reincarnation_tokens || [])].map((row) => (
+                <tr key={row.name} data-currency={row.name}>
+                  <td>
+                    {row.name}
+                    <CountAdjust row={row} onAdjust={onAdjust} />
+                    {row.item_xp != null ? <span className="muted"> · {row.item_xp} item XP</span> : null}
+                    {row.seen_label ? <span className="note" data-testid="currencies-seen">{row.seen_label}</span> : null}
+                  </td>
+                  <CountCells row={row} />
+                  <td>
                     <button type="button" title="Every change to this count: looted, given, used, or set by you." onClick={() => setLedgerName(row.name)}>History</button>
                   </td>
                 </tr>

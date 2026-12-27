@@ -1,0 +1,53 @@
+{
+  "zone": "Kurn's Tower",
+  "slug": "kurns-tower",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 7-18 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "7-18",
+    "sources": [
+      "https://eqlegendstools.com/zones/kurns-tower/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Bargynn",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Crackling Bones",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "an odd Mole",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "an undead jester",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "thick skulled skeleton",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "undead crusader",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/kurns-tower/"
+  ]
+}

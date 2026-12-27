@@ -169,7 +169,7 @@ def buff_castable_at(
     selected = {_norm_class(c) for c in (classes or []) if c}
     if not selected:
         return False
-    lv = max(1, min(50, int(character_level or 50)))
+    lv = max(1, min(55, int(character_level or 55)))
     castable_classes = buff_caster_classes(buff)
     matched = False
     for c in castable_classes:
@@ -190,13 +190,13 @@ def buff_castable_at(
 def available_buffs(
     classes: list[str],
     *,
-    character_level: int = 50,
+    character_level: int = 55,
 ) -> list[dict[str, Any]]:
     """Buffs any selected class can cast at character_level, minus redundant endure lines."""
     selected = {c for c in (classes or []) if c}
     if not selected:
         return []
-    lv = max(1, min(50, int(character_level or 50)))
+    lv = max(1, min(55, int(character_level or 55)))
     rows = load_spell_buffs().get("buffs") or []
     usable = [
         b for b in rows
@@ -347,7 +347,7 @@ def resolve_spell_icon(name: str) -> Path | None:
     return None
 
 
-def quick_buff_ids(classes: list[str], *, character_level: int = 50) -> list[str]:
+def quick_buff_ids(classes: list[str], *, character_level: int = 55) -> list[str]:
     """qt() — highest-priority non-conflicting set for the trio at this level."""
     candidates = sorted(
         available_buffs(classes, character_level=character_level),
@@ -373,7 +373,7 @@ def buffs_by_ids(
     ids: list[str],
     classes: list[str] | None = None,
     *,
-    character_level: int = 50,
+    character_level: int = 55,
 ) -> list[dict[str, Any]]:
     if classes is not None:
         allow = {b["id"]: b for b in available_buffs(classes, character_level=character_level)}
@@ -407,7 +407,7 @@ def cast_buffs_payload(
     *,
     mode: str = "off",
     active_ids: list[str] | None = None,
-    character_level: int = 50,
+    character_level: int = 55,
 ) -> dict[str, Any]:
     """
     mode:
@@ -415,7 +415,7 @@ def cast_buffs_payload(
       - quick: auto max-priority set for trio classes at character_level
       - manual: use active_ids (filtered to available at character_level)
     """
-    lv = max(1, min(50, int(character_level or 50)))
+    lv = max(1, min(55, int(character_level or 55)))
     avail = available_buffs(classes, character_level=lv)
     mode_n = (mode or "off").strip().lower()
     if mode_n in ("quick", "auto", "max", "on", "true", "1"):

@@ -65,7 +65,7 @@ export function buildItemSearchParams({
     params.usable_match = usableMatch === 'all' ? 'all' : 'any'
   }
   const level = Number(compareLevel)
-  const clamped = Number.isFinite(level) ? Math.max(0, Math.min(10, Math.trunc(level))) : 0
+  const clamped = Number.isFinite(level) ? Math.max(0, Math.min(11, Math.trunc(level))) : 0
   params.compare_level = String(clamped)
   if (stat) {
     params.stat = stat

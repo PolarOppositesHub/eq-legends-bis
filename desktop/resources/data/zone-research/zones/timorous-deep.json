@@ -1,0 +1,23 @@
+{
+  "zone": "Timorous Deep",
+  "slug": "timorous-deep",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 17-42 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "17-42",
+    "sources": [
+      "https://eqlegendstools.com/zones/timorous-deep/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "The Great Oowomp Kunark (Kunark)",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/timorous-deep/"
+  ]
+}

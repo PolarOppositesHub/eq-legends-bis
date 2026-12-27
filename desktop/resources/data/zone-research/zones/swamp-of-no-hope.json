@@ -1,0 +1,41 @@
+{
+  "zone": "Swamp of No Hope",
+  "slug": "swamp-of-no-hope",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 1-21 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "1-21",
+    "sources": [
+      "https://eqlegendstools.com/zones/swamp-of-no-hope/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Bloodgorge, Soblohg",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Soblohg",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Vissix",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Weeping Mantrap",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/swamp-of-no-hope/"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "zone": "Burning Woods",
+  "slug": "burning-woods",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 37-46 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "37-46",
+    "sources": [
+      "https://eqlegendstools.com/zones/burning-woods/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Ixiblat Fer",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Nezekezena, Phurzikon",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a forest giant verdant",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a sarnak extremist, a sarnak zealot",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a sarnak extremist, a sarnak zealot, A Sarnak Enthusiast",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/burning-woods/"
+  ]
+}

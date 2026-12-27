@@ -55,6 +55,25 @@ _OBSERVED_WORN = {
 
 # Exact eqlwiki mote names (SPEC §8.1). Match the name only — item IDs seen
 # in dumps are not a key. Void-Touched 148600 is unverified (SPEC §14).
+FRAGMENT_GRADES: tuple[tuple[int, str], ...] = (
+    (1, "Fragment of Infinitesimal Potential"),
+    (2, "Fragment of Minor Potential"),
+    (3, "Fragment of Lesser Potential"),
+    (4, "Fragment of Potential"),
+    (5, "Fragment of Major Potential"),
+    (6, "Fragment of Greater Potential"),
+    (7, "Fragment of Superior Potential"),
+    (8, "Fragment of Grand Potential"),
+    (9, "Fragment of Ascendant Potential"),
+    (10, "Fragment of Infinite Potential"),
+)
+VOID_FRAGMENT_NAME = "Void Fragment of the Beyond"
+REINCARNATION_TOKEN_NAMES: tuple[str, ...] = (
+    "Token of Reincarnation",
+    "Void-Touched Reincarnation Token",
+    "Dungeon Crawler's Reincarnation Token",
+)
+
 MOTE_GRADES: tuple[tuple[int, str], ...] = (
     (1, "Mote of Infinitesimal Potential"),
     (2, "Mote of Minor Potential"),
@@ -832,7 +851,7 @@ def _stats_at_level(item: dict[str, Any] | None, level: int) -> dict[str, Any]:
     """Catalog stats at an enchant level. Never invent; never use +10 for a lower worn level."""
     if not item:
         return {}
-    level = max(0, min(10, int(level)))
+    level = max(0, min(11, int(level)))
     s0 = item.get("stats_plus0") or {}
     if s0:
         return engine.scale_stats_to_level(s0, level)
@@ -1101,7 +1120,7 @@ def suggest_upgrades(
     *,
     upgrade: int = 10,
     slot_upgrades: dict[str, Any] | None = None,
-    character_level: int = 50,
+    character_level: int = 55,
     prefer_ranged_damage: bool = True,
     alts: int = 3,
     mode: str = "ai",
@@ -1116,11 +1135,11 @@ def suggest_upgrades(
     if not classes:
         return {"suggestions": [], "bis": None, "error": "Select at least one class"}
 
-    upgrade = max(0, min(10, int(upgrade)))
+    upgrade = max(0, min(11, int(upgrade)))
     slot_upg: dict[str, int] = {}
     for k, v in (slot_upgrades or {}).items():
         try:
-            slot_upg[str(k).upper()] = max(0, min(10, int(v)))
+            slot_upg[str(k).upper()] = max(0, min(11, int(v)))
         except (TypeError, ValueError):
             continue
 

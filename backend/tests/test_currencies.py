@@ -67,7 +67,7 @@ class CurrencyLedgerTests(unittest.TestCase):
         names = all_currency_names()
         self.assertEqual(len(MOTE_GRADES), 10)
         self.assertEqual(len(WIND_RUNE_NAMES), 15)
-        self.assertEqual(len(names), 26)
+        self.assertEqual(len(names), 40)
         self.assertIn(VOID_TOUCHED_NAME, names)
         self.assertEqual(names[3], POTENTIAL)
         view = self._view()

@@ -148,7 +148,7 @@ function recordOwnedLevel(levels, name, tier, { count = 0, id } = {}) {
   let recorded = null
   if (tier != null && tier !== '') {
     const n = Number(tier)
-    if (Number.isFinite(n)) recorded = Math.max(0, Math.min(10, Math.trunc(n)))
+    if (Number.isFinite(n)) recorded = Math.max(0, Math.min(11, Math.trunc(n)))
   }
   const current = levels.get(key)
   if (!current) {

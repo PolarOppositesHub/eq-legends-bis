@@ -1,0 +1,27 @@
+{
+  "fetched": "2026-12-27",
+  "zone_count": 25,
+  "item_pages_requested": 410,
+  "items_parsed": 406,
+  "failed": [
+    {
+      "slug": "claw-of-the-savage-spirit-claw-1",
+      "status": 404
+    },
+    {
+      "slug": "claw-of-the-savage-spirit-claw-2",
+      "status": 404
+    },
+    {
+      "slug": "handmaidens-earring",
+      "status": 429
+    },
+    {
+      "slug": "handmaidens-wristwraps",
+      "status": 429
+    }
+  ],
+  "gaps": [
+    "zone page failed: howling-stones status 404"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "source": "https://eqlwiki.com/Stances_%26_Invocations",
+  "fetched": "2026-12-27",
+  "note": "Kunark stances, invocations, and Artes are copied from eqlwiki. The wiki says Kunark rows were written before launch and still need an in-game pass. Descriptions stay as published. This app does not score a stance, invocation, or Arte.",
+  "kunark_stances": [
+    {
+      "name": "Weapon Affinity",
+      "kind": "stance",
+      "era": "Kunark",
+      "classes": ["Berserker", "Bard", "Beastlord", "Monk", "Paladin", "Ranger", "Rogue", "Shadow Knight", "Warrior"],
+      "description": "Your weapon proc rate is doubled.",
+      "unlock": "Teachings book from a forbidden scribe in Cabilis."
+    }
+  ],
+  "kunark_invocations": [
+    {
+      "name": "Anchored",
+      "kind": "invocation",
+      "era": "Kunark",
+      "classes": ["Cleric", "Druid", "Enchanter", "Magician", "Necromancer", "Shaman", "Wizard"],
+      "description": "While casting your position can not change and casting can not be interrupted.",
+      "unlock": "Teachings book from a forbidden scribe in Cabilis."
+    },
+    {
+      "name": "Bifurcation",
+      "kind": "invocation",
+      "era": "Kunark",
+      "classes": ["Enchanter", "Magician", "Necromancer", "Beastlord"],
+      "description": "Allows 2 pets. Summoning a pet costs no mana and takes half the cast time. Maximum mana is reduced by one third. Pets can not be summoned in combat and charm can not be used.",
+      "unlock": "Teachings book from a forbidden scribe in Cabilis."
+    }
+  ],
+  "artes": [
+    {
+      "name": "Summoner",
+      "kind": "arte",
+      "era": "Kunark",
+      "classes": ["Beastlord", "Enchanter", "Magician", "Necromancer"],
+      "description": "Allows multiple pets based on the number of pet classes in your loadout.",
+      "unlock": "Quest book from a forbidden scribe in Cabilis. Wiki checklist is pre-launch and unverified in game."
+    },
+    {
+      "name": "Triumvirate",
+      "kind": "arte",
+      "era": "Kunark",
+      "classes": ["Berserker", "Bard", "Beastlord", "Cleric", "Druid", "Enchanter", "Magician", "Monk", "Necromancer", "Paladin", "Ranger", "Rogue", "Shadow Knight", "Shaman", "Warrior", "Wizard"],
+      "description": "Increases accuracy by 15%, reduces damage by 15%, reduces detrimental spell resists by -35%, adds 25% chance to resist loss of control effects. Doubles HP regeneration when out of combat.",
+      "unlock": "Quest book from a forbidden scribe in Cabilis. Wiki checklist is pre-launch and unverified in game."
+    },
+    {
+      "name": "Unyielding",
+      "kind": "arte",
+      "era": "Kunark",
+      "classes": ["Berserker", "Monk", "Paladin", "Rogue", "Shadow Knight", "Warrior"],
+      "description": "Reduces damage by 55% and immune to loss of control effects but movement speed reduced by 33%. Endurance costs are 5% less than defensive stance.",
+      "unlock": "Quest book from a forbidden scribe in Cabilis. Wiki checklist is pre-launch and unverified in game."
+    }
+  ],
+  "rule": "An Arte is used in place of a Stance and an Invocation. While an Arte is active, the wiki says both the Stance and the Invocation are suppressed.",
+  "reincarnation": {
+    "source": "https://eqlegendstools.com/reincarnation/",
+    "fetched": "2026-12-27",
+    "stat_softcap": "Each reincarnation grants a permanent +10 increase to the stat softcap for the 7 primary attributes.",
+    "requirement": "Three-class loadout at max level and a Token of Reincarnation. Official notes: November 10, 2026.",
+    "modeled_in_simulator": false,
+    "note": "The Simulator does not yet apply reincarnation ranks. The +10 softcap is recorded here and is not added to Live Totals."
+  }
+}

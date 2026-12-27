@@ -58,7 +58,7 @@ const SKIP_TOOLTIP_LINE = /^(?:effect|clicky effect|click effect|focus effect|wo
 export function clampUpgrade(n) {
   const v = Number(n)
   if (!Number.isFinite(v)) return 0
-  return Math.max(0, Math.min(10, Math.trunc(v)))
+  return Math.max(0, Math.min(11, Math.trunc(v)))
 }
 
 export function isCatalogHasteKey(k) {
@@ -76,11 +76,48 @@ export function scaleItemStat(base, level) {
   return Math.min(0, o + level)
 }
 
+const RANK11_ATTR = new Set(['STR', 'STA', 'AGI', 'DEX', 'WIS', 'INT', 'CHA'])
+const RANK11_RESOURCE = new Set(['AC', 'HP', 'MANA', 'END'])
+const RANK11_SAVE = new Set(['SVM', 'SVC', 'SVF', 'SVD', 'SVP', 'SVV'])
+
+/** eqlegendstools rank11TooltipLines, item stat only (heroic is separate). */
+export function scaleRank11Stat(key, base) {
+  const o = Number(base)
+  if (!Number.isFinite(o)) return base
+  if (key === 'DMG') return o > 0 ? 2 * o + Math.floor(o * 0.1) + Math.round(o * 0.2) : o
+  if (key === 'Haste') return o ? o + 16 : o
+  if (key === 'SVV') return o + 13
+  if (RANK11_SAVE.has(key)) {
+    if (o > 0) return Math.max(Math.floor(o * 2.1), o + 11) + Math.floor(o * 0.2)
+    return scaleItemStat(o, 11)
+  }
+  if (RANK11_RESOURCE.has(key) && o > 0) {
+    return Math.max(o * 2, o + 10) + Math.max(1, Math.floor(o * 0.3))
+  }
+  if (RANK11_ATTR.has(key) || RANK11_RESOURCE.has(key) || key === 'ATK') {
+    if (o > 0) return Math.max(Math.floor(o * 2.1), o + 11)
+    if (o < -10) return Math.ceil(o * Math.max(0, 1 - 1.1))
+    return Math.min(0, o + 11)
+  }
+  return o
+}
+
+export function heroicBonus(key, base) {
+  const o = Number(base)
+  if (!Number.isFinite(o) || !o) return 0
+  if (key === 'Haste') return o > 0 ? 5 : 0
+  if (RANK11_ATTR.has(key)) return Math.sign(o) * Math.floor(Math.abs(o) * 0.2)
+  if (RANK11_SAVE.has(key) && key !== 'SVV' && o >= 5) return Math.floor(o * 0.2)
+  if (RANK11_RESOURCE.has(key) && o > 0) return Math.floor(o * 0.2)
+  return 0
+}
+
 /** eqlegendstools scaleTooltipLine: Haste% = tooltip base + integer upgrade. Not the AC curve. */
 export function scaleWornHaste(base, level) {
   const o = Number(base)
   if (!Number.isFinite(o)) return base
-  const n = o + clampUpgrade(level)
+  const lvl = clampUpgrade(level)
+  const n = o + (lvl >= 11 ? 16 : lvl)
   return Number.isInteger(n) ? n : n
 }
 
@@ -91,13 +128,15 @@ export function scaleStatsToLevel(stats0, level) {
     if (k === 'DMG') {
       const base = Number(v)
       if (!Number.isFinite(base)) continue
-      out[k] = lvl === 0 ? base : Math.floor(base * (1 + lvl / 10))
+      out[k] = lvl === 0 ? base : (lvl >= 11 ? scaleRank11Stat('DMG', base) : Math.floor(base * (1 + lvl / 10)))
     } else if (k === 'DLY' || k === 'FIRE_DMG' || k === 'COLD_DMG') {
       out[k] = Number(v) || 0
     } else if (isCatalogHasteKey(k)) {
       // Tooltip base + level. Stored stats_plus10.Haste copies +0, so it is not a measured +10.
       const base = Number(v)
       out[k] = Number.isFinite(base) ? scaleWornHaste(base, lvl) : v
+    } else if (lvl >= 11 && (SCALABLE_STAT_KEYS.has(k) || k === 'SVV')) {
+      out[k] = scaleRank11Stat(k, v)
     } else if (SCALABLE_STAT_KEYS.has(k)) {
       out[k] = scaleItemStat(v, lvl)
     } else {
@@ -146,9 +185,10 @@ function formatScaledNumber(n, sign) {
 
 function scaledTooltipValue(key, base, level) {
   const lvl = clampUpgrade(level)
-  if (key === 'DMG') return lvl === 0 ? base : Math.floor(base * (1 + lvl / 10))
+  if (key === 'DMG') return lvl === 0 ? base : (lvl >= 11 ? scaleRank11Stat('DMG', base) : Math.floor(base * (1 + lvl / 10)))
   if (key === 'DLY' || key === 'FIRE_DMG' || key === 'COLD_DMG') return null
   if (isCatalogHasteKey(key)) return scaleWornHaste(base, lvl)
+  if (lvl >= 11 && (SCALABLE_STAT_KEYS.has(key) || key === 'SVV')) return scaleRank11Stat(key, base)
   if (SCALABLE_STAT_KEYS.has(key)) return scaleItemStat(base, lvl)
   return null
 }
