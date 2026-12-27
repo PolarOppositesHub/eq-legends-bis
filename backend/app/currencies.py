@@ -20,7 +20,14 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from .inventory import MOTE_GRADES, VOID_TOUCHED_NAME, WIND_RUNE_NAMES
+from .inventory import (
+    FRAGMENT_GRADES,
+    MOTE_GRADES,
+    REINCARNATION_TOKEN_NAMES,
+    VOID_FRAGMENT_NAME,
+    VOID_TOUCHED_NAME,
+    WIND_RUNE_NAMES,
+)
 
 # Item XP, spell XP, and the tier the mote can still be used on.
 # SPEC §8.1. Rank 4 is "Mote of Potential", not "Mote of Potential Potential".
@@ -36,6 +43,21 @@ _MOTE_META: dict[str, dict[str, Any]] = {
     "Mote of Ascendant Potential": {"item_xp": 9, "spell_xp": 256, "usable_on": "≤ +8"},
     "Mote of Infinite Potential": {"item_xp": 10, "spell_xp": 512, "usable_on": "≤ +9"},
 }
+
+# Fragment item XP and tier limits: eqlwiki Mote_Guide, fetched 2026-12-27.
+_FRAGMENT_META: dict[str, dict[str, Any]] = {
+    "Fragment of Infinitesimal Potential": {"item_xp": 2, "spell_xp": 2, "usable_on": "+0"},
+    "Fragment of Minor Potential": {"item_xp": 3, "spell_xp": 4, "usable_on": "≤ +1"},
+    "Fragment of Lesser Potential": {"item_xp": 4, "spell_xp": 8, "usable_on": "≤ +2"},
+    "Fragment of Potential": {"item_xp": 6, "spell_xp": 16, "usable_on": "≤ +3"},
+    "Fragment of Major Potential": {"item_xp": 8, "spell_xp": 32, "usable_on": "≤ +4"},
+    "Fragment of Greater Potential": {"item_xp": 11, "spell_xp": 64, "usable_on": "≤ +5"},
+    "Fragment of Superior Potential": {"item_xp": 16, "spell_xp": 128, "usable_on": "≤ +6"},
+    "Fragment of Grand Potential": {"item_xp": 22, "spell_xp": 256, "usable_on": "≤ +7"},
+    "Fragment of Ascendant Potential": {"item_xp": 32, "spell_xp": 512, "usable_on": "≤ +8"},
+    "Fragment of Infinite Potential": {"item_xp": 45, "spell_xp": 1024, "usable_on": "≤ +9"},
+}
+_FRAGMENT_BY_NAME = {name: grade for grade, name in FRAGMENT_GRADES}
 
 # Grand → Ascendant is the last step the wiki marks "Needs Confirmed".
 # eqltools says "up to Ascendant". Ascendant → Infinite is not offered.
@@ -64,7 +86,10 @@ CURRENCY_SHEET_HEADERS = (
 
 def all_currency_names() -> list[str]:
     names = [name for _grade, name in MOTE_GRADES]
+    names.extend(name for _grade, name in FRAGMENT_GRADES)
     names.append(VOID_TOUCHED_NAME)
+    names.append(VOID_FRAGMENT_NAME)
+    names.extend(REINCARNATION_TOKEN_NAMES)
     names.extend(WIND_RUNE_NAMES)
     return names
 
@@ -72,8 +97,14 @@ def all_currency_names() -> list[str]:
 def currency_kind(name: str) -> str | None:
     if name in _GRADE_BY_NAME:
         return "mote"
+    if name in _FRAGMENT_BY_NAME:
+        return "fragment"
     if name == VOID_TOUCHED_NAME:
         return "void_touched"
+    if name == VOID_FRAGMENT_NAME:
+        return "void_fragment"
+    if name in REINCARNATION_TOKEN_NAMES:
+        return "reincarnation_token"
     if name in WIND_RUNE_NAMES:
         return "wind_rune"
     return None
@@ -106,6 +137,42 @@ def currency_sheet_rows() -> list[dict[str, Any]]:
         "Currency storage": None,
         "Total": None,
     })
+    for grade, name in FRAGMENT_GRADES:
+        meta = _FRAGMENT_META[name]
+        rows.append({
+            "Currency": name,
+            "Kind": "fragment",
+            "Rank": grade,
+            "Item XP": meta["item_xp"],
+            "Spell XP": meta["spell_xp"],
+            "Usable on items currently at": meta["usable_on"],
+            "Bags": None,
+            "Currency storage": None,
+            "Total": None,
+        })
+    rows.append({
+        "Currency": VOID_FRAGMENT_NAME,
+        "Kind": "void_fragment",
+        "Rank": None,
+        "Item XP": None,
+        "Spell XP": None,
+        "Usable on items currently at": "+10 to +11",
+        "Bags": None,
+        "Currency storage": None,
+        "Total": None,
+    })
+    for name in REINCARNATION_TOKEN_NAMES:
+        rows.append({
+            "Currency": name,
+            "Kind": "reincarnation_token",
+            "Rank": None,
+            "Item XP": None,
+            "Spell XP": None,
+            "Usable on items currently at": None,
+            "Bags": None,
+            "Currency storage": None,
+            "Total": None,
+        })
     for name in WIND_RUNE_NAMES:
         rows.append({
             "Currency": name,
@@ -866,7 +933,10 @@ class CurrencyBook:
                 rows.sort(key=lambda row: (row["ts"], row["seq"]), reverse=True)
             last_pickup = state.get("last_pickup")
         motes = [row for row in currencies if row["kind"] == "mote"]
+        fragments = [row for row in currencies if row["kind"] == "fragment"]
         void_row = next(row for row in currencies if row["kind"] == "void_touched")
+        void_fragment = next(row for row in currencies if row["kind"] == "void_fragment")
+        reincarnation = [row for row in currencies if row["kind"] == "reincarnation_token"]
         runes = [row for row in currencies if row["kind"] == "wind_rune"]
         n = len(pending)
         return {
@@ -882,7 +952,10 @@ class CurrencyBook:
                 "last_reset_pt": reset["last_reset"].isoformat(),
             },
             "motes": motes,
+            "fragments": fragments,
             "void_touched": void_row,
+            "void_fragment": void_fragment,
+            "reincarnation_tokens": reincarnation,
             "wind_runes": runes,
             "ledger": ledger,
             "rule": "Bags (from import) + Currency storage = Total.",
@@ -909,8 +982,8 @@ class CurrencyBook:
         storage = self.storage_count(state, name)
         total = bags + storage
         kind = currency_kind(name)
-        grade = _GRADE_BY_NAME.get(name)
-        meta = _MOTE_META.get(name) or {}
+        grade = _GRADE_BY_NAME.get(name) or _FRAGMENT_BY_NAME.get(name)
+        meta = _MOTE_META.get(name) or _FRAGMENT_META.get(name) or {}
         item_xp = meta.get("item_xp")
         anchor = self._anchor(state, name)
         autosold = any(

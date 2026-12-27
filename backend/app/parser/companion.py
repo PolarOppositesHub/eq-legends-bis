@@ -540,7 +540,7 @@ def resist_profile(
         upgrade = row.get("upgrade")
         plus0 = upgrade is None or upgrade == ""
         try:
-            upgrade_level = 0 if plus0 else max(0, min(10, int(upgrade)))
+            upgrade_level = 0 if plus0 else max(0, min(11, int(upgrade)))
         except (TypeError, ValueError):
             plus0 = True
             upgrade_level = 0

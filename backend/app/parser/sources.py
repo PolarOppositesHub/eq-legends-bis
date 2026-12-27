@@ -27,6 +27,20 @@ MOTE_NAMES = (
     "Mote of Ascendant Potential",
     "Mote of Infinite Potential",
     "Void-Touched Potential",
+    "Fragment of Infinitesimal Potential",
+    "Fragment of Minor Potential",
+    "Fragment of Lesser Potential",
+    "Fragment of Potential",
+    "Fragment of Major Potential",
+    "Fragment of Greater Potential",
+    "Fragment of Superior Potential",
+    "Fragment of Grand Potential",
+    "Fragment of Ascendant Potential",
+    "Fragment of Infinite Potential",
+    "Void Fragment of the Beyond",
+    "Token of Reincarnation",
+    "Void-Touched Reincarnation Token",
+    "Dungeon Crawler's Reincarnation Token",
 )
 MOTE_NAME_SET = set(MOTE_NAMES)
 

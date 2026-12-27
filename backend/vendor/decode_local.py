@@ -164,15 +164,16 @@ def scale_worn_haste(base, level: int):
     """Worn haste from the live eqlegendstools item page.
 
     scaleTooltipLine does ``Haste: +(Number(base) + upgrade.full)%``.
-    ``upgrade.full`` is the integer +0…+10 level, not the AC/HP curve
+    ``upgrade.full`` is the integer +0…+11 level, not the AC/HP curve
     (``scale_item_stat`` would turn Cloak of Flames 36 into 72).
+    At +11 the published rank-11 rule is tooltip base + 16.
     """
     try:
         o = float(base)
     except (TypeError, ValueError):
         return base
-    level = max(0, min(10, int(level or 0)))
-    n = o + level
+    level = max(0, min(11, int(level or 0)))
+    n = o + (16 if level >= 11 else level)
     return int(n) if float(n).is_integer() else n
 
 

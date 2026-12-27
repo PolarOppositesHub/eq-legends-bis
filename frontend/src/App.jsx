@@ -118,9 +118,42 @@ import {
 } from './requirementsView.js'
 import { itemIsLore, namesMatch } from './itemNames.js'
 
+function StanceArteNote({ classes }) {
+  const [data, setData] = useState(null)
+  useEffect(() => {
+    let cancel = false
+    fetch('/api/stances')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => { if (!cancel) setData(body) })
+      .catch(() => { if (!cancel) setData(null) })
+    return () => { cancel = true }
+  }, [])
+  if (!data) return null
+  const selected = new Set(classes || [])
+  const rows = [...(data.kunark_stances || []), ...(data.kunark_invocations || []), ...(data.artes || [])]
+    .filter((row) => !selected.size || (row.classes || []).some((name) => selected.has(name)))
+  if (!rows.length) return null
+  return (
+    <details className="stance-arte-note" style={{ marginTop: '0.6rem' }}>
+      <summary>Kunark stances, invocations, and Artes</summary>
+      <p className="muted" style={{ fontSize: '0.82rem' }}>{data.rule} {data.note}</p>
+      <ul style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem' }}>
+        {rows.map((row) => (
+          <li key={`${row.kind}-${row.name}`}>
+            <strong>{row.name}</strong> ({row.kind}): {row.description}
+          </li>
+        ))}
+      </ul>
+      {data.reincarnation?.stat_softcap ? (
+        <p className="muted" style={{ fontSize: '0.82rem' }}>{data.reincarnation.stat_softcap} {data.reincarnation.note}</p>
+      ) : null}
+    </details>
+  )
+}
+
 const EMPTY_EQ = {}
 const BUILDS_KEY = 'eq-legends-bis-saved-builds-v1'
-const MAX_LEVEL = 50
+const MAX_LEVEL = 55
 const EMPTY_TIERS = ['', '', '']
 
 function quitDesktopApp() {
@@ -266,7 +299,7 @@ function ItemStatsDetail({ item, upgrade, onUpgrade, sliderId }) {
             id={sliderId}
             type="range"
             min={0}
-            max={10}
+            max={11}
             value={clampUpgrade(upgrade)}
             onChange={(e) => onUpgrade(clampUpgrade(e.target.value))}
             onClick={(e) => e.stopPropagation()}
@@ -488,7 +521,7 @@ function SlotUpgradeSelect({ value, onChange, title }) {
     <select
       className="slot-upgrade-select"
       value={clampUpgrade(value)}
-      title={title || 'Enchant level +0…+10'}
+      title={title || 'Enchant level +0…+11'}
       aria-label={title || 'Enchant level'}
       onChange={(e) => onChange(clampUpgrade(e.target.value))}
       onClick={(e) => e.stopPropagation()}
@@ -3386,7 +3419,7 @@ export default function App() {
   ])
 
   const setItemProgress = useCallback((name, value) => {
-    const n = Math.max(0, Math.min(1023, Math.trunc(Number(value) || 0)))
+    const n = Math.max(0, Math.min(1024, Math.trunc(Number(value) || 0)))
     setUpgradeProgressByCharacter((current) => ({
       ...current,
       [wishCharacter]: { ...(current[wishCharacter] || {}), [name]: n },
@@ -3397,7 +3430,7 @@ export default function App() {
     setUpgradeTierByCharacter((current) => {
       const inner = { ...(current[wishCharacter] || {}) }
       if (value === '' || value == null) delete inner[name]
-      else inner[name] = Math.max(0, Math.min(10, Math.trunc(Number(value) || 0)))
+      else inner[name] = Math.max(0, Math.min(11, Math.trunc(Number(value) || 0)))
       return { ...current, [wishCharacter]: inner }
     })
   }, [wishCharacter])
@@ -3607,11 +3640,11 @@ export default function App() {
                     </label>
                   </div>
                   <div className="field">
-                    <label>Upgrade +0…+10</label>
+                    <label>Upgrade +0…+11</label>
                     <input
                       type="range"
                       min={0}
-                      max={10}
+                      max={11}
                       value={upgrade}
                       onChange={(e) => setUpgrade(Number(e.target.value))}
                     />
@@ -3704,11 +3737,11 @@ export default function App() {
                     </label>
                   </div>
                   <div className="field">
-                    <label>Default upgrade +0…+10</label>
+                    <label>Default upgrade +0…+11</label>
                     <input
                       type="range"
                       min={0}
-                      max={10}
+                      max={11}
                       value={upgrade}
                       onChange={(e) => setUpgrade(Number(e.target.value))}
                     />
@@ -4176,12 +4209,12 @@ export default function App() {
                         <>
                           {(questDetail.rewards || []).some((r) => r.in_catalog && (r.stats_plus0 || r.stats_by_upgrade)) ? (
                             <div className="quest-reward-upgrade">
-                              <label htmlFor="quest-reward-upgrade">Upgrade +0…+10</label>
+                              <label htmlFor="quest-reward-upgrade">Upgrade +0…+11</label>
                               <input
                                 id="quest-reward-upgrade"
                                 type="range"
                                 min={0}
-                                max={10}
+                                max={11}
                                 value={questRewardUpgrade}
                                 onChange={(e) => setQuestRewardUpgrade(Number(e.target.value))}
                               />
@@ -4765,7 +4798,7 @@ export default function App() {
                   <input
                     type="range"
                     min={0}
-                    max={10}
+                    max={11}
                     aria-label={`Compare at +${searchCompareLevel}`}
                     value={searchCompareLevel}
                     onChange={(e) => setCompareLevel(e.target.value)}
@@ -5209,7 +5242,7 @@ export default function App() {
                           </select>
                           <SlotUpgradeSelect
                             value={wornUpgrades[slot] ?? upgrade}
-                            title={`${slotLabel(slot)} Worn +0…+10`}
+                            title={`${slotLabel(slot)} Worn +0…+11`}
                             onChange={(n) => {
                               setWornUpgrades((prev) => ({ ...prev, [slot]: n }))
                             }}
@@ -5238,7 +5271,7 @@ export default function App() {
                           </select>
                           <SlotUpgradeSelect
                             value={bisUpgrades[slot] ?? upgrade}
-                            title={`${slotLabel(slot)} BiS +0…+10`}
+                            title={`${slotLabel(slot)} BiS +0…+11`}
                             onChange={(n) => {
                               setBisUpgrades((prev) => ({ ...prev, [slot]: n }))
                             }}
@@ -5294,6 +5327,7 @@ export default function App() {
                       {sim.character_level != null && (
                         <span className="badge">Level {sim.character_level}</span>
                       )}
+                      <StanceArteNote classes={classes} />
                       {sim.haste?.buff_pct ? (
                         <span className="badge">Spell haste +{sim.haste.buff_pct}%</span>
                       ) : null}

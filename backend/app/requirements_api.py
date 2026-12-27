@@ -17,7 +17,7 @@ class UpgradeItem(BaseModel):
     name: str
     slot: str = ""
     score: float | None = None
-    target_tier: int = Field(default=10, ge=0, le=10)
+    target_tier: int = Field(default=10, ge=0, le=11)
     current_tier: int | None = None
     progress: int = Field(default=0, ge=0)
 

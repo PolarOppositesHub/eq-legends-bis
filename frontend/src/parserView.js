@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.19'
+export const WHATS_NEW_ID = '1.1.20'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.19"
+export const WHATS_NEW_TITLE = "What's new in 1.1.20"
 
 export const WHATS_NEW_POINTS = [
-  'Overview is the home screen. Your character, class loadout, and whether a fight is open sit at the top. The same cards are grouped into Right now and Recent.',
-  'Buttons on the home screen open Loot, Leveling, Raid targets, Parser, Best in Slot, and Item Search. A missing number stays unknown.',
-  'Press ? for keyboard shortcuts. g, then a letter, opens a page. Shortcuts stay quiet while you are typing or a dialog is open.',
-  'The header shows sync: off, syncing, synced, waiting for iCloud, offline, changes still waiting, or a problem. It uses the sync status already on this PC. Click it to open Settings.',
+  'Rulers of Kunark items with sourced stats are in Item Search and Best in Slot, including class epics. A stat the source page does not list stays unknown.',
+  'Character level goes to 55. Upgrade sliders go to +11. At +11, stats follow the eqlegendstools rank-11 rules, and heroic amplification is shown separately.',
+  'Currencies include Fragments of Potential, Void Fragment of the Beyond, and the reincarnation tokens. Counts still use + / − and a starting count.',
+  'Kunark zones are on Maps. Weapon Affinity, Anchored, Bifurcation, and the three Artes are listed on the Simulator from the wiki. They are not scored.',
 ]
 
 export function currentClassText(current) {

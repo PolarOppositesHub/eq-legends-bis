@@ -493,7 +493,7 @@ function recordedUpgrade(value) {
   if (value == null || value === '') return null
   const number = Number(value)
   if (!Number.isFinite(number)) return null
-  return Math.max(0, Math.min(10, Math.trunc(number)))
+  return Math.max(0, Math.min(11, Math.trunc(number)))
 }
 
 function listText(values) {

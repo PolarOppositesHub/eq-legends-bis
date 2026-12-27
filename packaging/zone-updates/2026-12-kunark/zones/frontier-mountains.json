@@ -1,0 +1,29 @@
+{
+  "zone": "Frontier Mountains",
+  "slug": "frontier-mountains",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 27-33 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "27-33",
+    "sources": [
+      "https://eqlegendstools.com/zones/frontier-mountains/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "A goblin herbcollector",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Sarnak enthusiast, A sarnak partisan",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/frontier-mountains/"
+  ]
+}

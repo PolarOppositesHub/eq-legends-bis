@@ -1,0 +1,23 @@
+{
+  "zone": "Warsliks Woods",
+  "slug": "warsliks-woods",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 20-26 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "20-26",
+    "sources": [
+      "https://eqlegendstools.com/zones/warsliks-woods/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Grachnist the Destroyer",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/warsliks-woods/"
+  ]
+}

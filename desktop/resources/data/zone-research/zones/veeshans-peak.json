@@ -1,0 +1,59 @@
+{
+  "zone": "Veeshan's Peak",
+  "slug": "veeshans-peak",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 50+ from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "50+",
+    "sources": [
+      "https://eqlegendstools.com/zones/veeshans-peak/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Commander Grimsnarl",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Drolvarg Scoundrel - Loot Chest",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Hoshkar",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Nexona",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Phara Dar",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Venril Sathir",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Venril's Left Hand",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/veeshans-peak/"
+  ]
+}

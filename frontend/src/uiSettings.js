@@ -98,7 +98,7 @@ export const APP_HELP = {
       id: 'bis',
       title: 'Best in Slot',
       body: [
-        'Choose Mode (Priority Stat, Max All Stats, or AI Choice) and your upgrade level (+0…+10).',
+        'Choose Mode (Priority Stat, Max All Stats, or AI Choice) and your upgrade level (+0…+11).',
         'Update BiS builds a recommended loadout for your trio. Hover item names for icons and stat tips. Click a name for the same Item Search and eqlwiki menu used elsewhere.',
         'An Owned badge marks a name from the last inventory import. Owned only ranks every slot again from owned items only (worn, bags, bank, shared bank, Dragon\'s Hoard, storage, and any other imported container). Scoring, class, level, and the single worn-haste rule stay the same. A copy\'s +N is used when the import recorded one. A slot is empty only when nothing owned fits it.',
         'Weapons may show dual-wield vs two-hand picks based on class and character level.',
@@ -172,7 +172,7 @@ export const APP_HELP = {
       body: [
         'Search quests linked from item reward data. Single-click to preview; double-click (or the side rail) to maximize the walkthrough.',
         'Steps come from eqlwiki when available. Prerequisites include walkthrough mentions of other quests — click hub-listed ones to open them.',
-        'Rewards list catalog items with a +0…+10 slider for stats. Hover a reward name for catalog stats; click for Item Search or eqlwiki (same as Mobs Known Loot).',
+        'Rewards list catalog items with a +0…+11 slider for stats. Hover a reward name for catalog stats; click for Item Search or eqlwiki (same as Mobs Known Loot).',
       ],
     },
     {
@@ -190,11 +190,11 @@ export const APP_HELP = {
       title: 'Item Search',
       body: [
         'Click a result name or row to open the side panel with every catalog stat. Click the name again while it is open: Open eqlwiki or Cancel (Cancel clears the selection).',
-        'Equipable items with an upgrade path use a +0…+10 slider. Catalog haste is the tooltip percent plus that upgrade level (eqlegendstools), not the AC curve. Non-equipables keep static stats. Stats are never invented.',
+        'Equipable items with an upgrade path use a +0…+11 slider. Catalog haste is the tooltip percent plus that upgrade level (eqlegendstools), not the AC curve. Non-equipables keep static stats. Stats are never invented.',
         'Other eqlwiki links ask before opening. A menu you are already in (Known Loot, quest rewards, upgrade names) still opens eqlwiki in one step.',
         'Catalog unions eqlegendstools decoded items with the full eqlwiki item name list.',
         'Filter by slot, type (a Skill: line, or a whole word in the name), up to three usable classes (Any or All), and any catalog stat, with a compact minimum. Damage/Delay is damage divided by delay, with its own minimum. Compare at +N uses that upgrade for the minimum, the sort, and the values in the list. Sort by up to three keys, including Damage/Delay. The first key orders the list. The later keys break ties only. Items with no damage or delay sort last. With no sort key, names stay alphabetical.',
-        'An Owned badge marks a name from the last inventory import. Owned only hides names you do not have and keeps the search order. The +0…+10 slider is unchanged.',
+        'An Owned badge marks a name from the last inventory import. Owned only hides names you do not have and keeps the search order. The +0…+11 slider is unchanged.',
       ],
     },
     {

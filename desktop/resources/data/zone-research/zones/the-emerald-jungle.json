@@ -1,0 +1,16 @@
+{
+  "zone": "The Emerald Jungle",
+  "slug": "the-emerald-jungle",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 32-39 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "32-39",
+    "sources": [
+      "https://eqlegendstools.com/zones/the-emerald-jungle/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [],
+  "sources": [
+    "https://eqlegendstools.com/zones/the-emerald-jungle/"
+  ]
+}

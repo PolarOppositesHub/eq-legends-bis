@@ -134,10 +134,12 @@ def item_haste(item: dict, level: int = 10) -> float:
     b10 = _haste_raw(s10)
     if b0 is None and b10 is None:
         return 0.0
-    lvl = max(0, min(10, int(level)))
-    if lvl >= 10 and b0 is not None and b10 is not None and abs(num(b0) - num(b10)) > 1e-6:
+    lvl = max(0, min(11, int(level)))
+    if lvl == 10 and b0 is not None and b10 is not None and abs(num(b0) - num(b10)) > 1e-6:
         return num(b10)
     base = b0 if b0 is not None else b10
+    if lvl >= 11:
+        return num(base) + 16
     return num(base) + lvl
 
 
@@ -147,7 +149,7 @@ def haste_level_of(item: dict | None) -> int:
     if raw is None or raw == "":
         return 10
     try:
-        return max(0, min(10, int(raw)))
+        return max(0, min(11, int(raw)))
     except (TypeError, ValueError):
         return 10
 
@@ -210,7 +212,7 @@ def default_score_opts(
     tertiary_stats: list[str] | None = None,
     maximize_hp_regen: bool = False,
     priority_stat: str | None = None,
-    character_level: int = 50,
+    character_level: int = 55,
     combat_stability_rank: int = 3,
     physical_enhancement: bool = True,
     current_worn_ac: float | None = None,
@@ -225,7 +227,7 @@ def default_score_opts(
         if key in LABEL_TO_KEY:
             key = LABEL_TO_KEY[key]
         primary = [key]
-    level = max(1, min(50, int(character_level or 50)))
+    level = max(1, min(55, int(character_level or 55)))
     softcap = ac_softcap.softcap_target(
         level,
         combat_stability_rank=combat_stability_rank,
@@ -277,7 +279,7 @@ def max_all_stat_sum(s10: dict, opts: dict[str, Any] | None = None) -> float:
     hp_w = 1.55 if opts.get("has_tank") else 1.0
     mana_w = 1.2 if opts.get("uses_mana") else 0.05
 
-    softcap = float(opts.get("ac_softcap") or ac_softcap.softcap_target(opts.get("character_level") or 50))
+    softcap = float(opts.get("ac_softcap") or ac_softcap.softcap_target(opts.get("character_level") or 55))
     post = float(opts.get("ac_post_cap_return") or ac_softcap.best_post_cap_return(opts.get("classes") or []))
     # Standalone ranking (no running loadout AC): assume ~half softcap already worn
     # so mid-build pieces still help fill, but pure AC stacks don't dominate forever.

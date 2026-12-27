@@ -154,7 +154,7 @@ def _clamp_tier(value: Any) -> int:
         tier = int(value)
     except (TypeError, ValueError):
         tier = 0
-    return max(0, min(10, tier))
+    return max(0, min(11, tier))
 
 
 def _split_copy(raw: dict[str, Any]) -> dict[str, Any] | None:

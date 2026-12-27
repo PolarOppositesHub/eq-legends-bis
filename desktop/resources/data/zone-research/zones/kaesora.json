@@ -1,0 +1,53 @@
+{
+  "zone": "Kaesora",
+  "slug": "kaesora",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 30-36 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "30-36",
+    "sources": [
+      "https://eqlegendstools.com/zones/kaesora/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Reaver of Xalgoz",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "The Dark Animist, Draz Nurakk",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Xalgoz",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "failed crypt raider",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "frenzied strathbone",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "tortured librarian",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/kaesora/"
+  ]
+}

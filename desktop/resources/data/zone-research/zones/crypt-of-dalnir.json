@@ -1,0 +1,47 @@
+{
+  "zone": "Crypt of Dalnir",
+  "slug": "crypt-of-dalnir",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 26-33 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "26-33",
+    "sources": [
+      "https://eqlegendstools.com/zones/crypt-of-dalnir/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Kly Overseer",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a Kly Acolyte, a kly imprecator",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a kly acolyte, a kly believer, a kly invoker, a kly evoker, A Kly Imprecator",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "a kly imprecator",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "an undead blacksmith",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/crypt-of-dalnir/"
+  ]
+}

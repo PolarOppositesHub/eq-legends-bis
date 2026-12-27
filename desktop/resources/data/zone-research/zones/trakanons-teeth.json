@@ -1,0 +1,29 @@
+{
+  "zone": "Trakanon's Teeth",
+  "slug": "trakanons-teeth",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 32-41 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "32-41",
+    "sources": [
+      "https://eqlegendstools.com/zones/trakanons-teeth/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Crusader Zoglic",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Squire Glik",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/trakanons-teeth/"
+  ]
+}

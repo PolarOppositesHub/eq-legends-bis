@@ -1,0 +1,16 @@
+{
+  "zone": "Cabilis",
+  "slug": "cabilis",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels City from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "City",
+    "sources": [
+      "https://eqlegendstools.com/zones/cabilis/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [],
+  "sources": [
+    "https://eqlegendstools.com/zones/cabilis/"
+  ]
+}

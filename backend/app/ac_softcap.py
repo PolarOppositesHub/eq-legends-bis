@@ -51,8 +51,9 @@ OVER_SOFTCAP_AC_WEIGHT = 0.45
 
 def base_softcap(level: int) -> float:
     """eqlwiki L≤50 worn-AC soft cap: level * 6 + 25."""
-    lv = max(1, int(level or 50))
-    # Wiki formula is documented for level 50 or below; clamp to that model.
+    lv = max(1, int(level or 55))
+    # Wiki formula is documented for level 50 or below. Levels 51-55 keep the
+    # level-50 model; a Kunark soft-cap formula is unverified.
     lv = min(lv, 50)
     return float(lv * 6 + 25)
 
@@ -71,7 +72,7 @@ def aa_softcap_pct(
 
 
 def softcap_target(
-    level: int = 50,
+    level: int = 55,
     *,
     combat_stability_rank: int = 3,
     physical_enhancement: bool = True,
@@ -137,7 +138,7 @@ def softcap_payload(
         physical_enhancement=physical_enhancement,
     )
     return {
-        "level": max(1, min(50, int(level or 50))),
+        "level": max(1, min(55, int(level or 55))),
         "base_softcap": base,
         "formula": "level * 6 + 25 (eqlwiki Statistics/AC for level ≤ 50)",
         "combat_stability_rank": max(0, min(3, int(combat_stability_rank))),

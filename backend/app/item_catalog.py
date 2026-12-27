@@ -625,7 +625,7 @@ def _compare_level(level: int | None) -> int:
         value = int(0 if level is None else level)
     except (TypeError, ValueError):
         value = 0
-    return max(0, min(10, value))
+    return max(0, min(11, value))
 
 
 def stats_at_compare_level(item: dict[str, Any], level: int) -> dict[str, Any]:

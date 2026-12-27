@@ -123,8 +123,8 @@ def _snap(row: dict[str, Any], *, note: str | None, replaced: bool) -> dict[str,
 def normalize_override(classes: Any, level: Any, tokens: dict[str, str]) -> tuple[str, int]:
     """Three class codes, or two when the level is below 10. Tokens are the catalog map."""
     number = _level(level)
-    if number is None or number < 1 or number > 50:
-        raise ValueError("level must be from 1 to 50")
+    if number is None or number < 1 or number > 55:
+        raise ValueError("level must be from 1 to 55")
     if isinstance(classes, str):
         parts = [part.strip().upper() for part in classes.split("/") if part.strip()]
     elif isinstance(classes, (list, tuple)):

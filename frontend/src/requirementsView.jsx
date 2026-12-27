@@ -51,7 +51,7 @@ export function UpgradePathCard({ item, onProgress, onTier }) {
           <input
             type="number"
             min={0}
-            max={10}
+            max={11}
             aria-label={`Current tier for ${item.name}`}
             value={item.tier_source === 'unknown' ? '' : item.start_tier}
             onChange={(event) => onTier(item.name, event.target.value)}

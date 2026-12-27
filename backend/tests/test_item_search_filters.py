@@ -73,8 +73,11 @@ class ItemSearchFilterTests(unittest.TestCase):
         self.assertGreater(wizards["total"], 0)
         self.assertEqual(wizards["usable_class"], "Wizard")
 
-        none = search_items("", type_name="sword", stat="INT", stat_min=1, limit=5)
-        self.assertEqual(none["total"], 0)
+        swords_with_int = search_items("", type_name="sword", stat="INT", stat_min=1, limit=5)
+        self.assertEqual(
+            [row["name"] for row in swords_with_int["items"]],
+            ["Crystalline Short Sword", "Sword of Rile", "Zealot's Incarnadine Sword"],
+        )
 
         plain = search_items("cap", limit=8)
         self.assertEqual([row["name"] for row in plain["items"]], sorted((row["name"] for row in plain["items"]), key=str.lower))

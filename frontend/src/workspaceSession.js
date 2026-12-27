@@ -15,7 +15,7 @@ export const WORKSPACE_TABS = ['overview', 'loot', 'leveling', 'raids', 'compani
 export const MOB_KINDS = ['all', 'raid', 'mini_boss', 'named', 'standard']
 export const MOB_ERAS = ['all', 'classic', 'kunark', 'velious', 'planes', 'untagged']
 export const CAST_BUFF_MODES = ['off', 'quick']
-export const MAX_LEVEL = 50
+export const MAX_LEVEL = 55
 export const EMPTY_TIERS = ['', '', '']
 
 const THEME_IDS = new Set(THEME_OPTIONS.map((t) => t.id))
@@ -23,14 +23,14 @@ const THEME_IDS = new Set(THEME_OPTIONS.map((t) => t.id))
 function clampUpgrade(n) {
   const v = Number(n)
   if (!Number.isFinite(v)) return 0
-  return Math.max(0, Math.min(10, Math.trunc(v)))
+  return Math.max(0, Math.min(11, Math.trunc(v)))
 }
 
 function pickUpgradeLevel(value, fallback) {
   if (value == null || value === '') return fallback
   const v = Number(value)
   if (!Number.isFinite(v)) return fallback
-  return Math.max(0, Math.min(10, Math.trunc(v)))
+  return Math.max(0, Math.min(11, Math.trunc(v)))
 }
 
 function pickBool(value, fallback) {
@@ -358,7 +358,7 @@ function pickTier(value) {
   if (value == null || value === '') return null
   const n = Number(value)
   if (!Number.isFinite(n)) return null
-  return Math.max(0, Math.min(10, Math.trunc(n)))
+  return Math.max(0, Math.min(11, Math.trunc(n)))
 }
 
 function sanitizeTreeRow(row) {
@@ -774,8 +774,8 @@ export function sanitizeWorkspace(raw, catalog) {
       currencyCharacter: pickText(raw.currencyCharacter, 80),
       whatsNewSeen: pickWhatsNewSeen(raw.whatsNewSeen),
       wishByCharacter: sanitizeStringListMap(raw.wishByCharacter, 24, 200, 300),
-      upgradeProgressByCharacter: sanitizeNumberMap(raw.upgradeProgressByCharacter, 1023),
-      upgradeTierByCharacter: sanitizeNumberMap(raw.upgradeTierByCharacter, 10),
+      upgradeProgressByCharacter: sanitizeNumberMap(raw.upgradeProgressByCharacter, 1024),
+      upgradeTierByCharacter: sanitizeNumberMap(raw.upgradeTierByCharacter, 11),
       posManualByCharacter: sanitizeManualMap(raw.posManualByCharacter),
       posIgnoredByCharacter: sanitizeStringListMap(raw.posIgnoredByCharacter, 24, 120, 200),
       posGoalClasses: sanitizeNameList(raw.posGoalClasses, 16, 40),

@@ -72,7 +72,7 @@ test('unknown classes, race, slot, stat, mode, and item shapes fall back per fie
   assert.equal(state.characterLevel, 50)
   assert.equal(state.upgrade, 10)
   assert.deepEqual(state.equipment, { CHEST: 'Breastplate of the Hateful' })
-  assert.deepEqual(state.wornUpgrades, { CHEST: 10, HEAD: 0 })
+  assert.deepEqual(state.wornUpgrades, { CHEST: 11, HEAD: 0 })
   assert.deepEqual(state.bisOverrides, { CHEST: 'Gone Item' })
   assert.equal(state.searchSlot, '')
   assert.equal(state.searchSelectedName, 'Jade Mace')

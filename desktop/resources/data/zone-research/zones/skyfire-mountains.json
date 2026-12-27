@@ -1,0 +1,29 @@
+{
+  "zone": "Skyfire Mountains",
+  "slug": "skyfire-mountains",
+  "overview": {
+    "brief": "Rulers of Kunark zone. Recommended levels 43-51 from eqlegendstools. Mob levels are unknown unless a sourced page states one.",
+    "level_requirement": "43-51",
+    "sources": [
+      "https://eqlegendstools.com/zones/skyfire-mountains/",
+      "https://eqlwiki.com/Zones"
+    ]
+  },
+  "mobs": [
+    {
+      "name": "Talendor - Severilous - Gorenaire",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    },
+    {
+      "name": "Zordakalicus Ragefire",
+      "level": null,
+      "spawn_known": false,
+      "notes": "Named on a sourced item drop line. Level unknown."
+    }
+  ],
+  "sources": [
+    "https://eqlegendstools.com/zones/skyfire-mountains/"
+  ]
+}
