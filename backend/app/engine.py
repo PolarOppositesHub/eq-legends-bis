@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import re
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -355,11 +356,14 @@ def build_pool_for_classes(
         catalog = cat2
     bp.set_planner_target(list(planner_classes))
     pool = bp.build_item_pool(merged, catalog, slug_map)
+    pool = _union_decoded_catalog(pool)
     selected = set(cleaned)
     out = []
     for item in pool:
         cl = {str(c) for c in (item.get("classes") or [])}
-        if "ALL" in cl:
+        if "ALL" in cl or len(cl) >= 16:
+            if require_all and not selected.issubset(cl) and "ALL" not in cl:
+                continue
             out.append(item)
             continue
         if require_all:
@@ -368,6 +372,191 @@ def build_pool_for_classes(
         elif cl & selected:
             out.append(item)
     return out
+
+
+def _decoded_catalog_rows() -> list[dict]:
+    """Full decoded catalog: aggregate plus class flats. Never invents stats."""
+    rows: dict[str, dict] = {}
+    agg_path = DECODED / "aggregate.json"
+    if agg_path.is_file():
+        for row in json.loads(agg_path.read_text(encoding="utf-8")):
+            if isinstance(row, dict) and row.get("name"):
+                rows[str(row["name"]).strip().lower()] = row
+    for cls in ALL_CLASSES:
+        path = DECODED / f"flat_{cls}.json"
+        if not path.is_file() and cls == "Shadow Knight":
+            path = DECODED / "flat_Shadow_Knight.json"
+        if not path.is_file():
+            continue
+        for row in json.loads(path.read_text(encoding="utf-8")):
+            if not isinstance(row, dict) or not row.get("name"):
+                continue
+            key = str(row["name"]).strip().lower()
+            if key not in rows:
+                rows[key] = row
+    return list(rows.values())
+
+
+def _pool_item_from_decoded(row: dict) -> dict | None:
+    name = str(row.get("name") or "").strip()
+    if not name:
+        return None
+    slots = row.get("slots") or row.get("slot") or []
+    planner = sc.expand_slots(slots)
+    if not planner:
+        return None
+    s0 = dict(row.get("stats_plus0") or row.get("stats") or {})
+    s10 = dict(row.get("stats_plus10") or {})
+    if not s10 and s0:
+        s10 = scale_stats_to_level(s0, 10, name)
+    dmg = s0.get("DMG")
+    dly = s0.get("DLY")
+    ratio0 = row.get("ratio_plus0")
+    ratio10 = row.get("ratio_plus10")
+    if ratio0 is None and dmg is not None and dly:
+        ratio0 = bx.ratio(dmg, dly)
+    if ratio10 is None and dmg is not None and dly:
+        ratio10 = bx.ratio(bx.scaled_dmg(dmg, 10), dly)
+    classes = list(row.get("classes") or [])
+    item = {
+        "name": name,
+        "itemID": row.get("itemID"),
+        "slot": row.get("slot") or " / ".join(str(s) for s in (slots if isinstance(slots, list) else [slots])),
+        "slots": slots if isinstance(slots, list) else [slots],
+        "planner_slots": planner,
+        "classes": classes,
+        "classes_str": row.get("classes_str") or ", ".join(classes),
+        "bis_for": row.get("bis_for") or [],
+        "bis_for_str": row.get("bis_for_str") or "",
+        "bis_overlap": 0,
+        "tri_classes": 0,
+        "zone": row.get("zone") or row.get("sourceZone") or "",
+        "drops_mobs": row.get("drops_mobs") or "",
+        "quest_source": row.get("quest_source") or row.get("source") or "",
+        "level": row.get("level") if row.get("level") is not None else row.get("minLevel"),
+        "effect": row.get("effect") or "",
+        "url": row.get("url") or row.get("sourceUrl") or row.get("sourceHref") or "",
+        "stats_plus0": s0,
+        "stats_plus10": s10,
+        "ratio_plus0": ratio0,
+        "ratio_plus10": ratio10,
+        "is_weapon": bool(ratio10 is not None or (_num(dmg) > 0 and _num(dly) > 0)),
+        "flags": row.get("flags") or "",
+        "tooltipLines": row.get("tooltipLines") or [],
+    }
+    return item
+
+
+def _union_decoded_catalog(pool: list[dict]) -> list[dict]:
+    """Add catalog rows the old merged-BiS pool never loaded."""
+    by_name = {str(item.get("name") or "").strip().lower(): item for item in pool}
+    for row in _decoded_catalog_rows():
+        item = _pool_item_from_decoded(row)
+        if not item:
+            continue
+        key = item["name"].strip().lower()
+        existing = by_name.get(key)
+        if existing is None:
+            by_name[key] = item
+            continue
+        # Fill missing haste, flags, effects, and weapon ratios from the catalog row.
+        s0 = dict(existing.get("stats_plus0") or {})
+        for k, v in (item.get("stats_plus0") or {}).items():
+            if k not in s0 or s0.get(k) in (None, ""):
+                s0[k] = v
+        existing["stats_plus0"] = s0
+        if not existing.get("flags") and item.get("flags"):
+            existing["flags"] = item.get("flags")
+        if not existing.get("effect") and item.get("effect"):
+            existing["effect"] = item.get("effect")
+        if not existing.get("tooltipLines") and item.get("tooltipLines"):
+            existing["tooltipLines"] = item.get("tooltipLines")
+        if existing.get("ratio_plus10") is None and item.get("ratio_plus10") is not None:
+            existing["ratio_plus0"] = item.get("ratio_plus0")
+            existing["ratio_plus10"] = item.get("ratio_plus10")
+            existing["is_weapon"] = True
+        slots = list(dict.fromkeys((existing.get("planner_slots") or []) + (item.get("planner_slots") or [])))
+        existing["planner_slots"] = slots
+    return list(by_name.values())
+
+
+def _apply_score_upgrade_view(item: dict, level: int) -> dict:
+    """Score this item at the planner upgrade. Does not mark it as an owned copy."""
+    if item.get("owned_upgrade") is not None:
+        return item
+    clone = copy.deepcopy(item)
+    level = max(0, min(MAX_UPGRADE, int(level)))
+    s0 = dict(clone.get("stats_plus0") or {})
+    catalog10 = dict(clone.get("stats_plus10") or {})
+    clone["_catalog_stats_plus10"] = catalog10
+    scaled = scale_stats_to_level(s0, level, str(clone.get("name") or ""))
+    apply_worn_haste(scaled, s0, level, catalog10)
+    clone["stats_plus10"] = scaled
+    ratio = ratio_at_level(clone, level)
+    if ratio is not None:
+        clone["ratio_plus10"] = ratio
+        clone["ratio_at_upgrade"] = ratio
+    clone["score_upgrade"] = level
+    return clone
+
+
+MELEE_WEAPON_CLASSES = frozenset({
+    "Warrior", "Paladin", "Shadow Knight", "Monk", "Rogue", "Ranger",
+    "Bard", "Beastlord", "Berserker",
+})
+
+
+def trio_ranks_weapons_by_melee(classes: list[str]) -> bool:
+    return any(c in MELEE_WEAPON_CLASSES for c in classes)
+
+
+def rank_caster_weapons(pool: list[dict], slot: str, mode: str, score_opts: dict) -> list[dict]:
+    """Rank caster/healer weapons by sourced mana, caster stats, HP, and focus."""
+    match = _match_slots(slot)
+    ranked = []
+    for item in pool:
+        pslots = set(item.get("planner_slots") or sc.expand_slots(item.get("slots") or item.get("slot")))
+        if not (pslots & match):
+            continue
+        stats = item.get("stats_plus10") or item.get("stats_plus0") or {}
+        mana = _num(stats.get("MANA"))
+        intel = _num(stats.get("INT"))
+        wis = _num(stats.get("WIS"))
+        hp = _num(stats.get("HP"))
+        ac = _num(stats.get("AC"))
+        effect = str(item.get("effect") or "")
+        score = mana * 2.2 + intel * 4.0 + wis * 4.0 + hp * 0.6 + max(ac, 0) * 0.8
+        score += sc.focus_bonus(item)
+        if re.search(r"click|worn effect|combat effect", effect, re.I):
+            score += 20.0
+        ranked.append({
+            "name": item["name"],
+            "score": score,
+            "pval": mana + intel + wis,
+            "why": "caster weapon (mana, caster stats, focus)",
+            "why_ui": "Caster weapon",
+            "zone": item.get("zone") or "",
+            "drops_mobs": item.get("drops_mobs") or "",
+            "quest_source": item.get("quest_source") or item.get("source") or "",
+            "classes_str": item.get("classes_str") or "",
+            "classes": item.get("classes") or [],
+            "bis_for": item.get("bis_for") or [],
+            "ratio10": item.get("ratio_plus10"),
+            "url": item.get("url") or "",
+            "bis_overlap": item.get("bis_overlap", 0),
+            "tri_classes": item.get("tri_classes", 0),
+            "is_weapon": item.get("is_weapon", False),
+            "stats_plus0": item.get("stats_plus0") or {},
+            "stats_plus10": stats,
+            "haste": sc.item_haste(item, sc.haste_level_of(item)),
+            "planner_slots": item.get("planner_slots") or [],
+            "slot": item.get("slot") or "",
+            "image_url": item.get("image_url") or "",
+            "caster_weapon": True,
+            "item": item,
+        })
+    ranked.sort(key=lambda r: (-r["score"], -r.get("bis_overlap", 0), r["name"]))
+    return ranked
 
 
 def _match_slots(planner_slot: str) -> set[str]:
@@ -601,6 +790,8 @@ def recommend_bis(
     owned_only = owned_items is not None
     if owned_only:
         gear_pool = restrict_pool_to_owned(gear_pool, owned_items or [], upgrade)
+    else:
+        gear_pool = [_apply_score_upgrade_view(item, upgrade) for item in gear_pool]
     weapon_pool = gear_pool
     pool = gear_pool  # default ranking pool for non-weapon slots
     loadout = sc.pick_loadout(
@@ -616,7 +807,8 @@ def recommend_bis(
         for s in PLANNER_SLOTS
         if (loadout.get(s) or {}).get("name")
     }
-    dw_enabled = any_dual_wield_class(cleaned)
+    melee_weapons = trio_ranks_weapons_by_melee(cleaned)
+    dw_enabled = any_dual_wield_class(cleaned) and melee_weapons
     dw_eval = None
     if dw_enabled:
         dw_eval = evaluate_dw_vs_2h(weapon_pool, upgrade, character_level)
@@ -667,6 +859,29 @@ def recommend_bis(
         if slot == "RANGE" and not prefer_ranged_damage:
             # Keep priority/max-stats pick for RANGE when toggle is off (any-class pool).
             continue
+        if not melee_weapons and slot in ("PRIMARY", "SECONDARY", "RANGE"):
+            # Caster / healer trios wear weapons for mana, INT/WIS, HP, and focus,
+            # not for DMG/DLY ratio.
+            cur = (loadout.get(slot) or {}).get("name")
+            if cur:
+                used_names.discard(cur)
+            caster_opts = dict(score_opts)
+            caster_opts["ignore_weapon_ratio"] = True
+            ranked = rank_caster_weapons(weapon_pool, slot, mode_n, score_opts)
+            pick = None
+            for cand in ranked:
+                if cand["name"] not in used_names:
+                    pick = cand
+                    break
+            if pick is None:
+                continue
+            used_names.add(pick["name"])
+            row = dict(pick)
+            row["why"] = "caster weapon (mana, caster stats, focus)"
+            row["why_ui"] = "Caster weapon"
+            row["caster_weapon"] = True
+            loadout[slot] = row
+            continue
         if dw_enabled and slot in ("PRIMARY", "SECONDARY") and dw_eval and dw_eval.get("mode") in (
             "dual_wield", "two_hand",
         ):
@@ -705,10 +920,22 @@ def recommend_bis(
             any_opts,
         )
         pick = None
+        already_haste = any(
+            sc.item_haste(
+                ((loadout.get(s) or {}).get("item") or {}),
+                sc.haste_level_of((loadout.get(s) or {}).get("item") or {}),
+            ) > 0
+            for s in PLANNER_SLOTS
+            if s not in ("ANY1", "ANY2") and (loadout.get(s) or {}).get("name")
+        )
         for cand in ranked:
-            if cand["name"] not in used_names:
-                pick = cand
-                break
+            if cand["name"] in used_names:
+                continue
+            h = sc.item_haste(cand.get("item") or {}, sc.haste_level_of(cand.get("item") or {}))
+            if already_haste and h > 0:
+                continue
+            pick = cand
+            break
         if pick is None:
             loadout[slot] = {
                 "slot": slot,
@@ -808,6 +1035,9 @@ def recommend_bis(
                 row["score"] = round(_num(cand.get("damage_score")), 4)
             row["damage_score"] = row["score"]
             row["weapon_compare"] = dw_eval.get("mode")
+        elif cand.get("caster_weapon") and row["name"]:
+            row["why"] = "caster weapon (mana, caster stats, focus)"
+            row["why_ui"] = "Caster weapon"
         elif use_ratio and row["name"]:
             row["why"] = f"best ratio @+{upgrade}"
             row["why_ui"] = f"Best weapon ratio @+{upgrade}"
@@ -819,7 +1049,9 @@ def recommend_bis(
         if row["haste"] > 0 and row["name"]:
             haste_items.append({"slot": slot, "name": row["name"], "haste": row["haste"]})
 
-        if slot in ("PRIMARY", "SECONDARY") or (slot == "RANGE" and prefer_ranged_damage):
+        if (not melee_weapons) and slot in ("PRIMARY", "SECONDARY", "RANGE"):
+            ranked = rank_caster_weapons(weapon_pool, slot, mode_n, score_opts)
+        elif slot in ("PRIMARY", "SECONDARY") or (slot == "RANGE" and prefer_ranged_damage):
             ranked = rank_slot_by_ratio(weapon_pool, slot, upgrade)
             if not ranked:
                 ranked = sc.rank_for_slot(
@@ -929,6 +1161,12 @@ def recommend_bis(
             "pair vs best 2H using eqlwiki Game_Mechanics working Legends expected-damage model "
             f"(L={character_level}; DWChance=Skill/400, skill≈{estimate_dw_skill(character_level)}). "
             "RANGE when Prefer ranged: ratio-only. "
+            "Non-weapon gear: usable by any selected class (union); multi-class preferred on ties."
+        )
+    elif not melee_weapons:
+        weapon_rule = (
+            "PRIMARY/SECONDARY/RANGE: caster and healer trios rank weapons by mana, caster stats, "
+            "HP, and sourced focus effects at the selected upgrade, not by DMG/DLY ratio. "
             "Non-weapon gear: usable by any selected class (union); multi-class preferred on ties."
         )
     else:

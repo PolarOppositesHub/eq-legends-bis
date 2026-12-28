@@ -1,4 +1,4 @@
-"""1.1.20 Kunark catalog, level cap, and rank-11 scaling."""
+"""1.1.21 Kunark catalog, level cap, and rank-11 scaling."""
 from __future__ import annotations
 
 import json
@@ -20,7 +20,7 @@ ZONES = ROOT / "desktop" / "resources" / "data" / "zone-research" / "zones_index
 
 class Kunark120Tests(unittest.TestCase):
     def test_version_and_level_cap(self):
-        self.assertEqual(__version__, "1.1.20")
+        self.assertEqual(__version__, "1.1.21")
         self.assertEqual(MAX_CHARACTER_LEVEL, 55)
 
     def test_rank11_cloak_haste_and_tunic_resources(self):
