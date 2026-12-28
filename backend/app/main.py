@@ -687,6 +687,55 @@ def api_mob_detail(body: MobDetailRequest):
         raise HTTPException(500, f"mob detail failed: {e}") from e
 
 
+@app.get("/api/keep-advisor")
+def api_keep_advisor(
+    q: str = Query(default=""),
+    limit: int = Query(default=12, ge=1, le=40),
+):
+    """Lookup one item, or search the bundled Epic dataset."""
+    from . import keep_advisor as ka
+    if (q or "").strip():
+        return ka.lookup(q, limit=limit)
+    return ka.class_list()
+
+
+@app.get("/api/keep-advisor/classes")
+def api_keep_advisor_classes():
+    from . import keep_advisor as ka
+    return ka.class_list()
+
+
+@app.get("/api/keep-advisor/class")
+def api_keep_advisor_class(name: str = Query(...)):
+    from . import keep_advisor as ka
+    payload = ka.class_items(name)
+    if payload.get("error"):
+        raise HTTPException(404, payload["error"])
+    return payload
+
+
+@app.get("/api/keep-advisor/loot")
+def api_keep_advisor_loot(
+    character: str = Query(default=""),
+    keep_only: bool = Query(default=False),
+    limit: int = Query(default=40, ge=1, le=200),
+):
+    """Recent loot from parsed EQ logs, annotated with keep advice."""
+    from . import keep_advisor as ka
+    return ka.loot_feed(character, keep_only=keep_only, limit=limit)
+
+
+class KeepAdvisorScanRequest(BaseModel):
+    names: list[str] = Field(default_factory=list)
+
+
+@app.post("/api/keep-advisor/scan")
+def api_keep_advisor_scan(body: KeepAdvisorScanRequest):
+    """Check names from an imported inventory file. Does not read the game."""
+    from . import keep_advisor as ka
+    return ka.scan_names(body.names or [])
+
+
 @app.get("/api/quests")
 def api_quests(
     q: str = Query(default=""),

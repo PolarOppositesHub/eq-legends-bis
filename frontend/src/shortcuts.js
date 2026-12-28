@@ -26,6 +26,7 @@ export const SHORTCUTS = [
   { key: 'i', tab: 'search', label: 'Item Search' },
   { key: 'p', tab: 'parser', label: 'Parser' },
   { key: 'a', tab: 'alerts', label: 'Alerts' },
+  { key: 'h', tab: 'keep', label: 'Keep Advisor' },
 ]
 
 const GO = Object.fromEntries(SHORTCUTS.map((row) => [row.key, row.tab]))

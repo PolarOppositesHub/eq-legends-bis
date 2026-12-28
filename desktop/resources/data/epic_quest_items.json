@@ -1,0 +1,2717 @@
+{
+  "license": "CC BY-SA",
+  "attribution": "Epic quest item names and step notes from the EverQuest Legends Wiki (eqlwiki.com) class epic pages and Epic 1.0 Checklist by Zones, used under CC BY-SA 4.0. Beastlord and Berserker epics are EQ Legends additions documented on those pages.",
+  "fetched": "2026-12-28",
+  "sources": [
+    "https://eqlwiki.com/Class_Epic_Quest_List",
+    "https://eqlwiki.com/Epic_1.0_Checklist_by_Zones",
+    "https://eqlegendstools.com/epic-quests/"
+  ],
+  "classes": {
+    "Bard": {
+      "class": "Bard",
+      "epic": "Singing Short Sword",
+      "quest": "Bard Epic Quest",
+      "rewards": [
+        "Singing Short Sword"
+      ],
+      "source": "https://eqlwiki.com/Bard_Epic_Quest",
+      "verified": "eqlwiki Bard Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Torch of Misty",
+          "note": "Stage 1: Konia Swiftfoot gives this for the page 24 top half.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Torch of Ro",
+          "note": "Stage 1: Fajio Knejo gives this after the Torch of Misty.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Torch of Rathe",
+          "note": "Stage 1: Andad Filla gives this after the Torch of Ro.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Proof of Speed",
+          "note": "Stage 1: Misty Tekcihta gives this after the Torch of Rathe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Maestro's Symphony Page 24 Top",
+          "note": "Stage 1 reward. Needed with the other pages and the lute.",
+          "kind": "turn-in",
+          "aliases": [
+            "Maestro's Symphony Page 24 top"
+          ]
+        },
+        {
+          "name": "Solusek Mining Company Invoice",
+          "note": "Stage 2: Baenar Swiftsong gives this after What doll?",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Mechanical Doll",
+          "note": "Stage 2: Marfen Binkdirple gives this for the invoice.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Note for Baenar",
+          "note": "Stage 2: Serra in Unrest gives this for the Mechanical Doll.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Note to Maligar",
+          "note": "Stage 2: Baenar gives this after the Note for Baenar.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Maligar's Head",
+          "note": "Stage 2: loot from Maligar's Enraged Doppleganger.",
+          "kind": "drop"
+        },
+        {
+          "name": "Mahlin's Mystical Bongos",
+          "note": "Stage 2: Baenar gives these for Maligar's Head.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Maestro's Symphony Page 24 Bottom",
+          "note": "Stage 2 reward. Needed at the final turn-in.",
+          "kind": "turn-in",
+          "aliases": [
+            "Maestro's Symphony Page 24 bottom"
+          ]
+        },
+        {
+          "name": "Onyx Drake Gut",
+          "note": "Stage 3: Blackwing in Rathe Mountains. Pre-loot.",
+          "kind": "drop"
+        },
+        {
+          "name": "Red Wurm Gut",
+          "note": "Stage 3: Nezekezena or Phurzikon in Burning Woods.",
+          "kind": "drop"
+        },
+        {
+          "name": "Chromodrac Gut",
+          "note": "Stage 3: Eldrig the Old in Skyfire Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Maestro's Symphony Page 25",
+          "note": "Stage 3: Kelkim Menkia gives this for the three guts.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Alluring Horn",
+          "note": "Stage 4: Quag Maelstrom in Ocean of Tears.",
+          "kind": "drop"
+        },
+        {
+          "name": "Note to Forpar Fizfla",
+          "note": "Stage 4: Vedico Windwhisper gives this for the Alluring Horn.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Forpar's Note to Himself",
+          "note": "Stage 4: Forpar Fizfla gives this for the note.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Kedge Backbone",
+          "note": "Stage 4: Phinigel Autropos, Kedge Keep raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Amygdalan Tendril",
+          "note": "Stage 4: Amygdalan warrior or knight in Plane of Fear.",
+          "kind": "drop"
+        },
+        {
+          "name": "Petrified Werewolf Skull",
+          "note": "Stage 4: a Drolvarg warlord in Karnor's Castle.",
+          "kind": "drop"
+        },
+        {
+          "name": "Mystical Lute Head",
+          "note": "Stage 4 combine at Forpar.",
+          "kind": "combine"
+        },
+        {
+          "name": "Red Dragon Scales",
+          "note": "Stage 5 Bard lute body, and Warrior epic. Skyfire chest, Nagafen, or The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "White Dragon Scales",
+          "note": "Stage 5: Skyfire raid chest, or Lady Vox.",
+          "kind": "drop"
+        },
+        {
+          "name": "Metal Bits",
+          "note": "Stage 5: smithing or bought. Bard lute body.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Mystical Lute Body",
+          "note": "Stage 5: Forpar gives this for scales and Metal Bits.",
+          "kind": "combine"
+        },
+        {
+          "name": "Undead Dragongut Strings",
+          "note": "Stage 6: Trakanon, Old Sebilis raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Mystical Lute",
+          "note": "Stage 6: Forpar combines head, body, and strings.",
+          "kind": "combine"
+        },
+        {
+          "name": "Singing Short Sword",
+          "note": "Bard Epic reward from Baldric Slezaf.",
+          "kind": "reward"
+        },
+        {
+          "name": "Ripped Qeynos Bards Guild Flyer",
+          "note": "Listed on the eqlwiki item page as related to Bard Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        }
+      ]
+    },
+    "Beastlord": {
+      "class": "Beastlord",
+      "epic": "Claw of the Savage Spirit",
+      "quest": "Beastlord Epic Quest",
+      "rewards": [
+        "Claw of the Savage Spirit (Claw 1)",
+        "Claw of the Savage Spirit (Claw 2)",
+        "Claw of the Savage Spirit"
+      ],
+      "source": "https://eqlwiki.com/Beastlord_Epic_Quest",
+      "verified": "EQ Legends Beastlord Epic, documented on eqlwiki (fetched 2026-12-28). Not a classic EQ 1.0 quest; Beastlords had no Epic 1.0.",
+      "items": [
+        {
+          "name": "Ancient War Commendation",
+          "note": "Stage 1: Skeletal warlord in Karnor's Castle. Needed before Dumu starts the quest.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Official Seal of the Khati Sha",
+          "note": "Stage 1: Dumu gives this with the Carved Wooden Chest. Scouts hand it back.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Carved Wooden Chest",
+          "note": "Stage 1 container for the six wrapped totems.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Totem of the Gorilla",
+          "note": "Stage 2: The Spirit of Rage, Emerald Jungle.",
+          "kind": "drop"
+        },
+        {
+          "name": "Wrapped Gorilla Totem",
+          "note": "Stage 2: Scout Vyrak wraps the gorilla totem.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Totem of the Ice Bear",
+          "note": "Stage 2: The Icebound Spirit, Permafrost.",
+          "kind": "drop"
+        },
+        {
+          "name": "Wrapped Ice Bear Totem",
+          "note": "Stage 2: Scout Saoirse wraps the ice bear totem.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Totem of the Spider",
+          "note": "Stage 2: The Spirit of Decay, The Feerrott.",
+          "kind": "drop"
+        },
+        {
+          "name": "Wrapped Spider Totem",
+          "note": "Stage 2: Scout Noglak wraps the spider totem.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Totem of the Wolf",
+          "note": "Stage 2: The Spirit of Malevolence, Lesser Faydark.",
+          "kind": "drop"
+        },
+        {
+          "name": "Wrapped Wolf Totem",
+          "note": "Stage 2: Scout Rauntiq wraps the wolf totem.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Totem of the Watcher",
+          "note": "Stage 2: The Spirit of Torment, Stonebrunt Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Wrapped Watcher Totem",
+          "note": "Stage 2: Scout Skogsra wraps the watcher totem.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Totem of the Alligator",
+          "note": "Stage 2: The Spirit of Sorrow, Swamp of No Hope.",
+          "kind": "drop"
+        },
+        {
+          "name": "Wrapped Alligator Totem",
+          "note": "Stage 2: Scout ODyer wraps the alligator totem.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Sealed Box of Totems",
+          "note": "Stage 2: combine the six wrapped totems in the chest.",
+          "kind": "combine"
+        },
+        {
+          "name": "Seal of Elder Dumu",
+          "note": "Stage 2: Dumu gives this for the sealed totem box.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Black Silk Sack",
+          "note": "Stage 3: Scout Shmoj in Timorous Deep.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Shards of Broken Glass",
+          "note": "Stage 3: each of the six Draz Nurakk's Images. Need six.",
+          "kind": "drop",
+          "aliases": [
+            "Shard of Broken Glass"
+          ]
+        },
+        {
+          "name": "Sack of Broken Glass",
+          "note": "Stage 3: combine six shards in the Black Silk Sack.",
+          "kind": "combine"
+        },
+        {
+          "name": "Note for Zimor",
+          "note": "Stage 3: Dumu gives this for the Sack of Broken Glass.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Zimor's Receipt",
+          "note": "Stage 4: Librarian Zimor in Cabilis.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Paqas's Collection Box",
+          "note": "Stage 4: Weapons Master Paqas in Butcherblock.",
+          "kind": "turn-in",
+          "aliases": [
+            "Paqas Collection Box"
+          ]
+        },
+        {
+          "name": "Gem of the Void",
+          "note": "Stage 4: Spectral Champion or Commander in Trakanon's Teeth. Need two.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Chunk of Dense Fungal Padding",
+          "note": "Stage 4: myconids in Old Sebilis.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Shard of Skyiron",
+          "note": "Stage 4: Mighty Golem in City of Mist.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Sealed Collection Box",
+          "note": "Stage 4: combine skyiron, two void gems, and fungal padding.",
+          "kind": "combine"
+        },
+        {
+          "name": "Jagged Claw of Rending",
+          "note": "Stage 4: Paqas gives two of these. Needed to hurt Draz Nurakk.",
+          "kind": "turn-in",
+          "aliases": [
+            "Jagged Claws of Rending"
+          ]
+        },
+        {
+          "name": "Khati Sha Seal of War",
+          "note": "Stage 4-5: Dumu gives this. Keep it for the final box.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Acrylia Gilded Box",
+          "note": "Stage 4: Dumu gives this for the final combine.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Draz Nurakk's Head",
+          "note": "Stage 5: loot from Draz Nurakk in Kaesora.",
+          "kind": "drop"
+        },
+        {
+          "name": "Sealed Gilded Wooden Chest",
+          "note": "Stage 5: combine head, seal, and both jagged claws.",
+          "kind": "combine"
+        },
+        {
+          "name": "Claw of the Savage Spirit (Claw 1)",
+          "note": "Beastlord Epic reward.",
+          "kind": "reward",
+          "aliases": [
+            "Claw of the Savage Spirit"
+          ]
+        },
+        {
+          "name": "Claw of the Savage Spirit (Claw 2)",
+          "note": "Beastlord Epic reward. Same in-game name as Claw 1.",
+          "kind": "reward",
+          "aliases": [
+            "Claw of the Savage Spirit"
+          ]
+        }
+      ]
+    },
+    "Berserker": {
+      "class": "Berserker",
+      "epic": "Kerasian Axe of Ire",
+      "quest": "Berserker Epic Quest",
+      "rewards": [
+        "Kerasian Axe of Ire"
+      ],
+      "source": "https://eqlwiki.com/Berserker_Epic_Quest",
+      "verified": "EQ Legends Berserker Epic, documented on eqlwiki (fetched 2026-12-28). Not a classic EQ 1.0 quest; Berserkers had no Epic 1.0.",
+      "items": [
+        {
+          "name": "Throwing Axe of the Spirit",
+          "note": "Stage 1: Keras McArik gives this with the Medal of Blood.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Medal of Blood",
+          "note": "Stage 1 medal. Hand it back with the Bloodbeast Tooth.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Bore Axes of the Spirit",
+          "note": "Stage 2: Lingering Axefall. Temporary throwing axes.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Bloodbeast Tooth",
+          "note": "Stage 2: Impervious Bloodbeast in Lake of Ill Omen.",
+          "kind": "drop"
+        },
+        {
+          "name": "McArik-Crafted Bandage",
+          "note": "Stage 2: Keras gives this with the Medal of Mirages.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Medal of Mirages",
+          "note": "Stage 2 medal. Hand it back with the Image Essence.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Sealed Note for Mardic",
+          "note": "Stage 3: Keras gives this after I am ready for this challenge.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Axe of Lost Souls",
+          "note": "Stage 3: Berserker's Image in the sealed room.",
+          "kind": "drop",
+          "aliases": [
+            "Berserker`s Image axe"
+          ]
+        },
+        {
+          "name": "Image Essence",
+          "note": "Stage 3: Mardic Crimsonsteel after the sealed-room fight.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Medal of Strategy",
+          "note": "Stage 3 medal. Hand it back with the Bone Trinket.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Note for Treanik",
+          "note": "Stage 4: Keras gives this after I will strategize in battle.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Treanik's Tarnished Axe",
+          "note": "Stage 4: Praklion of the Cauldron in Dagnor's Cauldron.",
+          "kind": "drop"
+        },
+        {
+          "name": "Bone Trinket",
+          "note": "Stage 4: Treanik Ireblade gives this for the tarnished axe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Medal of Fervid Rage",
+          "note": "Stage 4 medal. Hand it back with the Burning Essence.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Burning Essence of Rage",
+          "note": "Stage 5: Ireblind Imp in Plane of Fear. Pre-loot.",
+          "kind": "drop"
+        },
+        {
+          "name": "Medal of Hunting",
+          "note": "Stage 5 medal. Hand it back with the reagent bag.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "McArik Reagent Satchel",
+          "note": "Stage 6: Keras gives this bag for the hunting combine.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Decaying Liver",
+          "note": "Stage 6: Disease-Ridden Gorilla in Emerald Jungle.",
+          "kind": "drop"
+        },
+        {
+          "name": "Gnashing Kobold Paw",
+          "note": "Stage 6: Gnashing Kobold in Stonebrunt Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Scent Gland",
+          "note": "Stage 6: Reeking Skunk in Toxxulia Forest. Keras calls it a poison sac.",
+          "kind": "drop",
+          "aliases": [
+            "Skunk Scent Gland"
+          ]
+        },
+        {
+          "name": "Gate Potion",
+          "note": "Stage 6: alchemy, or bought. Combined in the satchel.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Bag of Image Essence Dust",
+          "note": "Stage 6: combine liver, paw, gland, and Gate Potion.",
+          "kind": "combine"
+        },
+        {
+          "name": "Medal of Mastery",
+          "note": "Stage 6 medal. Needed at the final turn-in.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Maniac's Garbled Tome",
+          "note": "Stage 7: Raving Goblinmaster in Warsliks Woods.",
+          "kind": "drop"
+        },
+        {
+          "name": "Kerasian Axe of Ire",
+          "note": "Berserker Epic reward from Keras McArik.",
+          "kind": "reward"
+        }
+      ]
+    },
+    "Cleric": {
+      "class": "Cleric",
+      "epic": "Water Sprinkler of Nem Ankh",
+      "quest": "Cleric Epic Quest",
+      "rewards": [
+        "Water Sprinkler of Nem Ankh"
+      ],
+      "source": "https://eqlwiki.com/Cleric_Epic_Quest",
+      "verified": "eqlwiki Cleric Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Lord Bergurgle's Crown",
+          "note": "Stage 1: Lord Bergurgle in Lake Rathetear. Pre-loot. Wiki says No Trade.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Oil of Fennin Ro",
+          "note": "Stage 1: Shmendrik gives this. Not needed later, but it is a quest item.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Damaged Goblin Crown",
+          "note": "Stage 1: A Spirit of Flame after Shmendrik dies.",
+          "kind": "drop"
+        },
+        {
+          "name": "Ornate Sea Shell (I)",
+          "note": "Stage 1: Natasha Whitewater gives this for the Damaged Goblin Crown.",
+          "kind": "turn-in",
+          "aliases": [
+            "Ornate Sea Shell"
+          ]
+        },
+        {
+          "name": "Coral Statue of Tarew",
+          "note": "Stage 1: Omat Vastsea gives this for the first shell.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Blood Soaked Plasmatic Priest Robe",
+          "note": "Stage 1: A Plasmatic Priest in the Temple of Solusek Ro.",
+          "kind": "drop"
+        },
+        {
+          "name": "Orb of Frozen Water",
+          "note": "Stage 1: Omat gives this for the plasmatic robe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Lord Gimblox's Signet Ring",
+          "note": "Stage 2: Lord Gimblox in Solusek's Eye. Pre-loot. Wiki says No Trade.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Ornate Sea Shell (II)",
+          "note": "Stage 2: Natasha gives this for Gimblox's ring.",
+          "kind": "turn-in",
+          "aliases": [
+            "Ornate Sea Shell"
+          ]
+        },
+        {
+          "name": "Message to Natasha",
+          "note": "Stage 2: Naxot Deepwater in Burning Woods.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Sceptre of Ixiblat Fer",
+          "note": "Stage 2: Ixiblat Fer in Burning Woods.",
+          "kind": "drop"
+        },
+        {
+          "name": "Singed Scroll",
+          "note": "Stage 2: Overking Bathezid, Chardok raid. Wiki lists A Singed Scroll.",
+          "kind": "drop",
+          "aliases": [
+            "A Singed Scroll"
+          ],
+          "no_trade": true
+        },
+        {
+          "name": "Orb of Clear Water",
+          "note": "Stage 2: Omat gives this for the sceptre and scroll.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Shimmering Pearl",
+          "note": "Stage 3: Natasha gives this for the Message to Natasha.",
+          "kind": "turn-in",
+          "aliases": [
+            "Shimmering Pearl*"
+          ]
+        },
+        {
+          "name": "Swirling Pearl",
+          "note": "Stage 3: Zordak Ragefire gives this with the box of bindings.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Zordak's Box of Bindings",
+          "note": "Stage 3 container for the four Pearlescent Fragments.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Pearlescent Fragment",
+          "note": "Stage 3: drakes, wurms, and wyverns in Skyfire. Need four.",
+          "kind": "drop",
+          "aliases": [
+            "4 Pearlescent Fragments",
+            "Pearlescent Fragments"
+          ],
+          "no_trade": true
+        },
+        {
+          "name": "Assembled Pearlescent Shard",
+          "note": "Stage 3: combine four fragments in the box.",
+          "kind": "combine"
+        },
+        {
+          "name": "Pearlescent Seal",
+          "note": "Stage 3: Warder Cecilia in Skyfire Mountains.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Impure Heart of Zordak Ragefire",
+          "note": "Stage 3: Zordakalicus Ragefire.",
+          "kind": "drop",
+          "aliases": [
+            "Heart of Zordak Ragefire"
+          ]
+        },
+        {
+          "name": "Zordak Ragefire's Heart",
+          "note": "Stage 3: combine swirling pearl and seal in the impure heart.",
+          "kind": "combine"
+        },
+        {
+          "name": "Orb of Vapor",
+          "note": "Stage 3: Omat gives this for Zordak Ragefire's Heart.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Orb of the Triumvirate",
+          "note": "Stage 4: Jhassad Oceanson takes all three orbs.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Water Sprinkler of Nem Ankh",
+          "note": "Cleric Epic reward from the Avatar of Water.",
+          "kind": "reward"
+        }
+      ]
+    },
+    "Druid": {
+      "class": "Druid",
+      "epic": "Nature Walkers Scimitar",
+      "quest": "Druid Epic Quest",
+      "rewards": [
+        "Nature Walkers Scimitar"
+      ],
+      "source": "https://eqlwiki.com/Druid_Epic_Quest",
+      "verified": "eqlwiki Druid Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0. First four stages are shared with the Ranger epic.",
+      "items": [
+        {
+          "name": "Worn Note",
+          "note": "Stage 1: Telin Darkforest after I will take action. Shared Druid/Ranger.",
+          "kind": "turn-in",
+          "aliases": [
+            "Worn note"
+          ]
+        },
+        {
+          "name": "Faelin's Ring",
+          "note": "Stage 1: Faelin Bloodbriar in Greater Faydark.",
+          "kind": "turn-in",
+          "aliases": [
+            "Faelin`s Ring"
+          ]
+        },
+        {
+          "name": "Dark Metal Coin",
+          "note": "Stage 1: Giz X`Tin in Kithicor Forest.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Worn Dark Metal Coin",
+          "note": "Stage 1: Telin returns the coin changed.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Braided Grass Amulet",
+          "note": "Stage 1: Althele in Eastern Plains of Karana.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Fleshbound Tome",
+          "note": "Stage 1: Dark Elf Corruptor. Shared Druid/Ranger.",
+          "kind": "drop"
+        },
+        {
+          "name": "Earth Stained Note",
+          "note": "Stage 1: Althele gives this for the tome.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Shiny Tin Bowl",
+          "note": "Stage 1: Ella Foodcrafter. Keep it; Ranger later hands it in.",
+          "kind": "turn-in",
+          "aliases": [
+            "Shiny tin bowl"
+          ]
+        },
+        {
+          "name": "Chilled Tundra Root",
+          "note": "Stage 2: forage in Everfrost Peaks.",
+          "kind": "forage"
+        },
+        {
+          "name": "Ripened Heartfruit",
+          "note": "Stage 2: forage in Greater Faydark.",
+          "kind": "forage"
+        },
+        {
+          "name": "Speckled Molded Mushroom",
+          "note": "Stage 2: forage in Innothule Swamp.",
+          "kind": "forage"
+        },
+        {
+          "name": "Sweetened Mudroot",
+          "note": "Stage 2: forage in Misty Thicket.",
+          "kind": "forage"
+        },
+        {
+          "name": "Hardened Mixture",
+          "note": "Stage 2: combine the four foraged items in the bowl.",
+          "kind": "combine"
+        },
+        {
+          "name": "Crushed Pot",
+          "note": "Stage 3: Alrik Farsight in Timorous Deep.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Grocery List",
+          "note": "Stage 3: Farios Elianos in Southern Felwithe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Bag of Provisions",
+          "note": "Stage 3: Merchant Nora in Northern Felwithe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Receipt",
+          "note": "Stage 3: Farios gives this for the bag of provisions.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ancient Pattern",
+          "note": "Stage 3: Alrik gives this for the receipt.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Rose of Firiona",
+          "note": "Stage 3: forage in Tomar's Terrorfields.",
+          "kind": "forage"
+        },
+        {
+          "name": "Wood Painting",
+          "note": "Stage 3: Merdan Fleetfoot in Surefall Glade.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Silver Chained Locket",
+          "note": "Stage 3: a human skeleton in Frontier Mountains.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Platinum Speckled Powder",
+          "note": "Stage 3: Niera Farbreeze in Surefall Glade.",
+          "kind": "turn-in",
+          "aliases": [
+            "Platinum speckled powder"
+          ]
+        },
+        {
+          "name": "Jade Reaver",
+          "note": "Stage 3: a black reaver in City of Mist, or bought.",
+          "kind": "drop"
+        },
+        {
+          "name": "Enchanted Clay",
+          "note": "Stage 3: Kinlo Strongarm in North Kaladim.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Runecrested Bowl",
+          "note": "Stage 3: pottery combine of pattern, powder, and clay.",
+          "kind": "combine"
+        },
+        {
+          "name": "Softly Glowing Stone",
+          "note": "Stage 4: Ella Foodcrafter.",
+          "kind": "turn-in",
+          "aliases": [
+            "Softly glowing stone"
+          ]
+        },
+        {
+          "name": "Pulsing Green Stone",
+          "note": "Stage 4: Drusella Sathir, Karnor's Castle raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Warmly Glowing Stone",
+          "note": "Stage 4: Foloal Stormforest in Tomar's Terrorfields.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Chunk of Tundra",
+          "note": "Stage 5: corrupted wooly mammoth in Everfrost.",
+          "kind": "drop"
+        },
+        {
+          "name": "Clean Lakewater",
+          "note": "Stage 5: corrupted shaman in Lake Rathetear.",
+          "kind": "drop"
+        },
+        {
+          "name": "Ancient Rock",
+          "note": "Stage 5: corrupted hill giant in Rathe Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Warm Pulsing Treant Heart",
+          "note": "Stage 5: Withered treant in Northern Karana.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Cleansed Spirit of Antonica",
+          "note": "Stage 5: Yeka Ias in Southern Karana.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Kedge Cave Crystals",
+          "note": "Stage 6: corrupted seahorse in Kedge Keep.",
+          "kind": "drop"
+        },
+        {
+          "name": "Ocean of Tears Seavines",
+          "note": "Stage 6: corrupted seafury cyclops.",
+          "kind": "drop"
+        },
+        {
+          "name": "Green Heartwood Branch",
+          "note": "Stage 6: corrupted brownie in Lesser Faydark.",
+          "kind": "drop"
+        },
+        {
+          "name": "Gleaming Unicorn Horn",
+          "note": "Stage 6: Pained Unicorn in Lesser Faydark.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Cleansed Spirit of Faydwer",
+          "note": "Stage 6: Silox Azrix in Ak'Anon.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Froglok Essence",
+          "note": "Stage 7: Ulump Pujluk in Swamp of No Hope.",
+          "kind": "drop"
+        },
+        {
+          "name": "Green Tree Bark",
+          "note": "Stage 7: corrupted gorilla in Emerald Jungle.",
+          "kind": "drop"
+        },
+        {
+          "name": "Pure Lakewater",
+          "note": "Stage 7: corrupted barracuda in Lake of Ill Omen.",
+          "kind": "drop"
+        },
+        {
+          "name": "Pod of Seawater",
+          "note": "Stage 7: Faydedar, Lake of Ill Omen raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Cleansed Spirit of Kunark",
+          "note": "Stage 7: Nekexin Virulence in The Overthere.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Elaborate Scimitar",
+          "note": "Stage 8: Ella Foodcrafter. Handed in at the end.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Nature Walkers Scimitar",
+          "note": "Druid Epic reward from Xanuusus.",
+          "kind": "reward"
+        },
+        {
+          "name": "Summoned: Firefly Globe",
+          "note": "Listed on the eqlwiki item page as related to Druid Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        }
+      ]
+    },
+    "Enchanter": {
+      "class": "Enchanter",
+      "epic": "Staff of the Serpent",
+      "quest": "Enchanter Epic Quest",
+      "rewards": [
+        "Staff of the Serpent"
+      ],
+      "source": "https://eqlwiki.com/Enchanter_Epic_Quest",
+      "verified": "eqlwiki Enchanter Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Empty Ink Vial",
+          "note": "Stage 1: Reania Jukle in Qeynos Aqueducts.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ink of the Dark",
+          "note": "Stage 1: charmed ghoul scribe in Lower Guk.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Shining Metallic Robes",
+          "note": "Stage 1 Enchanter and optional Rogue turn-in. Ghoul arch magi, Lower Guk.",
+          "kind": "drop"
+        },
+        {
+          "name": "Mechanical Pen",
+          "note": "Stage 1: Rilgor Plegnog in Ak'Anon.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Quill",
+          "note": "Stage 1: vendor supply for Chrislin Baker.",
+          "kind": "vendor",
+          "aliases": [
+            "A Quill"
+          ]
+        },
+        {
+          "name": "Piece of Parchment",
+          "note": "Stage 1: vendor supply for Chrislin Baker.",
+          "kind": "vendor"
+        },
+        {
+          "name": "White Paper",
+          "note": "Stage 1: Thrackin Griften in Western Plains of Karana.",
+          "kind": "drop"
+        },
+        {
+          "name": "Copy of Notes",
+          "note": "Stage 1: Stofo Olan gives this for ink, pen, and paper.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Jeb's Seal",
+          "note": "Stage 1: Jeb Lumsed. Keep it; never hand it back.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Enchanters Sack",
+          "note": "Ask a master for a sack. Needed for each test and the last combine.",
+          "kind": "turn-in",
+          "aliases": [
+            "Enchanter's Sack"
+          ]
+        },
+        {
+          "name": "Head of a Prince",
+          "note": "Stage 2: Prince Selrach Di'zok, Chardok raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Chalice of Kings",
+          "note": "Stage 2: Joren Nobleheart in Southern Felwithe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Xolion Rod",
+          "note": "Stage 2: Vessel Drozlin in Cabilis.",
+          "kind": "drop"
+        },
+        {
+          "name": "Innoruuk's Word",
+          "note": "Stage 2: Verina Tomb in Neriak Third Gate.",
+          "kind": "drop"
+        },
+        {
+          "name": "Snow Blossoms",
+          "note": "Stage 2: Oggok hand-ins.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "1st Piece of Staff",
+          "note": "Stage 2: Modani Qu`Loni.",
+          "kind": "turn-in",
+          "aliases": [
+            "First Piece of Staff"
+          ]
+        },
+        {
+          "name": "Spoon",
+          "note": "Stage 3: Cazel in Oasis of Marr.",
+          "kind": "drop"
+        },
+        {
+          "name": "The One Key",
+          "note": "Stage 3: ground spawn in The Overthere.",
+          "kind": "ground"
+        },
+        {
+          "name": "Lost Scroll",
+          "note": "Stage 3: ground spawn in Crypt of Dalnir.",
+          "kind": "ground"
+        },
+        {
+          "name": "Charm and Sacrifice",
+          "note": "Stage 3: Plane of Sky quest room table.",
+          "kind": "ground"
+        },
+        {
+          "name": "2nd Piece of Staff",
+          "note": "Stage 3: Mizzle Gepple.",
+          "kind": "turn-in",
+          "aliases": [
+            "Second Piece of Staff"
+          ]
+        },
+        {
+          "name": "Dull Diamond",
+          "note": "Stage 4: Nadia Starfeast after Dull Diamond.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Dull Sapphire",
+          "note": "Stage 4: Nadia Starfeast.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Dull Ruby",
+          "note": "Stage 4: Nadia Starfeast.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Dull Emerald",
+          "note": "Stage 4: Nadia Starfeast.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Enchanted Diamond",
+          "note": "Stage 4: spectral librarian in Kaesora.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Enchanted Sapphire",
+          "note": "Stage 4: Felia Goldenwing in Skyfire.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Enchanted Ruby",
+          "note": "Stage 4: Wraith of Jaxion in City of Mist.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Enchanted Emerald",
+          "note": "Stage 4: Impaler Tzilug in The Overthere.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "3rd Piece of Staff",
+          "note": "Stage 4: Nadia Starfeast.",
+          "kind": "turn-in",
+          "aliases": [
+            "Third Piece of Staff"
+          ]
+        },
+        {
+          "name": "Head of the Serpent",
+          "note": "Stage 5: Wraith of a Shissir in Plane of Fear.",
+          "kind": "drop"
+        },
+        {
+          "name": "Essence of a Ghost",
+          "note": "Stage 5: The Ghost of Kindle in The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Essence of a Vampire",
+          "note": "Stage 5: a forsaken revenant in Plane of Hate.",
+          "kind": "drop"
+        },
+        {
+          "name": "Sands of the Mystics",
+          "note": "Stage 5: The Tangrin in Field of Bone.",
+          "kind": "drop"
+        },
+        {
+          "name": "4th Piece of Staff",
+          "note": "Stage 5: Polzin Mrid.",
+          "kind": "turn-in",
+          "aliases": [
+            "Fourth Piece of Staff"
+          ]
+        },
+        {
+          "name": "Bundle of Staves",
+          "note": "Stage 6: combine the four pieces in a sack.",
+          "kind": "combine"
+        },
+        {
+          "name": "Staff of the Serpent",
+          "note": "Enchanter Epic reward from Jeb Lumsed.",
+          "kind": "reward"
+        },
+        {
+          "name": "Gift to Bozlum",
+          "note": "Listed on the eqlwiki item page as related to Enchanter Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        },
+        {
+          "name": "Large Muddy Sandals",
+          "note": "Listed on the eqlwiki item page as related to Enchanter Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        },
+        {
+          "name": "Scribbled Parchment",
+          "note": "Listed on the eqlwiki item page as related to Enchanter Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        }
+      ]
+    },
+    "Magician": {
+      "class": "Magician",
+      "epic": "Orb of Mastery",
+      "quest": "Magician Epic Quest",
+      "rewards": [
+        "Orb of Mastery"
+      ],
+      "source": "https://eqlwiki.com/Magician_Epic_Quest",
+      "verified": "eqlwiki Magician Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Token of Mastery",
+          "note": "Optional: Rykas gives this for Jahsohn Ak`sot.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Torn Page of Magi`kot pg. 1",
+          "note": "Stage 1: enraged dread wolf, Kithicor Forest.",
+          "kind": "drop",
+          "aliases": [
+            "Torn Page of Magi'kot pg. 1"
+          ]
+        },
+        {
+          "name": "Torn Page of Magi`kot pg. 2",
+          "note": "Stage 1: a tentacle terror, Estate of Unrest.",
+          "kind": "drop",
+          "aliases": [
+            "Torn Page of Magi'kot pg. 2"
+          ]
+        },
+        {
+          "name": "Torn Page of Magi`kot pg. 3",
+          "note": "Stage 1: a bloodthirsty ghoul, Lower Guk.",
+          "kind": "drop",
+          "aliases": [
+            "Torn Page of Magi'kot pg. 3"
+          ]
+        },
+        {
+          "name": "Words of Magi`kot",
+          "note": "Stage 1: Jahsohn Ak`sot.",
+          "kind": "turn-in",
+          "aliases": [
+            "Words of Magi'kot"
+          ]
+        },
+        {
+          "name": "Power of Wind",
+          "note": "Stage 1: a gypsy dancer in Mistmoore.",
+          "kind": "drop"
+        },
+        {
+          "name": "Power of Fire",
+          "note": "Stage 1: lava elemental in Solusek's Eye.",
+          "kind": "drop"
+        },
+        {
+          "name": "Power of Water",
+          "note": "Stage 1: a ravener in Kaesora.",
+          "kind": "drop"
+        },
+        {
+          "name": "Power of Earth",
+          "note": "Stage 1: a fairy guard in Lesser Faydark.",
+          "kind": "drop"
+        },
+        {
+          "name": "Power of the Elements",
+          "note": "Stage 1: Walnan in Butcherblock.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Torn Page of Mastery Earth",
+          "note": "Stage 1: Najena magicians, or alligators in Cazic-Thule.",
+          "kind": "drop"
+        },
+        {
+          "name": "Torn Page of Mastery Fire",
+          "note": "Stage 1: Najena magicians, or alligators in Cazic-Thule.",
+          "kind": "drop"
+        },
+        {
+          "name": "Torn Page of Mastery Water",
+          "note": "Stage 1: Najena magicians, or alligators in Cazic-Thule.",
+          "kind": "drop"
+        },
+        {
+          "name": "Torn Page of Mastery Wind",
+          "note": "Stage 1: Najena magicians, or alligators in Cazic-Thule.",
+          "kind": "drop"
+        },
+        {
+          "name": "Words of Mastery",
+          "note": "Stage 1: Akksstaff in Najena.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Power of the Orb",
+          "note": "Stage 1: Rykas in Lake Rathetear.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Torch of the Elements",
+          "note": "Stage 2: Neh`Ashiir in City of Mist.",
+          "kind": "drop"
+        },
+        {
+          "name": "Burning Embers",
+          "note": "Stage 2: Phurzikon, Nezekezena, or Gylton in Burning Woods.",
+          "kind": "drop"
+        },
+        {
+          "name": "Blazing Wand",
+          "note": "Stage 2: Undertow in Kedge Keep.",
+          "kind": "drop"
+        },
+        {
+          "name": "Element of Fire",
+          "note": "Stage 2: Jennus Lyklobar in Skyfire.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "A Shovel",
+          "note": "Stage 3: Najena. Needed for Shovel of Ponz.",
+          "kind": "drop"
+        },
+        {
+          "name": "A Broom",
+          "note": "Stage 3: Najena. Needed for Broom of Trilon.",
+          "kind": "drop"
+        },
+        {
+          "name": "Ruby",
+          "note": "Stage 3: Shovel of Ponz component. Bought or looted.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Gargoyle Eye",
+          "note": "Stage 3: Shovel of Ponz component.",
+          "kind": "drop"
+        },
+        {
+          "name": "Hill Giant Toes",
+          "note": "Stage 3: Shovel of Ponz component.",
+          "kind": "drop"
+        },
+        {
+          "name": "Shovel of Ponz",
+          "note": "Stage 3: Vira in the Temple of Solusek Ro.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Star Ruby",
+          "note": "Stage 3: Broom of Trilon component.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Griffon Feathers",
+          "note": "Stage 3: Broom of Trilon component.",
+          "kind": "drop",
+          "aliases": [
+            "Griffin Feathers"
+          ]
+        },
+        {
+          "name": "Cyclops Toes",
+          "note": "Stage 3: Broom of Trilon component.",
+          "kind": "drop"
+        },
+        {
+          "name": "Broom of Trilon",
+          "note": "Stage 3: Vira in the Temple of Solusek Ro.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Staff of Elemental Mastery: Earth",
+          "note": "Stage 3: Magi P`Tasa in Plane of Hate.",
+          "kind": "drop"
+        },
+        {
+          "name": "Dirt of Underfoot",
+          "note": "Stage 3: Slixin Klex in Burning Woods.",
+          "kind": "drop"
+        },
+        {
+          "name": "Element of Earth",
+          "note": "Stage 3: Tiblner Milnik in The Overthere.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Staff of Elemental Mastery: Water",
+          "note": "Stage 4: Phinigel Autropos, Kedge Keep raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Tears of Erollisi",
+          "note": "Stage 4: Captain Rottgrime in Karnor's Castle.",
+          "kind": "drop"
+        },
+        {
+          "name": "Rain of Karana",
+          "note": "Stage 4: Tarbul Earthstrider in Eastern Plains of Karana.",
+          "kind": "drop"
+        },
+        {
+          "name": "Element of Water",
+          "note": "Stage 4: Jinalis Andir in Dagnor's Cauldron.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Crown of Elemental Mastery",
+          "note": "Stage 5: Plane of Sky island 7.",
+          "kind": "drop",
+          "aliases": [
+            "Crown Of Elemental Mastery"
+          ]
+        },
+        {
+          "name": "Elemental Binder",
+          "note": "Stage 5: elementals in The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Pegasus Feather Cloak",
+          "note": "Stage 5: Quillmane, or Keeper of Souls in Plane of Sky.",
+          "kind": "drop"
+        },
+        {
+          "name": "Element of Wind",
+          "note": "Stage 5: Kihun Solstin in Plane of Sky.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Orb of Mastery",
+          "note": "Magician Epic reward from the Master of Elements.",
+          "kind": "reward"
+        }
+      ]
+    },
+    "Monk": {
+      "class": "Monk",
+      "epic": "Celestial Fists",
+      "quest": "Monk Epic Quest",
+      "rewards": [
+        "Celestial Fists"
+      ],
+      "source": "https://eqlwiki.com/Monk_Epic_Quest",
+      "verified": "eqlwiki Monk Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0. Robe of the Lost Circle can also come from the Whistling Fist subquest.",
+      "items": [
+        {
+          "name": "Robe of the Lost Circle",
+          "note": "Stage 1: Brother Zephyl or Brother Qwinn, or the Lost Circle subquest. Wiki says No Trade.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "A Metal Pipe",
+          "note": "Stage 1: Fi from an iksar betrayer in Chardok, Zan from a drolvarg pawbuster. Two different items share this name.",
+          "kind": "drop",
+          "aliases": [
+            "A Metal Pipe (Fi)",
+            "A Metal Pipe (Zan)"
+          ],
+          "no_trade": true
+        },
+        {
+          "name": "Robe of the Whistling Fists",
+          "note": "Stage 1: Brother Balatin in Dreadlands.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Immortals",
+          "note": "Stage 2: named creatures in Skyfire Mountains. Wiki says No Trade.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Danl's Reference",
+          "note": "Stage 2: Tomekeeper Danl in Erudin.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Celestial Fists (book)",
+          "note": "Stage 2: Lheao in Timorous Deep. Keep until Stage 7.",
+          "kind": "turn-in",
+          "aliases": [
+            "Celestial Fists book"
+          ]
+        },
+        {
+          "name": "Charred Scale",
+          "note": "Stage 3: Eejag in Lavastorm.",
+          "kind": "drop"
+        },
+        {
+          "name": "Breath of Gwan",
+          "note": "Stage 4: Gwan in Plane of Sky.",
+          "kind": "drop"
+        },
+        {
+          "name": "Trunt's Head",
+          "note": "Stage 5: Trunt in Mines of Nurga.",
+          "kind": "drop"
+        },
+        {
+          "name": "Eye of Kaiaren",
+          "note": "Stage 6: Astral Projection in The Overthere.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Demon Fangs",
+          "note": "Stage 6: Xenevorash in Lake of Ill Omen.",
+          "kind": "drop"
+        },
+        {
+          "name": "Book of Celestial Fists",
+          "note": "Stage 7: sane Kaiaren swaps the first book for this.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Celestial Fists",
+          "note": "Monk Epic reward from the sane Kaiaren.",
+          "kind": "reward"
+        },
+        {
+          "name": "Rare Robe Pattern",
+          "note": "Lost Circle subquest component named on the Monk epic page.",
+          "kind": "drop"
+        },
+        {
+          "name": "The Idol",
+          "note": "Lost Circle subquest: Raster of Guk.",
+          "kind": "drop"
+        }
+      ]
+    },
+    "Necromancer": {
+      "class": "Necromancer",
+      "epic": "Scythe of the Shadowed Soul",
+      "quest": "Necromancer Epic Quest",
+      "rewards": [
+        "Scythe of the Shadowed Soul"
+      ],
+      "source": "https://eqlwiki.com/Necromancer_Epic_Quest",
+      "verified": "eqlwiki Necromancer Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Head of Sir Edwin Motte",
+          "note": "Stage 1: Sir Edwin Motte, often East Freeport.",
+          "kind": "drop",
+          "aliases": [
+            "The head of Sir Edwin Motte"
+          ]
+        },
+        {
+          "name": "Symbol of the Apprentice",
+          "note": "Stage 1: Kazen Fecae.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Twisted Symbol of the Apprentice",
+          "note": "Stage 2: Venenzi Oberzendi.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Flowing Black Robe",
+          "note": "Stage 2: Najena, or bought.",
+          "kind": "drop"
+        },
+        {
+          "name": "Rolling Stone Moss",
+          "note": "Stage 2: Venenzi gives this for the robe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Symbol of the Serpent",
+          "note": "Stage 2: Emkel Kabae.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Scaled Symbol of the Serpent",
+          "note": "Stage 3: Ssessthrass.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Manisi Herb",
+          "note": "Stage 3: Grand Herbalist Mak`ha in Chardok.",
+          "kind": "drop"
+        },
+        {
+          "name": "Refined Manisi Herb",
+          "note": "Stage 3: Ssessthrass.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Symbol of Testing",
+          "note": "Stage 3: Emkel Kabae.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Symbol of Insanity",
+          "note": "Stage 4: a tortured soul in Lake Rathetear.",
+          "kind": "drop"
+        },
+        {
+          "name": "Drendico's Journal",
+          "note": "Stage 5: Drendico Metalbones. Wiki says his journal.",
+          "kind": "turn-in",
+          "aliases": [
+            "his journal"
+          ]
+        },
+        {
+          "name": "Black Silk Cape",
+          "note": "Stage 5: Keeper of Souls, Plane of Sky island 4.",
+          "kind": "drop"
+        },
+        {
+          "name": "Wind Rune Neza",
+          "note": "Stage 5: Plane of Sky. Need one with the cape.",
+          "kind": "drop"
+        },
+        {
+          "name": "Cloak of Spiroc Feathers",
+          "note": "Stage 5: Drakis Bloodcaster.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Eye of Innoruuk",
+          "note": "Stage 5: Plane of Hate minibosses.",
+          "kind": "drop"
+        },
+        {
+          "name": "Slime Blood of Cazic-Thule",
+          "note": "Stage 5: Fright, Dread, or Terror in Plane of Fear.",
+          "kind": "drop",
+          "aliases": [
+            "Slime Blood of Cazic Thule"
+          ]
+        },
+        {
+          "name": "Prepared Reagent Box",
+          "note": "Stage 5: Drendico.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Tome of Instruction",
+          "note": "Stage 5: Kazen Fecae.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Gkzzallk in a Box",
+          "note": "Stage 5: Gkzzallk in Plane of Sky.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Scythe of the Shadowed Soul",
+          "note": "Necromancer Epic reward from Kazen Fecae.",
+          "kind": "reward"
+        },
+        {
+          "name": "Twisted Bone Earring",
+          "note": "Named on the Necromancer epic page as loot along the way.",
+          "kind": "drop"
+        },
+        {
+          "name": "Apprentice Ring",
+          "note": "Named on the Necromancer epic page as loot along the way.",
+          "kind": "drop"
+        }
+      ]
+    },
+    "Paladin": {
+      "class": "Paladin",
+      "epic": "Fiery Defender",
+      "quest": "Paladin Epic Quest",
+      "rewards": [
+        "Fiery Defender"
+      ],
+      "source": "https://eqlwiki.com/Paladin_Epic_Quest",
+      "verified": "eqlwiki Paladin Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0. SoulFire and Fiery Avenger are prerequisite quests named on that page.",
+      "items": [
+        {
+          "name": "SoulFire",
+          "note": "Stage 1 prerequisite: Zimel's Blades / SoulFire quest.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ghoulbane",
+          "note": "Stage 1 Paladin and Shadow Knight. Froglok shin lord, Upper Guk.",
+          "kind": "drop"
+        },
+        {
+          "name": "Torn, burnt book",
+          "note": "Stage 1: Skyfire raid chest, or Lord Nagafen.",
+          "kind": "drop"
+        },
+        {
+          "name": "Torn, Frost covered book",
+          "note": "Stage 1: Skyfire raid chest, or Lady Vox.",
+          "kind": "drop"
+        },
+        {
+          "name": "Book of Scale",
+          "note": "Stage 1: Rysva To`Biath or Rineval Talyas, 1,000 platinum.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Miragul's Phylactery",
+          "note": "Stage 1: Oracle of K`Arnon in Ocean of Tears.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Miragul's Head",
+          "note": "Stage 1: Miragul in Everfrost.",
+          "kind": "drop"
+        },
+        {
+          "name": "Miragul's Robe",
+          "note": "Stage 1: Miragul in Everfrost.",
+          "kind": "drop"
+        },
+        {
+          "name": "Blessing of Nobility",
+          "note": "Stage 1: Inte Akera for SoulFire.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Blessing of Sacrifice",
+          "note": "Stage 1: Inte Akera for Ghoulbane.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Fiery Avenger",
+          "note": "Stage 1 reward. Handed in at the end; you do not keep it.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Tainted Darksteel Breastplate",
+          "note": "Stage 2: thought destroyer or corruptor, Plane of Hate.",
+          "kind": "drop"
+        },
+        {
+          "name": "Tainted Darksteel Sword",
+          "note": "Stage 2: Keeper of the Tombs, The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Tainted Darksteel Shield",
+          "note": "Stage 2: Kirak Vil, Nektulos Forest.",
+          "kind": "drop"
+        },
+        {
+          "name": "Cold Plate of Beef and Bread",
+          "note": "Stage 2: Nella Stonebraids in North Kaladim.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Pure Crystal",
+          "note": "Stage 2: Jark after the dinner plate.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Bucket of Water",
+          "note": "Stage 2: peasant woman in West Freeport.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Bucket of Pure Water",
+          "note": "Stage 2: Joshua in West Freeport.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Gleaming Crested Shield",
+          "note": "Stage 2: Elia the Pure.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Gleaming Crested Breastplate",
+          "note": "Stage 2: Reklon Gnallen.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Gleaming Crested Sword",
+          "note": "Stage 2: Reklon Gnallen.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Mark of Atonement",
+          "note": "Stage 2: Reklon Gnallen for all three gleaming pieces.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Fiery Defender",
+          "note": "Paladin Epic reward from Irak Altil.",
+          "kind": "reward"
+        }
+      ]
+    },
+    "Ranger": {
+      "class": "Ranger",
+      "epic": "Swiftwind and Earthcaller",
+      "quest": "Ranger Epic Quest",
+      "rewards": [
+        "Swiftwind",
+        "Earthcaller"
+      ],
+      "source": "https://eqlwiki.com/Ranger_Epic_Quest",
+      "verified": "eqlwiki Ranger Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0. First four stages are shared with the Druid epic.",
+      "items": [
+        {
+          "name": "Worn Note",
+          "note": "Stage 1: Telin Darkforest after I will take action. Shared Druid/Ranger.",
+          "kind": "turn-in",
+          "aliases": [
+            "Worn note"
+          ]
+        },
+        {
+          "name": "Faelin's Ring",
+          "note": "Stage 1: Faelin Bloodbriar in Greater Faydark.",
+          "kind": "turn-in",
+          "aliases": [
+            "Faelin`s Ring"
+          ]
+        },
+        {
+          "name": "Dark Metal Coin",
+          "note": "Stage 1: Giz X`Tin in Kithicor Forest.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Worn Dark Metal Coin",
+          "note": "Stage 1: Telin returns the coin changed.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Braided Grass Amulet",
+          "note": "Stage 1: Althele in Eastern Plains of Karana.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Fleshbound Tome",
+          "note": "Stage 1: Dark Elf Corruptor. Shared Druid/Ranger.",
+          "kind": "drop"
+        },
+        {
+          "name": "Earth Stained Note",
+          "note": "Stage 1: Althele gives this for the tome.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Shiny Tin Bowl",
+          "note": "Stage 1: Ella Foodcrafter. Keep it; Ranger later hands it in.",
+          "kind": "turn-in",
+          "aliases": [
+            "Shiny tin bowl"
+          ]
+        },
+        {
+          "name": "Chilled Tundra Root",
+          "note": "Stage 2: forage in Everfrost Peaks.",
+          "kind": "forage"
+        },
+        {
+          "name": "Ripened Heartfruit",
+          "note": "Stage 2: forage in Greater Faydark.",
+          "kind": "forage"
+        },
+        {
+          "name": "Speckled Molded Mushroom",
+          "note": "Stage 2: forage in Innothule Swamp.",
+          "kind": "forage"
+        },
+        {
+          "name": "Sweetened Mudroot",
+          "note": "Stage 2: forage in Misty Thicket.",
+          "kind": "forage"
+        },
+        {
+          "name": "Hardened Mixture",
+          "note": "Stage 2: combine the four foraged items in the bowl.",
+          "kind": "combine"
+        },
+        {
+          "name": "Crushed Pot",
+          "note": "Stage 3: Alrik Farsight in Timorous Deep.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Grocery List",
+          "note": "Stage 3: Farios Elianos in Southern Felwithe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Bag of Provisions",
+          "note": "Stage 3: Merchant Nora in Northern Felwithe.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Receipt",
+          "note": "Stage 3: Farios gives this for the bag of provisions.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ancient Pattern",
+          "note": "Stage 3: Alrik gives this for the receipt.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Rose of Firiona",
+          "note": "Stage 3: forage in Tomar's Terrorfields.",
+          "kind": "forage"
+        },
+        {
+          "name": "Wood Painting",
+          "note": "Stage 3: Merdan Fleetfoot in Surefall Glade.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Silver Chained Locket",
+          "note": "Stage 3: a human skeleton in Frontier Mountains.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Platinum Speckled Powder",
+          "note": "Stage 3: Niera Farbreeze in Surefall Glade.",
+          "kind": "turn-in",
+          "aliases": [
+            "Platinum speckled powder"
+          ]
+        },
+        {
+          "name": "Jade Reaver",
+          "note": "Stage 3: a black reaver in City of Mist, or bought.",
+          "kind": "drop"
+        },
+        {
+          "name": "Enchanted Clay",
+          "note": "Stage 3: Kinlo Strongarm in North Kaladim.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Runecrested Bowl",
+          "note": "Stage 3: pottery combine of pattern, powder, and clay.",
+          "kind": "combine"
+        },
+        {
+          "name": "Softly Glowing Stone",
+          "note": "Stage 4: Ella Foodcrafter.",
+          "kind": "turn-in",
+          "aliases": [
+            "Softly glowing stone"
+          ]
+        },
+        {
+          "name": "Pulsing Green Stone",
+          "note": "Stage 4: Drusella Sathir, Karnor's Castle raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Warmly Glowing Stone",
+          "note": "Stage 4: Foloal Stormforest in Tomar's Terrorfields.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ancient Longsword",
+          "note": "Stage 5: Telin Darkforest gives this for the Warmly Glowing Stone.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Soulbound Hammer",
+          "note": "Stage 5: Jaeil the Insane in The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Dwarven Smiths Hammer",
+          "note": "Stage 5: Mairee Silentone in Erudin Palace.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Swirling Sphere of Color",
+          "note": "Stage 5: an essence tamer in Plane of Sky.",
+          "kind": "drop"
+        },
+        {
+          "name": "Hammer of the Ancients",
+          "note": "Stage 5: Mairee gives this for the smith hammer and sphere.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Small bit of Mithril Ore",
+          "note": "Stage 6: Kinlo Strongarm after the Hammer of the Ancients.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Refined Ancient Sword",
+          "note": "Stage 6: Usbak the Old takes the Ancient Longsword.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Refined Mithril Blade",
+          "note": "Stage 6: Kinlo gives this for the mithril ore.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Swiftwind",
+          "note": "Ranger Epic reward from Faelin Bloodbriar.",
+          "kind": "reward"
+        },
+        {
+          "name": "Shattered Emerald of Corruption",
+          "note": "Stage 7: Plane of Hate minibosses.",
+          "kind": "drop"
+        },
+        {
+          "name": "Earthcaller",
+          "note": "Ranger Epic reward from Xanuusus.",
+          "kind": "reward"
+        }
+      ]
+    },
+    "Rogue": {
+      "class": "Rogue",
+      "epic": "Ragebringer",
+      "quest": "Rogue Epic Quest",
+      "rewards": [
+        "Ragebringer"
+      ],
+      "source": "https://eqlwiki.com/Rogue_Epic_Quest",
+      "verified": "eqlwiki Rogue Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Stanos' Pouch",
+          "note": "Stage 1: Malka Rale. Optional at level 50+.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Stained Parchment Top",
+          "note": "Stage 2: pickpocket Founy Jestands in North Kaladim.",
+          "kind": "pickpocket"
+        },
+        {
+          "name": "Stained Parchment Bottom",
+          "note": "Stage 2: pickpocket Tani N`Mar in Neriak Third Gate.",
+          "kind": "pickpocket"
+        },
+        {
+          "name": "Combined Parchment",
+          "note": "Stage 2: Stanos Herkanor.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Bottle of Milk",
+          "note": "Stage 2: Eldreth needs two unstacked bottles.",
+          "kind": "vendor",
+          "aliases": [
+            "Bottles of Milk"
+          ]
+        },
+        {
+          "name": "Scribbled Parchment",
+          "note": "Stage 2: Eldreth in Lake Rathetear.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Tattered Parchment",
+          "note": "Stage 2: Yendar Starpyre in Steamfont.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Book of Souls",
+          "note": "Stage 3: table in Plane of Hate.",
+          "kind": "ground"
+        },
+        {
+          "name": "Translated Parchment",
+          "note": "Stage 3: Renux Herkanor.",
+          "kind": "drop"
+        },
+        {
+          "name": "Jagged Diamond Dagger",
+          "note": "Stage 3: Renux, or Vilnius the Small if it did not drop.",
+          "kind": "drop"
+        },
+        {
+          "name": "Sealed Box",
+          "note": "Stage 4: Stanos Herkanor.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "General's Pouch",
+          "note": "Stage 4: General V`ghera in Kithicor Forest.",
+          "kind": "drop"
+        },
+        {
+          "name": "Cazic Quill",
+          "note": "Stage 4: General V`ghera, or Vilnius if it did not drop.",
+          "kind": "drop"
+        },
+        {
+          "name": "Robe of the Kedge",
+          "note": "Optional Cazic Quill path: Phinigel Autropos.",
+          "kind": "drop"
+        },
+        {
+          "name": "Robe of the Ishva",
+          "note": "Optional Cazic Quill path: The Ishva Mal.",
+          "kind": "drop"
+        },
+        {
+          "name": "Robe of the Oracle",
+          "note": "Optional Cazic Quill path: Oracle of K`Arnon.",
+          "kind": "drop"
+        },
+        {
+          "name": "Fleshripper",
+          "note": "Optional dagger path: Solusek kobold king.",
+          "kind": "drop"
+        },
+        {
+          "name": "Painbringer",
+          "note": "Optional dagger path: kobold champion in Nagafen's Lair.",
+          "kind": "drop"
+        },
+        {
+          "name": "Mithril Two-Handed Sword",
+          "note": "Optional dagger path: froglok king in Lower Guk.",
+          "kind": "drop"
+        },
+        {
+          "name": "Gigantic Zweihander",
+          "note": "Optional dagger path: Karg Icebear in Everfrost.",
+          "kind": "drop"
+        },
+        {
+          "name": "Ragebringer",
+          "note": "Rogue Epic reward from Stanos Herkanor.",
+          "kind": "reward"
+        },
+        {
+          "name": "Shining Metallic Robes",
+          "note": "Listed on the eqlwiki item page as related to Rogue Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        }
+      ]
+    },
+    "Shadow Knight": {
+      "class": "Shadow Knight",
+      "epic": "Innoruuk's Curse",
+      "quest": "Shadow Knight Epic Quest",
+      "rewards": [
+        "Innoruuk's Curse"
+      ],
+      "source": "https://eqlwiki.com/Shadow_Knight_Epic_Quest",
+      "verified": "eqlwiki Shadow Knight Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0. Darkforge armor is a related classic step named on item pages; the current wiki checklist starts at Corrupted Ghoulbane.",
+      "items": [
+        {
+          "name": "Ghoulbane",
+          "note": "Stage 1 Paladin and Shadow Knight. Froglok shin lord, Upper Guk.",
+          "kind": "drop"
+        },
+        {
+          "name": "Soul Leech, Dark Sword of Blood",
+          "note": "Stage 1: Cazic-Thule, Plane of Fear raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Blade of Abrogation",
+          "note": "Stage 1: Plane of Sky trash.",
+          "kind": "drop"
+        },
+        {
+          "name": "Drake Spine",
+          "note": "Stage 1: Rharzar in Rathe Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Decrepit Hide",
+          "note": "Stage 1: an ashenbone drake in Plane of Hate.",
+          "kind": "drop"
+        },
+        {
+          "name": "Enchanted Platinum Bar",
+          "note": "Stage 1: enchanter enchants a Platinum Bar.",
+          "kind": "crafted"
+        },
+        {
+          "name": "Platinum Bar",
+          "note": "Stage 1: bought, then enchanted.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Decrepit Sheath",
+          "note": "Stage 1: Teydar in Qeynos Aqueducts.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Corrupted Ghoulbane",
+          "note": "Stage 1: Duriek Bloodpool in Paineel.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Soulcase",
+          "note": "Stage 2: Knarthenne Skurl in Toxxulia Forest.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Cell Key",
+          "note": "Stage 2: a mimic in The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Blood of Kyrenna",
+          "note": "Stage 2: Kyrenna in The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Heart of Kyrenna",
+          "note": "Stage 2: Kyrenna in The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Heart of the Innocent",
+          "note": "Stage 2: combine Heart of Kyrenna in the Soulcase.",
+          "kind": "combine"
+        },
+        {
+          "name": "Dark Shroud",
+          "note": "Stage 2: Marl Kastane in Kerra Isle.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Head of Glohnor",
+          "note": "Stage 3: Mummy of Glohnor. Wiki also lists Head of Ghlonor.",
+          "kind": "drop",
+          "aliases": [
+            "Head of Ghlonor"
+          ]
+        },
+        {
+          "name": "Glohnor wrappings",
+          "note": "Stage 3: Mummy of Glohnor.",
+          "kind": "drop",
+          "aliases": [
+            "Ghlonor wrappings"
+          ]
+        },
+        {
+          "name": "Head of the Valiant",
+          "note": "Stage 3: Gerot Kastane in Paineel.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Will of Innoruuk",
+          "note": "Stage 3: Marl Kastane for the wrappings.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Lhranc's Token",
+          "note": "Stage 4: Lhranc in City of Mist.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Innoruuk's Curse",
+          "note": "Shadow Knight Epic reward from Marl Kastane.",
+          "kind": "reward"
+        },
+        {
+          "name": "Darkforge Breastplate",
+          "note": "Classic SK epic related armor. Named on eqlwiki item related-quest links.",
+          "kind": "quest"
+        },
+        {
+          "name": "Darkforge Greaves",
+          "note": "Classic SK epic related armor. Named on eqlwiki item related-quest links.",
+          "kind": "quest"
+        },
+        {
+          "name": "Darkforge Helm",
+          "note": "Classic SK epic related armor. Named on eqlwiki item related-quest links.",
+          "kind": "quest"
+        },
+        {
+          "name": "Cough Elixir",
+          "note": "Listed on the eqlwiki item page as related to Shadow Knight Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        },
+        {
+          "name": "Dusty Tome",
+          "note": "Listed on the eqlwiki item page as related to Shadow Knight Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        },
+        {
+          "name": "Letter to Duriek",
+          "note": "Listed on the eqlwiki item page as related to Shadow Knight Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        },
+        {
+          "name": "Note to Marl",
+          "note": "Listed on the eqlwiki item page as related to Shadow Knight Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        }
+      ]
+    },
+    "Shaman": {
+      "class": "Shaman",
+      "epic": "Spear of Fate",
+      "quest": "Shaman Epic Quest",
+      "rewards": [
+        "Spear of Fate"
+      ],
+      "source": "https://eqlwiki.com/Shaman_Epic_Quest",
+      "verified": "eqlwiki Shaman Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Tiny Gem",
+          "note": "Stage 1: a lesser spirit after the starting kill.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Opaque Gem",
+          "note": "Stage 2: a greater spirit in North Freeport.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Broken Arrow",
+          "note": "Stage 3: Ooglyn in Erud's Crossing, after waiting.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Small Gem",
+          "note": "Stage 3: Ooglyn after the Broken Arrow.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Envy",
+          "note": "Stage 4: Glaron the Wicked in Rathe Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Woe",
+          "note": "Stage 4: Glaron the Wicked in Rathe Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Marr's Promise",
+          "note": "Stage 4: Tabien the Goodly in Rathe Mountains.",
+          "kind": "drop"
+        },
+        {
+          "name": "Shield of Falsehood",
+          "note": "Stage 4 reward. You keep this.",
+          "kind": "reward"
+        },
+        {
+          "name": "Sparkling Gem",
+          "note": "Stage 4: wandering spirit in Western Karana.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Black Dire Pelt",
+          "note": "Stage 5: Black Dire in Mistmoore.",
+          "kind": "drop"
+        },
+        {
+          "name": "Black Fur Boots",
+          "note": "Stage 5 reward. You keep these.",
+          "kind": "reward"
+        },
+        {
+          "name": "Personal Diary Page",
+          "note": "Stage 6: City of Mist. One of six booklet pages.",
+          "kind": "drop"
+        },
+        {
+          "name": "Crier's Scroll",
+          "note": "Stage 6: City of Mist. One of six booklet pages.",
+          "kind": "drop"
+        },
+        {
+          "name": "Merchant's Letter",
+          "note": "Stage 6: City of Mist. One of six booklet pages.",
+          "kind": "drop"
+        },
+        {
+          "name": "Written Announcement",
+          "note": "Stage 6: City of Mist. One of six booklet pages.",
+          "kind": "drop"
+        },
+        {
+          "name": "Priest's Diary Page",
+          "note": "Stage 6: City of Mist. One of six booklet pages.",
+          "kind": "drop"
+        },
+        {
+          "name": "Student's Log",
+          "note": "Stage 6: spectral courier in City of Mist stables.",
+          "kind": "drop"
+        },
+        {
+          "name": "Historic Article",
+          "note": "Stage 6: Lord Ghiosk in City of Mist.",
+          "kind": "drop"
+        },
+        {
+          "name": "Head Housekeeper's Log",
+          "note": "Stage 6: Lord Ghiosk in City of Mist.",
+          "kind": "drop"
+        },
+        {
+          "name": "Crusades of the High Scale",
+          "note": "Stage 6: Lord Ghiosk in City of Mist.",
+          "kind": "drop"
+        },
+        {
+          "name": "Icon of the High Scale",
+          "note": "Stage 7: ground spawn in the City of Mist temple.",
+          "kind": "ground"
+        },
+        {
+          "name": "Engraved Ring",
+          "note": "Stage 7: High Scale Kirn in The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Neh`Ashiir's Diary",
+          "note": "Stage 7: Neh`Ashiir in City of Mist.",
+          "kind": "drop",
+          "aliases": [
+            "Neh'Ashiir's Diary"
+          ]
+        },
+        {
+          "name": "Child's Tear",
+          "note": "Stage 8: Iksar Broodling after Fright, Dread, or Terror.",
+          "kind": "drop"
+        },
+        {
+          "name": "Iksar Scale",
+          "note": "Stage 8: Lord Rak`Ashiir in City of Mist.",
+          "kind": "drop"
+        },
+        {
+          "name": "Spear of Fate",
+          "note": "Shaman Epic reward from the pond Spirit Sentinel.",
+          "kind": "reward"
+        }
+      ]
+    },
+    "Warrior": {
+      "class": "Warrior",
+      "epic": "Jagged Blade of War",
+      "quest": "Warrior Epic Quest",
+      "rewards": [
+        "Jagged Blade of War",
+        "Blade of Strategy",
+        "Blade of Tactics"
+      ],
+      "source": "https://eqlwiki.com/Warrior_Epic_Quest",
+      "verified": "eqlwiki Warrior Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0. The final combine gives all three blades.",
+      "items": [
+        {
+          "name": "Unjeweled Dragon Head Hilt",
+          "note": "Stage 1: ground spawn on the Lake Rathetear floor.",
+          "kind": "ground"
+        },
+        {
+          "name": "Diamond",
+          "note": "Stage 1: hilt gem. Bought or looted.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Jacinth",
+          "note": "Stage 1: hilt gem. Bought or looted.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Black Sapphire",
+          "note": "Stage 1: hilt gem. Bought or looted.",
+          "kind": "vendor"
+        },
+        {
+          "name": "Jeweled Dragon Head Hilt",
+          "note": "Stage 1: Wenden Blackhammer.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Severely Damaged Dragon Head Hilt",
+          "note": "Stage 2: chessboard in Timorous Deep.",
+          "kind": "ground"
+        },
+        {
+          "name": "Giant Sized Monocle",
+          "note": "Stage 2: a mountain giant patriarch in Dreadlands.",
+          "kind": "drop"
+        },
+        {
+          "name": "Rejesiam Ore",
+          "note": "Stage 2: Mentrax Mountainbone in Frontier Mountains.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ball of Everliving Golem",
+          "note": "Stage 2: Fright, Dread, or Terror in Plane of Fear.",
+          "kind": "drop"
+        },
+        {
+          "name": "Finely Crafted Dragon Head Hilt",
+          "note": "Stage 2: Wenden Blackhammer.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ancient Sword Blade",
+          "note": "Stage 3: Denken Strongpick, or the trade.",
+          "kind": "drop"
+        },
+        {
+          "name": "Ancient Blade",
+          "note": "Stage 3: Queen Velazul Di`zok, Chardok raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Keg of Vox Tail Ale",
+          "note": "Stage 3 optional trade for the Ancient Sword Blade.",
+          "kind": "vendor",
+          "aliases": [
+            "Keg of Vox Tail Ale"
+          ]
+        },
+        {
+          "name": "Block of Permafrost",
+          "note": "Stage 3 optional trade: ice giants in Permafrost.",
+          "kind": "drop"
+        },
+        {
+          "name": "Rebreather",
+          "note": "Stage 3 optional trade. Need two.",
+          "kind": "crafted"
+        },
+        {
+          "name": "Wax Sealed Note",
+          "note": "Stage 4: Kargek Redblade after What favor?",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Tiny Lute",
+          "note": "Stage 4: Oknoggin Stonesmacker in The Feerrott.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Redblade's Legacy",
+          "note": "Stage 4: Kargek gives this for the Tiny Lute.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Totem of the Freezing War",
+          "note": "Stage 4: Tenal Redblade.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Heart of Frost",
+          "note": "Stage 4: goblin wizards in Permafrost.",
+          "kind": "drop"
+        },
+        {
+          "name": "Totem of Fiery War",
+          "note": "Stage 4: Tenal after the Heart of Frost.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Red Dragon Scales",
+          "note": "Stage 4 Warrior and Bard. Skyfire chest, Nagafen, or The Hole.",
+          "kind": "drop"
+        },
+        {
+          "name": "Green Dragon Scales",
+          "note": "Stage 4: Skyfire raid chest, or Hoshkar.",
+          "kind": "drop"
+        },
+        {
+          "name": "Mark of the Sword",
+          "note": "Stage 4: Tenal after the scales.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Hand of the Maestro",
+          "note": "Stage 4: Maestro of Rancor, Plane of Hate raid.",
+          "kind": "drop"
+        },
+        {
+          "name": "Tenal's note to Kargek",
+          "note": "Stage 4: Tenal after the Maestro's hand.",
+          "kind": "turn-in",
+          "aliases": [
+            "Tenal`s note to Kargek"
+          ]
+        },
+        {
+          "name": "Spiroc Wingblade",
+          "note": "Stage 4: The Spiroc Lord, Plane of Sky.",
+          "kind": "drop"
+        },
+        {
+          "name": "Red Scabbard",
+          "note": "Stage 4: Kargek Redblade. Final combine container.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Jagged Blade of War",
+          "note": "Warrior Epic reward.",
+          "kind": "reward"
+        },
+        {
+          "name": "Blade of Tactics",
+          "note": "Warrior Epic reward, given with the other two blades.",
+          "kind": "reward"
+        },
+        {
+          "name": "Blade of Strategy",
+          "note": "Warrior Epic reward, given with the other two blades.",
+          "kind": "reward"
+        }
+      ]
+    },
+    "Wizard": {
+      "class": "Wizard",
+      "epic": "Staff of the Four",
+      "quest": "Wizard Epic Quest",
+      "rewards": [
+        "Staff of the Four"
+      ],
+      "source": "https://eqlwiki.com/Wizard_Epic_Quest",
+      "verified": "eqlwiki Wizard Epic Quest checklist, fetched 2026-12-28. Matches classic EQ Epic 1.0.",
+      "items": [
+        {
+          "name": "Note to Camin",
+          "note": "Stage 1: Solomen in the Temple of Solusek Ro.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Ro's Breath",
+          "note": "Stage 1: bought from Dargon in Halas. Wiki says No Trade pre-loot after the staff drops.",
+          "kind": "vendor",
+          "aliases": [
+            "Ro`s Breath"
+          ]
+        },
+        {
+          "name": "Arantir's Ring",
+          "note": "Stage 1: hail Arantir Karondor. Wiki says a different ring comes back from Challice.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Note from Arantir",
+          "note": "Stage 1: Arantir after Who is the gnome?",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Golem Sprocket",
+          "note": "Stage 2: Kandin Firepot after What oil?",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Green Oil",
+          "note": "Stage 2: an enraged golem in Plane of Fear.",
+          "kind": "drop"
+        },
+        {
+          "name": "Staff of Gabstik",
+          "note": "Stage 2: Kandin Firepot.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Note to Arantir",
+          "note": "Stage 2: Kandin gives this with the staff.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Blue Crystal Staff",
+          "note": "Stage 3: Phinigel Autropos, Kedge Keep raid. Wiki says No Trade.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Gnarled Staff",
+          "note": "Stage 3: Drusella Sathir, Karnor's Castle raid. Wiki says No Trade.",
+          "kind": "drop",
+          "no_trade": true
+        },
+        {
+          "name": "Magically Sealed Bag",
+          "note": "Stage 3: Arantir takes the three staves.",
+          "kind": "turn-in"
+        },
+        {
+          "name": "Staff of the Four",
+          "note": "Wizard Epic reward from Solomen.",
+          "kind": "reward"
+        },
+        {
+          "name": "Cazic's Skin",
+          "note": "Listed on the eqlwiki item page as related to Wizard Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        },
+        {
+          "name": "Mistletoe Powder",
+          "note": "Listed on the eqlwiki item page as related to Wizard Epic Quest.",
+          "kind": "quest",
+          "source": "eqlwiki item related-quests"
+        }
+      ]
+    }
+  },
+  "counts": {
+    "Bard": 31,
+    "Beastlord": 34,
+    "Berserker": 25,
+    "Cleric": 24,
+    "Druid": 46,
+    "Enchanter": 40,
+    "Magician": 42,
+    "Monk": 15,
+    "Necromancer": 23,
+    "Paladin": 23,
+    "Ranger": 39,
+    "Rogue": 22,
+    "Shadow Knight": 28,
+    "Shaman": 26,
+    "Warrior": 31,
+    "Wizard": 14
+  },
+  "item_count": 463
+}

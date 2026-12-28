@@ -104,6 +104,7 @@ test('overlay route ids include the meters and the tracking cards', () => {
   assert.equal(overlayIdFromSearch('?overlay=xp'), 'xp')
   assert.equal(overlayIdFromSearch('?overlay=con'), 'con')
   assert.equal(overlayIdFromSearch('?overlay=buffs'), 'buffs')
+  assert.equal(overlayIdFromSearch('?overlay=keep'), 'keep')
   assert.equal(overlayIdFromSearch('?overlay=nope'), '')
 })
 

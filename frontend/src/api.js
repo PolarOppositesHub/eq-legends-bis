@@ -109,6 +109,26 @@ export const postUpgradePlan = (body) =>
   req('/api/requirements/upgrades', { method: 'POST', body: JSON.stringify(body) })
 export const postPlaneOfSky = (body) =>
   req('/api/requirements/pos', { method: 'POST', body: JSON.stringify(body) })
+export const getKeepAdvisor = (q = '') => {
+  const params = new URLSearchParams()
+  if (q) params.set('q', q)
+  const qs = params.toString()
+  return req(`/api/keep-advisor${qs ? `?${qs}` : ''}`)
+}
+export const getKeepAdvisorClasses = () => req('/api/keep-advisor/classes')
+export const getKeepAdvisorClass = (name) => {
+  const q = new URLSearchParams({ name: name || '' })
+  return req(`/api/keep-advisor/class?${q}`)
+}
+export const getKeepAdvisorLoot = (character, options = {}) => {
+  const q = new URLSearchParams()
+  if (character) q.set('character', character)
+  if (options.keepOnly) q.set('keep_only', 'true')
+  q.set('limit', String(options.limit || 40))
+  return req(`/api/keep-advisor/loot?${q}`)
+}
+export const postKeepAdvisorScan = (names) =>
+  req('/api/keep-advisor/scan', { method: 'POST', body: JSON.stringify({ names: names || [] }) })
 export const getParserLoot = (character) => {
   const q = new URLSearchParams({ character: character || '', limit: '500' })
   return req(`/api/parser/loot?${q}`)

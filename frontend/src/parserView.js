@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.21'
+export const WHATS_NEW_ID = '1.1.22'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.21"
+export const WHATS_NEW_TITLE = "What's new in 1.1.22"
 
 export const WHATS_NEW_POINTS = [
-  'Item Search and Best in Slot now include the sourced catalog, including Kunark and VP pieces that were stored but never scored. Missing live items were added from eqlegendstools pages.',
-  'Best in Slot scores gear at the selected upgrade, keeps one worn haste item, and does not put a lore item in both paired slots.',
-  'Caster and healer weapons rank by mana, caster stats, and sourced focus or click effects. Melee weapons still use damage and delay.',
-  'A stat, flag, or effect the source page does not list stays unknown.',
+  'Keep Advisor tells you whether a No Trade drop is used in a class Epic. Search a name, or leave the pop-out window open while you loot.',
+  'The live loot list comes from the EQ log. Imported inventory files are checked the same way. Cataloged gear is marked keep, with its slots and classes.',
+  'All 16 class Epics are bundled, including the EQ Legends Beastlord and Berserker quests documented on eqlwiki.',
+  'Press g then h to open Keep Advisor. The pop-out uses the same overlay title bar, lock, and saved position as the meters.',
 ]
 
 export function currentClassText(current) {

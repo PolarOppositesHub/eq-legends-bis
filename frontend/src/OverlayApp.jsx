@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { KeepAdvisorPanel } from './KeepAdvisorPanel.jsx'
 import { getCompanionBuffs, getDashboardOverlay, getParserMeters, openParserStream } from './parserApi.js'
 import { buffOverlayText } from './companionView.js'
 import { overlayCardText } from './dashboardsView.jsx'
@@ -95,7 +96,7 @@ export default function OverlayApp() {
   }, [id, character])
 
   useEffect(() => {
-    if (id === 'alert' || id === 'xp' || id === 'con' || id === 'buffs' || !character) return undefined
+    if (id === 'alert' || id === 'xp' || id === 'con' || id === 'buffs' || id === 'keep' || !character) return undefined
     return startPoll(
       () => getParserMeters(character, scope),
       (body) => setMeter(body),
@@ -135,7 +136,9 @@ export default function OverlayApp() {
           ? 'Con card'
           : id === 'buffs'
             ? 'Buff timers'
-            : 'DPS meter'
+            : id === 'keep'
+              ? 'Keep Advisor'
+              : 'DPS meter'
   const chrome = overlayChromeStyle(look)
   const showTitle = locked && look.showTitleWhenLocked
   const closeControl = overlayCloseControl(locked)
@@ -197,6 +200,8 @@ export default function OverlayApp() {
           <p className="overlay-banner" data-testid="overlay-buffs">
             {character && loadout ? buffOverlayText(card) : 'Open buff timers from the overlays panel so this class loadout is included.'}
           </p>
+        ) : id === 'keep' ? (
+          <KeepAdvisorPanel character={character} compact />
         ) : (
           <>
             {scope === 'zone' ? <p className="overlay-note">{meter?.note || ZONE_METER_NOTE}</p> : null}
