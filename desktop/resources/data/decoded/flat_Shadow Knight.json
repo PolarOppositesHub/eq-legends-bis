@@ -2253,7 +2253,7 @@
     "quest_source": "Tutorial reward",
     "source": "Reward from Quest: Tutorial reward",
     "level": 1,
-    "effect": "",
+    "effect": "Click Effect: Spirit of the Traveler (Must Equip)",
     "flags": "NO DROP",
     "url": "https://eqlegendstools.com/items/boots-of-the-long-road/",
     "stats_plus0": {
@@ -2444,7 +2444,7 @@
     "source": "Drops From: Crushbone: orc taskmaster",
     "level": 8,
     "effect": "",
-    "flags": "",
+    "flags": "ATTUNEABLE",
     "url": "https://eqlegendstools.com/items/brass-earring/",
     "stats_plus0": {
       "AC": 2
@@ -6780,8 +6780,12 @@
     "effect": "Worn: Serpent Sight",
     "flags": "MAGIC ITEM \u00b7 LORE ITEM",
     "url": "https://eqlegendstools.com/items/glowing-stone-band/",
-    "stats_plus0": {},
-    "stats_plus10": {},
+    "stats_plus0": {
+      "AC": 2
+    },
+    "stats_plus10": {
+      "AC": 12.0
+    },
     "ratio_plus0": null,
     "ratio_plus10": null,
     "tooltipLines": [
@@ -12157,7 +12161,7 @@
     "source": "Drops From: Blackburrow: Refugee Splitpaw (Monk)",
     "level": 14,
     "effect": "Clicky: Shrink (Cast Time: 7.3 seconds)",
-    "flags": "",
+    "flags": "Lore Equipped, Attunable",
     "url": "https://eqlegendstools.com/items/refugee-shroud/",
     "stats_plus0": {
       "AC": 2,
@@ -15786,7 +15790,7 @@
     "source": "Drops From: Blackburrow: Lord Elgnub (rare drop)",
     "level": 14,
     "effect": "Focus: Mana Preservation I",
-    "flags": "",
+    "flags": "Lore Equipped, Attunable",
     "url": "https://eqlegendstools.com/items/wicked-sallet/",
     "stats_plus0": {
       "AC": 10,
@@ -16319,8 +16323,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Venril Sathir",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Corruption of Life",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/a-failed-phylactery/",
     "stats_plus0": {},
     "stats_plus10": {},
@@ -16362,8 +16366,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Loremaster Piza`tak",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Snare",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/anklesmasher/",
     "stats_plus0": {
       "DLY": 20,
@@ -16415,7 +16419,7 @@
     "source": "Drops From: Chardok: The Bridge Keeper",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/argent-defender/",
     "stats_plus0": {
       "DLY": 49,
@@ -16469,7 +16473,7 @@
     "source": "Drops From: Chardok: Overking Bathezid",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/argent-protector/",
     "stats_plus0": {
       "DLY": 49,
@@ -16527,8 +16531,8 @@
     "quest_source": "",
     "source": "Drops From: City of Mist: Lord Rak`Ashiir",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Deadeye",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/atramentous-shield/",
     "stats_plus0": {
       "AC": 28,
@@ -16589,7 +16593,7 @@
     "source": "Drops From: City of Mist: a black reaver",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped",
     "url": "https://eqlegendstools.com/items/axe-of-lost-souls/",
     "stats_plus0": {
       "DLY": 40,
@@ -16662,7 +16666,7 @@
     "source": "Drops From: Howling Stones (Charasis): a greater plaguebone",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/balanced-fer-esh/",
     "stats_plus0": {
       "DLY": 30,
@@ -16719,7 +16723,7 @@
     "source": "Drops From: Karnor's Castle: skeletal Berserker",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/band-of-eternal-flame/",
     "stats_plus0": {
       "AC": 5,
@@ -16786,7 +16790,7 @@
     "source": "Drops From: Kurn's Tower: Bargynn",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/bargynns-torch/",
     "stats_plus0": {
       "MANA": 10,
@@ -16836,7 +16840,7 @@
     "source": "Drops From: Veeshan's Peak: Nexona",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/blackstone-maul/",
     "stats_plus0": {
       "DLY": 53,
@@ -16885,7 +16889,7 @@
     "source": "Drops From: Plane of Sky: a blade storm, a gorgalask, a soul harvester, a soul tamer, a thunder spirit, a thunder spirit princess, an azarack, an essence tamer, Eye of Veeshan, Gorgalosk, heart harpie, Protector of Sky, Sister of the Spire, The Spiroc Lord",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/blade-of-abrogation/",
     "stats_plus0": {
       "DLY": 39,
@@ -16934,8 +16938,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: froglok reet knight",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Envenomed Breath (Req Level 50)",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/blade-of-the-black-dragon-eye/",
     "stats_plus0": {
       "DLY": 24,
@@ -16982,7 +16986,7 @@
     "source": "Drops From: Sebilis: froglok reet knight",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/blade-of-the-green-dragon-eye/",
     "stats_plus0": {
       "DLY": 24,
@@ -17031,7 +17035,7 @@
     "source": "Drops From: Kaesora: Xalgoz",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/blade-of-xalgoz/",
     "stats_plus0": {
       "DLY": 38,
@@ -17082,7 +17086,7 @@
     "source": "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/blazing-boots-of-fennin-ro/",
     "stats_plus0": {
       "AC": 14,
@@ -17134,8 +17138,8 @@
     "quest_source": "",
     "source": "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Sunbeam",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/blazing-breastplate-of-fennin-ro/",
     "stats_plus0": {
       "AC": 20,
@@ -17188,8 +17192,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Knight of Sathir",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Clicky Effect: Fear",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/blood-ember-boots/",
     "stats_plus0": {
       "AC": 21,
@@ -17236,8 +17240,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: spectral revenant",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Gather Shadows",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/blood-ember-bracer/",
     "stats_plus0": {
       "AC": 16,
@@ -17282,8 +17286,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: Trakanon",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Major Shielding",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/blood-ember-breastplate/",
     "stats_plus0": {
       "AC": 40,
@@ -17333,8 +17337,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Construct of Sathir",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Clicky Effect: Engulfing Darkness",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/blood-ember-gauntlets/",
     "stats_plus0": {
       "AC": 16,
@@ -17384,8 +17388,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Drusella Sathir; Veeshan's Peak: Venril Sathir",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Feign Death",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/blood-ember-greaves/",
     "stats_plus0": {
       "AC": 26,
@@ -17436,8 +17440,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: sebilite juggernaut",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Clicky Effect: Deadeye",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/blood-ember-helm/",
     "stats_plus0": {
       "AC": 21,
@@ -17485,8 +17489,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: skeletal champion",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Vampiric Embrace",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/blood-ember-vambraces/",
     "stats_plus0": {
       "AC": 21,
@@ -17550,7 +17554,7 @@
     "source": "Drops From: Karnor's Castle: Enraged Pawbuster",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/bracer-of-the-feeble/",
     "stats_plus0": {
       "AC": 11,
@@ -17628,7 +17632,7 @@
     "source": "Drops From: Karnor's Castle: Enraged Pawbuster",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/bracer-of-the-witless/",
     "stats_plus0": {
       "AC": 11,
@@ -17704,8 +17708,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: skeletal baron, skeletal champion, skeletal duke, skeletal hierophant",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Yaulp II (Req Level 46)",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/brells-keg-popper/",
     "stats_plus0": {
       "DLY": 35,
@@ -17764,7 +17768,7 @@
     "source": "Drops From: Chardok: Captain Di`ouz",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/bronze-statue-of-bathezid/",
     "stats_plus0": {
       "HP": 25,
@@ -17827,7 +17831,7 @@
     "source": "Drops From: Chardok: a Reanimated Berserker, a Reanimated Conscript, A Reanimated Dragoon, a Reanimated Partisan, a Tortured Iksar Miner, an Enslaved Iksar Miner, an iksar collaborator",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "MAGIC ITEM",
     "url": "https://eqlegendstools.com/items/burnished-wooden-stave/",
     "stats_plus0": {
       "DLY": 45,
@@ -17880,7 +17884,7 @@
     "source": "Drops From: Kurn's Tower: undead crusader",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/burynai-hide-cloak/",
     "stats_plus0": {
       "AC": 6,
@@ -17938,7 +17942,7 @@
     "source": "Drops From: Karnor's Castle: Watch Captain Troveg",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/cape-of-the-battle-captain/",
     "stats_plus0": {
       "AC": 10,
@@ -17999,7 +18003,7 @@
     "source": "Drops From: Trakanon's Teeth: Crusader Zoglic",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/ceremonial-iksar-chestplate/",
     "stats_plus0": {
       "AC": 19
@@ -18042,7 +18046,7 @@
     "source": "Drops From: Chardok: crystal shard golem",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/chardoki-golem-frame/",
     "stats_plus0": {
       "AC": 42,
@@ -18096,7 +18100,7 @@
     "source": "Drops From: Karnor's Castle: Mortiferous Protector - loot chest",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/chausses-of-war/",
     "stats_plus0": {
       "AC": 22,
@@ -18167,8 +18171,8 @@
     "quest_source": "",
     "source": "Drops From: Temple of Droga: a goblin soothsayer",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: See Invisible",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/choker-of-majdd/",
     "stats_plus0": {
       "AC": 4,
@@ -18220,7 +18224,7 @@
     "source": "Drops From: Chardok: Deathfang",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/chokidai-hide-pauldrons/",
     "stats_plus0": {
       "AC": 5,
@@ -18276,8 +18280,8 @@
     "quest_source": "",
     "source": "Drops From: Temple of Droga: a goblin bodyguard",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Gather Shadows",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/circlet-of-shadow/",
     "stats_plus0": {
       "AC": 5,
@@ -18331,7 +18335,7 @@
     "source": "Drops From: Sebilis: Brogg",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/clay-guardian-shield/",
     "stats_plus0": {
       "AC": 25,
@@ -18391,7 +18395,7 @@
     "source": "Drops From: Sebilis: Trakanon",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/cloak-of-piety/",
     "stats_plus0": {
       "AC": 12,
@@ -18459,8 +18463,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: blood of chottal",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Nullify Magic",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/cone-of-the-mystics/",
     "stats_plus0": {
       "AC": 5,
@@ -18520,7 +18524,7 @@
     "source": "Drops From: New Sebilis Expedition: Abomination of Ro",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/control-circlet/",
     "stats_plus0": {
       "AC": 2,
@@ -18575,8 +18579,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Korucust`s Courier",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Overthere",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/couriers-potion/",
     "stats_plus0": {},
     "stats_plus10": {},
@@ -18627,8 +18631,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Phara Dar",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Ultravision",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/crown-of-rile/",
     "stats_plus0": {
       "AC": 16,
@@ -18693,7 +18697,7 @@
     "source": "Drops From: Karnor's Castle: Watch Captain Troveg",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/cruel-chain-whip/",
     "stats_plus0": {
       "DLY": 31,
@@ -18758,7 +18762,7 @@
     "source": "Drops From: Chardok: Grave Master Zo`lun",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/crypt-masters-conjuring-stone/",
     "stats_plus0": {
       "INT": 10,
@@ -18813,7 +18817,7 @@
     "source": "Drops From: Karnor's Castle: Mortiferous Protector - loot chest",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/curio-of-rage/",
     "stats_plus0": {
       "ATK": 35
@@ -18858,7 +18862,7 @@
     "source": "Drops From: Sebilis: froglok bartender",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/dark-scale-greaves/",
     "stats_plus0": {
       "AC": 14,
@@ -18917,7 +18921,7 @@
     "source": "Drops From: Chardok: a Wizened Herb Collector",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/dark-scale-sleeves/",
     "stats_plus0": {
       "AC": 14,
@@ -18971,7 +18975,7 @@
     "source": "Drops From: Karnor's Castle: Skeletal Berserker",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/deathbringers-rod/",
     "stats_plus0": {
       "DLY": 40,
@@ -19028,7 +19032,7 @@
     "source": "Drops From: Chardok: a Di`Zok Dragoon, a Di`Zok Legionnaire, A Di`zok Recruit, a Di`zok Underling, A Di`Zok Partisan, A Royal Library Guard, a Treasury Guard, A Di`zok Channeler, A Di`zok Evoker, A Di`zok Invoker, A Di`zok Revealer, A Veteran Overseer, Kennel Master Al`ele, Sarnak Collective Auditor",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/dizok-begirding/",
     "stats_plus0": {
       "WIS": 5,
@@ -19083,7 +19087,7 @@
     "source": "Drops From: Chardok: Prince Selrach Di'zok",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/dizok-imperial-katana/",
     "stats_plus0": {
       "DLY": 43,
@@ -19152,7 +19156,7 @@
     "source": "Drops From: Skyfire Mountains: Talendor - Severilous - Gorenaire",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/dragon-hero-bracer/",
     "stats_plus0": {
       "AC": 12,
@@ -19206,8 +19210,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Watch Captain Troveg",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Frost Dagger",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/drolvarg-warbow/",
     "stats_plus0": {
       "DLY": 70,
@@ -19278,8 +19282,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Watch Captain Troveg",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Brass Resonance: 15 \u00b7 Focus Effect: Brass Resonance: 15",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/drolvarg-warcaller/",
     "stats_plus0": {
       "HP": 50,
@@ -19342,7 +19346,7 @@
     "source": "Drops From: Howling Stones (Charasis): Venril Sathir - triggered Skyiron quest spawn",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/dulled-amulet-of-the-kunzar/",
     "stats_plus0": {
       "AC": 3,
@@ -19424,8 +19428,8 @@
     "quest_source": "",
     "source": "Drops From: Temple of Droga: Soothsayer Dregzak",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Summoning Haste I",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped",
     "url": "https://eqlegendstools.com/items/earring-of-essence/",
     "stats_plus0": {
       "AC": 1,
@@ -19469,7 +19473,7 @@
     "source": "Drops From: Sebilis: Bragg",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Placeable \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/ebon-mace/",
     "stats_plus0": {
       "DLY": 24,
@@ -19518,7 +19522,7 @@
     "source": "Drops From: Chardok: a Di`Zok Cryptmaster, a Di`Zok Legionnaire, a Scarred Overseer, Overseer Dal`guur, Arch Inspector Nibi`zi, A Di`zok Channeler, A Di`zok Evoker, A Di`zok Invoker, A Di`zok Recruit, A Di`zok Revealer, A sarnak caedosaur, A Veteran Overseer",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/edge-of-cabilis/",
     "stats_plus0": {
       "DLY": 50,
@@ -19575,8 +19579,8 @@
     "quest_source": "",
     "source": "Drops From: Plane of Sky: Noble Dojorn, Overseer of Air, The Hand of Veeshan",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Brass Resonance: 12",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped",
     "url": "https://eqlegendstools.com/items/efreeti-war-horn/",
     "stats_plus0": {},
     "stats_plus10": {},
@@ -19613,8 +19617,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Grave Master Zo`lun",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Expel Undead",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/engraved-di-zok-deathbringer/",
     "stats_plus0": {
       "DLY": 22,
@@ -19678,7 +19682,7 @@
     "source": "Drops From: Chardok: Drill Master Dih`roul",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/etched-steel-baton/",
     "stats_plus0": {
       "DLY": 28,
@@ -19730,7 +19734,7 @@
     "source": "Drops From: Veeshan's Peak: Commander Grimsnarl",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/executioners-blade/",
     "stats_plus0": {
       "DLY": 50,
@@ -19782,8 +19786,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Drolvarg Scoundrel - Loot Chest",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Storm Strike",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/eye-of-the-storm/",
     "stats_plus0": {
       "DLY": 21,
@@ -19842,8 +19846,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Venril's Left Hand",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Ultravision",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/eye-of-xygoz/",
     "stats_plus0": {
       "MANA": 40,
@@ -19902,8 +19906,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Observer Aq`touz",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Extended Range III",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/fancy-velvet-mantle/",
     "stats_plus0": {
       "AC": 6,
@@ -19969,7 +19973,7 @@
     "source": "Drops From: Veeshan's Peak: Hoshkar",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/fatesealer/",
     "stats_plus0": {
       "DLY": 18,
@@ -20032,8 +20036,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Hoshkar",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Sebilite Pox",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/feverblade-bane-of-the-shissar/",
     "stats_plus0": {
       "DLY": 18,
@@ -20092,8 +20096,8 @@
     "quest_source": "",
     "source": "Drops From: Howling Stones (Charasis): Embalming Fluid",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: See Invisible",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/fingerbone-hoop/",
     "stats_plus0": {
       "AC": 2,
@@ -20155,7 +20159,7 @@
     "source": "Drops From: Karnor's Castle: a drolvarg sentry, decayed prisoner, skeletal guardian, A construct",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/flayed-skin-cap/",
     "stats_plus0": {
       "AC": 8,
@@ -20202,7 +20206,7 @@
     "source": "Drops From: Karnor's Castle: a drolvarg sentry, decayed soldier, Hangnail",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/flayed-skin-sleeves/",
     "stats_plus0": {
       "AC": 8,
@@ -20264,7 +20268,7 @@
     "source": "Drops From: Crypt of Dalnir: an undead blacksmith",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/forge-hammer-of-dalnir/",
     "stats_plus0": {
       "DLY": 50,
@@ -20309,8 +20313,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Venril's Left Hand",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Frost Shock",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/frozen-zweihander/",
     "stats_plus0": {
       "DLY": 47,
@@ -20374,7 +20378,7 @@
     "source": "Drops From: Sebilis: Myconid Spore King",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/fungus-covered-scale-tunic/",
     "stats_plus0": {
       "AC": 21,
@@ -20434,7 +20438,7 @@
     "source": "Drops From: Sebilis: a gangrenous scarab",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/gangrenous-beetle-mask/",
     "stats_plus0": {
       "AC": 7,
@@ -20497,7 +20501,7 @@
     "source": "Drops From: Temple of Droga: a goblin bodyguard",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/gauntlets-of-potence/",
     "stats_plus0": {
       "AC": 12,
@@ -20541,7 +20545,7 @@
     "source": "Drops From: Burning Woods: a forest giant verdant",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/giant-lords-tunic/",
     "stats_plus0": {
       "AC": 18,
@@ -20590,7 +20594,7 @@
     "source": "Drops From: Burning Woods: a forest giant verdant",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/giant-tree-flayer/",
     "stats_plus0": {
       "DLY": 41,
@@ -20647,7 +20651,7 @@
     "source": "Drops From: Chardok: Foreman Mirt`akk",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/girdle-of-flayed-iksar/",
     "stats_plus0": {
       "AC": 6,
@@ -20705,7 +20709,7 @@
     "source": "Drops From: Trakanon's Teeth: Squire Glik",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/gleaming-short-sword/",
     "stats_plus0": {
       "DLY": 29,
@@ -20755,7 +20759,7 @@
     "source": "Drops From: Frontier Mountains: A goblin herbcollector",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/goblin-juntah-harvester/",
     "stats_plus0": {
       "DLY": 31,
@@ -20816,7 +20820,7 @@
     "source": "Drops From: Chardok: a chardoki golem, a crystal shard golem, an Ancient Guardian, an imperial construct, Ancient Guardian, A Di`zok Guardian, A Greater Guardian, A Lesser Guardian",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/golem-tear-ring/",
     "stats_plus0": {
       "AC": 2,
@@ -20867,7 +20871,7 @@
     "source": "Drops From: Sebilis: spectral duke",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/granite-face-grinder/",
     "stats_plus0": {
       "DLY": 36,
@@ -20915,8 +20919,8 @@
     "quest_source": "",
     "source": "Drops From: Howling Stones (Charasis): Reanimated Plaguebone",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Hungry Earth (Level 30)",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/gravebinder/",
     "stats_plus0": {
       "DLY": 48,
@@ -20973,7 +20977,7 @@
     "source": "Drops From: Sebilis: Myconid Adept, Myconid Priest, myconid reaver, myconid warrior",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/green-jade-axe/",
     "stats_plus0": {
       "DLY": 34,
@@ -21028,7 +21032,7 @@
     "source": "Drops From: Sebilis: froglok commander",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/green-jade-halberd/",
     "stats_plus0": {
       "DLY": 38,
@@ -21095,7 +21099,7 @@
     "source": "Drops From: Chardok: a Alchemist`s Acolyte",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/greenish-metal-shard/",
     "stats_plus0": {
       "DLY": 27,
@@ -21161,7 +21165,7 @@
     "source": "Drops From: Veeshan's Peak: Hoshkar",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/grey-suede-boots/",
     "stats_plus0": {
       "AC": 12,
@@ -21226,7 +21230,7 @@
     "source": "Drops From: Chardok: Guard Captain",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/guard-captains-mallet/",
     "stats_plus0": {
       "DLY": 20,
@@ -21293,7 +21297,7 @@
     "source": "Drops From: Chardok: Kennel Master Al`ele",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/hammered-golden-hoop/",
     "stats_plus0": {
       "AC": -15,
@@ -21350,7 +21354,7 @@
     "source": "Drops From: Chardok: Grave Master Zo`lun",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/hardened-bone-spaulders/",
     "stats_plus0": {
       "AC": 12,
@@ -21409,7 +21413,7 @@
     "source": "Drops From: Sebilis: sebilite protector",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/hardened-clay-bracelet/",
     "stats_plus0": {
       "AC": 5,
@@ -21472,7 +21476,7 @@
     "source": "Drops From: Karnor's Castle: construct of Sathir",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/helm-of-rile/",
     "stats_plus0": {
       "AC": 9,
@@ -21533,8 +21537,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: a Wizened Herb Collector",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Paralyzing Earth",
+    "flags": "MAGIC ITEM",
     "url": "https://eqlegendstools.com/items/herbalists-spade/",
     "stats_plus0": {
       "DLY": 43,
@@ -21593,7 +21597,7 @@
     "source": "Drops From: Sebilis: Hierophant Prime Grekal",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/hierophants-cloak/",
     "stats_plus0": {
       "AC": 10,
@@ -21665,8 +21669,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Skeletal Caretaker; Kurn's Tower: an undead jester",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Fleeting Fury (Req Level 10)",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/iksar-berserker-club/",
     "stats_plus0": {
       "DLY": 18,
@@ -21734,8 +21738,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Kennel Master Al`ele",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Reagent Conservation III",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/iksar-hide-cap/",
     "stats_plus0": {
       "AC": 10,
@@ -21798,7 +21802,7 @@
     "source": "Drops From: Chardok: Overseer Dal`guur",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/iksar-hide-cape/",
     "stats_plus0": {
       "AC": 10,
@@ -21862,7 +21866,7 @@
     "source": "Drops From: Chardok: Sarnak Collective Auditor",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/iksar-hide-manual/",
     "stats_plus0": {
       "AC": 5,
@@ -21931,8 +21935,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Deathfang",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Improved Damage III",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/imperial-wardog-collar/",
     "stats_plus0": {
       "AC": 10,
@@ -21981,7 +21985,7 @@
     "source": "Drops From: Chardok: Prince Selrach Di'Zok",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/incarnadine-boots/",
     "stats_plus0": {
       "AC": 18,
@@ -22027,8 +22031,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Overking",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Gather Shadows",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/incarnadine-breastplate/",
     "stats_plus0": {
       "AC": 35,
@@ -22081,7 +22085,7 @@
     "source": "Drops From: Chardok: Korocust",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/incarnadine-greaves/",
     "stats_plus0": {
       "AC": 18,
@@ -22126,7 +22130,7 @@
     "source": "Drops From: Chardok: Queen Velazul Di`zok",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/incarnadine-helm/",
     "stats_plus0": {
       "AC": 19,
@@ -22172,7 +22176,7 @@
     "source": "Drops From: Chardok",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/incarnadine-legplates/",
     "stats_plus0": {
       "AC": 25,
@@ -22220,8 +22224,8 @@
     "quest_source": "",
     "source": "Reward from Quest: Innoruuk's Curse",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Soul Consumption \u00b7 Worn Effect: Two-Handed Bash",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/innoruuks-curse/",
     "stats_plus0": {
       "DLY": 45,
@@ -22297,7 +22301,7 @@
     "source": "Drops From: Lake of Ill Omen: Chancellor of Di`Zok",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Quest \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/jade-chokidai-prod/",
     "stats_plus0": {
       "DLY": 30,
@@ -22350,7 +22354,7 @@
     "source": "Drops From: Chardok: Korocust",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/jade-inlaid-crescent-axe/",
     "stats_plus0": {
       "DLY": 40,
@@ -22417,7 +22421,7 @@
     "source": "Drops From: Chardok: Watch Captain Hir`roul",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/jade-inlaid-spaulders/",
     "stats_plus0": {
       "AC": 8,
@@ -22483,7 +22487,7 @@
     "source": "Drops From: Karnor's Castle: a drolvarg captain",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/jade-mace/",
     "stats_plus0": {
       "DLY": 18,
@@ -22536,7 +22540,7 @@
     "source": "Drops From: Chardok: Grand Herbalist Mak`ha",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/jade-meditation-hoop/",
     "stats_plus0": {
       "AC": 2,
@@ -22589,7 +22593,7 @@
     "source": "Drops From: Chardok",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/jagged-blade-of-mourning/",
     "stats_plus0": {
       "DLY": 25,
@@ -22646,7 +22650,7 @@
     "source": "Drops From: Chardok: a Chokidai Fleshripper, a chokidai mangler, a Chokidai Rootdigger, a Chokidai Wardog, A Chokidai Growler, A Chokidai Watchdog",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/jagged-chokidai-spine/",
     "stats_plus0": {
       "DLY": 25,
@@ -22696,7 +22700,7 @@
     "source": "Drops From: Sebilis: spectral duke",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/jarsath-battle-sword/",
     "stats_plus0": {
       "DLY": 45,
@@ -22742,7 +22746,7 @@
     "source": "Drops From: Karnor's Castle: Spectral Turnkey; Karnor's Castle: skeletal caretaker",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/jarsath-scale-boots/",
     "stats_plus0": {
       "AC": 10,
@@ -22791,7 +22795,7 @@
     "source": "Drops From: Karnor's Castle: Skeletal Berserker",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/jarsath-scale-chestplate/",
     "stats_plus0": {
       "AC": 20,
@@ -22841,7 +22845,7 @@
     "source": "Drops From: Karnor's Castle: skeletal scryer",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/jarsath-scale-gauntlets/",
     "stats_plus0": {
       "AC": 10,
@@ -22890,7 +22894,7 @@
     "source": "Drops From: Karnor's Castle: caller of Sathir; Karnor's Castle: Sentry of Sathir",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/jarsath-scale-helm/",
     "stats_plus0": {
       "AC": 10,
@@ -22941,7 +22945,7 @@
     "source": "Drops From: Karnor's Castle: undead jailer",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/jarsath-scale-leggings/",
     "stats_plus0": {
       "AC": 15,
@@ -22990,7 +22994,7 @@
     "source": "Drops From: Karnor's Castle: Skeletal Caretaker",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/jarsath-scale-vambraces/",
     "stats_plus0": {
       "AC": 10,
@@ -23039,7 +23043,7 @@
     "source": "Drops From: Karnor's Castle: skeletal warlord",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/jarsath-scale-wrist-guards/",
     "stats_plus0": {
       "AC": 12,
@@ -23093,8 +23097,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: Baron Yosig",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Tashani",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/journeymans-walking-stick/",
     "stats_plus0": {
       "DLY": 24,
@@ -23150,7 +23154,7 @@
     "source": "Drops From: Karnor's Castle: Mortiferous Protector - loot chest",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/juggernauts-trinket/",
     "stats_plus0": {
       "AC": 75
@@ -23195,7 +23199,7 @@
     "source": "Drops From: Veeshan's Peak: Phara Dar",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/katana-of-flowing-water/",
     "stats_plus0": {
       "DLY": 33,
@@ -23262,7 +23266,7 @@
     "source": "Drops From: Howling Stones (Charasis): Reanimated Plaguebone",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/kylong-arm-guards/",
     "stats_plus0": {
       "AC": 16,
@@ -23319,7 +23323,7 @@
     "source": "Drops From: Howling Stones (Charasis): Skeletal Procurator",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/kylong-chestplate/",
     "stats_plus0": {
       "AC": 22,
@@ -23380,7 +23384,7 @@
     "source": "Drops From: Howling Stones (Charasis): The Crypt Devourer",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/kylong-gauntlets/",
     "stats_plus0": {
       "AC": 12,
@@ -23438,7 +23442,7 @@
     "source": "Drops From: Howling Stones (Charasis): The Spectre Spiritualist",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/kylong-greaves/",
     "stats_plus0": {
       "AC": 16,
@@ -23492,7 +23496,7 @@
     "source": "Drops From: Howling Stones (Charasis): The Skeleton Sepulcher",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/kylong-war-helm/",
     "stats_plus0": {
       "AC": 12,
@@ -23555,7 +23559,7 @@
     "source": "Drops From: Howling Stones (Charasis): The Crypt Feaster, Sentient Bile",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/kylong-wrist-guards/",
     "stats_plus0": {
       "AC": 10,
@@ -23625,8 +23629,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Venril's Left Hand",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Ultravision",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/left-eye-of-xygoz/",
     "stats_plus0": {
       "MANA": 80,
@@ -23684,7 +23688,7 @@
     "source": "Drops From: Dreadlands: Mountain Giant Brae",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/lumberjacks-cap/",
     "stats_plus0": {
       "AC": 10,
@@ -23741,8 +23745,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Commander Grimsnarl",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: String Resonance: 15 \u00b7 Focus Effect: String Resonance: 15",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/lyrans-mystical-lute/",
     "stats_plus0": {
       "STR": 10,
@@ -23790,7 +23794,7 @@
     "source": "Drops From: City of Mist: Mighty Golem",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/mace-of-the-shadowed-soul/",
     "stats_plus0": {
       "DLY": 29,
@@ -23840,8 +23844,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Drolvarg Scoundrel - Loot Chest",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Storm Strike",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/maelstrom/",
     "stats_plus0": {
       "DLY": 21,
@@ -23897,7 +23901,7 @@
     "source": "Drops From: Karnor's Castle: Plague Caller of Sathir",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/mantle-of-inoculation/",
     "stats_plus0": {
       "AC": 10,
@@ -23961,7 +23965,7 @@
     "source": "Drops From: Temple of Droga: Soothsayer Dregzak",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/mantle-of-mirth/",
     "stats_plus0": {
       "AC": 4,
@@ -24020,7 +24024,7 @@
     "source": "Drops From: Kaesora: frenzied strathbone",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/mask-of-the-eight-eyes/",
     "stats_plus0": {
       "AC": 4,
@@ -24081,7 +24085,7 @@
     "source": "Drops From: Howling Stones (Charasis): The Crypt Wurm",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/mask-of-wurms/",
     "stats_plus0": {
       "AC": 5,
@@ -24143,7 +24147,7 @@
     "source": "Drops From: Chardok: Loremaster Piza`tak",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/nathsar-breastplate/",
     "stats_plus0": {
       "AC": 18,
@@ -24203,7 +24207,7 @@
     "source": "Drops From: Chardok: Battle Master Ska`tu",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/nathsar-gauntlets/",
     "stats_plus0": {
       "AC": 8,
@@ -24258,7 +24262,7 @@
     "source": "Drops From: Sebilis: Emperor Chottal",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/nathsar-greatsword/",
     "stats_plus0": {
       "DLY": 29,
@@ -24316,7 +24320,7 @@
     "source": "Drops From: Chardok: Underboss Myli`ki",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/nathsar-leggings/",
     "stats_plus0": {
       "AC": 12,
@@ -24378,7 +24382,7 @@
     "source": "Drops From: Chardok: Watch Sergeant Riz`oul",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/nathsar-vambraces/",
     "stats_plus0": {
       "AC": 8,
@@ -24429,7 +24433,7 @@
     "source": "Drops From: Karnor's Castle: a Drolvarg warlord",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/noctivagant-blade/",
     "stats_plus0": {
       "DLY": 26,
@@ -24490,8 +24494,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: froglok bok wizard, froglok dar knight",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Mana Preservation III",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/obulus-death-shroud/",
     "stats_plus0": {
       "AC": 10,
@@ -24561,7 +24565,7 @@
     "source": "Drops From: Sebilis: crypt caretaker",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "No Trade \u00b7 Lore Equipped",
     "url": "https://eqlegendstools.com/items/obulus-mantle/",
     "stats_plus0": {
       "AC": 10,
@@ -24612,7 +24616,7 @@
     "source": "Drops From: Karnor's Castle: Knight of Sathir",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/oggok-cleaver/",
     "stats_plus0": {
       "DLY": 60,
@@ -24659,8 +24663,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Drolvarg Scoundrel - Loot Chest",
     "level": 50,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Spirit of Wolf (Required Level: 50)",
+    "flags": "Magic Item \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/orchid-bloom-katana/",
     "stats_plus0": {
       "DLY": 23,
@@ -24708,7 +24712,7 @@
     "source": "Drops From: City of Mist: Plaguebone Warlord",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/ornate-rune-blade/",
     "stats_plus0": {
       "DLY": 30,
@@ -24783,8 +24787,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Overseer Dal`guur",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Summoning Efficiency III",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/overseers-signet/",
     "stats_plus0": {
       "AC": 8,
@@ -24840,7 +24844,7 @@
     "source": "Drops From: Karnor's Castle: Enraged Pawbuster",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/pawbuster-sabatons/",
     "stats_plus0": {
       "AC": 15,
@@ -24898,7 +24902,7 @@
     "source": "Drops From: Karnor's Castle: Enraged Pawbuster",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/pawbusting-gloves/",
     "stats_plus0": {
       "AC": 11,
@@ -24963,7 +24967,7 @@
     "source": "Drops From: Chardok: Arch Inspector Nibi`zi",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/pearly-sarnak-bauble/",
     "stats_plus0": {
       "AC": 3,
@@ -25015,8 +25019,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: Sebilite Protector",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Gale of Poison",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/poison-wind-censer/",
     "stats_plus0": {
       "DLY": 28,
@@ -25076,7 +25080,7 @@
     "source": "Drops From: Sebilis: Trakanon",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/poisoned-mantle/",
     "stats_plus0": {
       "AC": 15,
@@ -25128,8 +25132,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Construct of Sathir",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Invoke Fear (Req Level 40)",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/polished-obsidian-great-axe/",
     "stats_plus0": {
       "DLY": 48,
@@ -25184,7 +25188,7 @@
     "source": "Drops From: Chardok: Korocust, a Security Advisor",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/polished-shaidin-naginata/",
     "stats_plus0": {
       "DLY": 46,
@@ -25257,8 +25261,8 @@
     "quest_source": "",
     "source": "Drops From: Lake of Ill Omen: pond sturgeon",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Poison (Req Level 20)",
+    "flags": "Attunable \u00b7 Quest \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/pondfish-spine/",
     "stats_plus0": {
       "DLY": 25,
@@ -25308,8 +25312,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Grand Lorekeeper Kino Shai`din",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Voice Graft",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/preserved-chokidai-vocal-cords/",
     "stats_plus0": {},
     "stats_plus10": {},
@@ -25362,7 +25366,7 @@
     "source": "Drops From: Veeshan's Peak: Nexona",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/pulsating-gem/",
     "stats_plus0": {
       "AC": 7,
@@ -25421,8 +25425,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Venril's Left Hand",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Blessing of Nature",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/razor-fang-of-xygoz/",
     "stats_plus0": {
       "DLY": 23,
@@ -25485,7 +25489,7 @@
     "source": "Drops From: Sebilis: froglok reet knight, froglok reet shaman, froglok reet wizard",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/reet-froglok-crown/",
     "stats_plus0": {
       "AC": 12,
@@ -25544,7 +25548,7 @@
     "source": "Drops From: Chardok: a Alchemist`s Acolyte",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/ring-of-dizok/",
     "stats_plus0": {
       "AC": 6,
@@ -25596,8 +25600,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Interrogator Gi`mok",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Clicky Effect: Gather Shadows",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/ring-of-stealthy-travel/",
     "stats_plus0": {
       "HP": 35,
@@ -25656,8 +25660,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Venril Sathir",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Burning Affliction III",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/ring-of-unholy-conquest/",
     "stats_plus0": {
       "AC": 15,
@@ -25719,7 +25723,7 @@
     "source": "Drops From: Veeshan's Peak: Phara Dar",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/robe-of-the-azure-sky/",
     "stats_plus0": {
       "AC": 18,
@@ -25788,7 +25792,7 @@
     "source": "Drops From: Kaesora: Reaver of Xalgoz",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/rod-of-battle/",
     "stats_plus0": {
       "DLY": 32,
@@ -25845,8 +25849,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: Emperor Chottal",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Force",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/rod-of-lamentation/",
     "stats_plus0": {
       "DLY": 36,
@@ -25919,7 +25923,7 @@
     "source": "Drops From: Temple of Droga: Chief RokGus",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/rukgus-sticker/",
     "stats_plus0": {
       "DLY": 25,
@@ -25987,7 +25991,7 @@
     "source": "Drops From: Sebilis: froglok krup shaman, froglok krup knight, froglok krup wizard, krup ghoul knight, froglok krup enchanter",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/runebranded-girdle/",
     "stats_plus0": {
       "AC": 7,
@@ -26058,8 +26062,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: crystal shard golem",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Golem Plating",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Augmentation",
     "url": "https://eqlegendstools.com/items/salvaged-golem-plating-exaltation/",
     "stats_plus0": {},
     "stats_plus10": {},
@@ -26109,7 +26113,7 @@
     "source": "Drops From: Chardok: a Wizened Herb Collector",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Placeable",
     "url": "https://eqlegendstools.com/items/sandwich-of-foul-smelling-herbs/",
     "stats_plus0": {
       "HP": 50,
@@ -26165,8 +26169,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: a Di`Zok Cryptmaster, a Di`Zok Legionnaire, Watch Sergeant Riz`oul, a sarnak janissary, A Di`zok Underling, Kennel Master Al`ele, A Di'zok Revealer, A Dizok Sergeant, A Di`Zok Partisan, A Sarnak Accoucheur, A Shai`din Hemlock, A Veteran Overseer, Battle Master Ska`tu, Judicator of Di`zok",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Enhancement Haste II",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sarnak-arcane-fetish/",
     "stats_plus0": {
       "DEX": 2,
@@ -26220,7 +26224,7 @@
     "source": "Drops From: Chardok: Overseer Dal`guur",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/sarnak-backstabber/",
     "stats_plus0": {
       "DLY": 20,
@@ -26278,7 +26282,7 @@
     "source": "Drops From: Chardok: Foreman Mirt'akk, a Di`Zok Cryptmaster, a Di`Zok Legionnaire, a Di`zok Underling, a Reanimated Berserker, a Reanimated Partisan, a Reanimated Champion, Overseer Dal`guur, Kennel Master Al`ele",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/sarnak-battle-shield/",
     "stats_plus0": {
       "AC": 25,
@@ -26344,7 +26348,7 @@
     "source": "Drops From: The Overthere: a Sarnak enthusiast, A sarnak partisan",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "No Trade",
     "url": "https://eqlegendstools.com/items/sarnak-earring-of-station/",
     "stats_plus0": {
       "AC": 5,
@@ -26401,7 +26405,7 @@
     "source": "Drops From: Burning Woods: a sarnak extremist, a sarnak zealot; Frontier Mountains: a Sarnak enthusiast, A sarnak partisan; Lake of Ill Omen: a Sarnak adherant, a Sarnak gem oracle, a Sarnak revealer, a Sarnak revenant; The Overthere: a Sarnak enthusiast; Crypt of Dalnir: a Kly Acolyte, a kly imprecator",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sarnak-emblazoned-tabard/",
     "stats_plus0": {
       "AC": 15,
@@ -26455,7 +26459,7 @@
     "source": "Drops From: Crypt of Dalnir: an undead blacksmith",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/sarnak-enforcer/",
     "stats_plus0": {
       "DLY": 28,
@@ -26512,8 +26516,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Watch Sergeant Riz`oul",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Summoning Haste II",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sarnak-hide-boots/",
     "stats_plus0": {
       "AC": 5,
@@ -26575,8 +26579,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Underboss Myli`ki",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Lightning Call (Req Level 49)",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/sarnak-lightning-caller/",
     "stats_plus0": {
       "DLY": 28,
@@ -26624,7 +26628,7 @@
     "source": "Drops From: Chardok: a Di`zok Recruit, A Di`Zok Legionnaire, A Di`Zok Partisan, A Di`zok Underling, A sarnak caedosaur, A Veteran Overseer, Battle Master Ska`tu, Korucust`s Courier",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sarnak-skullsplitter/",
     "stats_plus0": {
       "DLY": 26,
@@ -26674,7 +26678,7 @@
     "source": "Drops From: Chardok: Drill Master Dih`roul",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/sarnak-war-bow/",
     "stats_plus0": {
       "DLY": 25,
@@ -26734,8 +26738,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: Gruplinort",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Stun (Req Level 46)",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sarnak-warhammer/",
     "stats_plus0": {
       "DLY": 20,
@@ -26793,8 +26797,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: skeletal captain",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Effect: Illusion: Ancient Sarnak Warrior (Clicky, Casting Time: 4.0 seconds)",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sarnak-hide-mask/",
     "stats_plus0": {
       "AC": 6,
@@ -26852,7 +26856,7 @@
     "source": "Drops From: Howling Stones (Charasis): The Crypt Spectre",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sash-of-the-dragonborn/",
     "stats_plus0": {
       "AC": 10,
@@ -26910,7 +26914,7 @@
     "source": "Drops From: Sebilis: froglok commander",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/sebilite-scale-boots/",
     "stats_plus0": {
       "AC": 12,
@@ -26966,7 +26970,7 @@
     "source": "Drops From: Sebilis: froglok armorer",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/sebilite-scale-bracelet/",
     "stats_plus0": {
       "AC": 9,
@@ -27018,7 +27022,7 @@
     "source": "Drops From: Sebilis: froglok pickler",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "MAGIC ITEM",
     "url": "https://eqlegendstools.com/items/sebilite-scale-coat/",
     "stats_plus0": {
       "AC": 22,
@@ -27081,7 +27085,7 @@
     "source": "Drops From: Sebilis: froglok bartender",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/sebilite-scale-gloves/",
     "stats_plus0": {
       "AC": 12,
@@ -27139,7 +27143,7 @@
     "source": "Drops From: Sebilis: froglok armsman, froglok repairer",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "MAGIC ITEM",
     "url": "https://eqlegendstools.com/items/sebilite-scale-leggings/",
     "stats_plus0": {
       "AC": 16,
@@ -27195,7 +27199,7 @@
     "source": "Drops From: Sebilis: froglok ostiary",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/sebilite-scale-mantle/",
     "stats_plus0": {
       "AC": 8,
@@ -27251,7 +27255,7 @@
     "source": "Drops From: Sebilis: froglok ostiary",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/sebilite-scale-neckguard/",
     "stats_plus0": {
       "AC": 8,
@@ -27360,8 +27364,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: Battle Master Ska`tu",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Bobbing Corpse",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/shai-din-revenant-bauble/",
     "stats_plus0": {
       "AC": 2,
@@ -27407,7 +27411,7 @@
     "source": "Drops From: Chardok: a Di`Zok Cryptmaster",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shard-of-darkness/",
     "stats_plus0": {
       "DLY": 28,
@@ -27454,7 +27458,7 @@
     "source": "Drops From: Chardok: Queen Velazul Di`zok",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shard-of-night/",
     "stats_plus0": {
       "DLY": 24,
@@ -27519,7 +27523,7 @@
     "source": "Drops From: Crypt of Dalnir: a kly imprecator",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/sharp-metal-shard/",
     "stats_plus0": {
       "DLY": 27,
@@ -27565,7 +27569,7 @@
     "source": "Drops From: Veeshan's Peak: Phara Dar",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shield-of-elders/",
     "stats_plus0": {
       "AC": 40,
@@ -27629,7 +27633,7 @@
     "source": "Drops From: Skyfire Mountains: Talendor - Severilous - Gorenaire",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shield-of-the-green-dragon/",
     "stats_plus0": {
       "AC": 25,
@@ -27695,7 +27699,7 @@
     "source": "Drops From: Skyfire Mountains: Talendor - Severilous - Gorenaire",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shield-of-the-red-dragon/",
     "stats_plus0": {
       "AC": 25,
@@ -27761,7 +27765,7 @@
     "source": "Drops From: Lake of Ill Omen: Faydedar",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shield-of-the-water-dragon/",
     "stats_plus0": {
       "AC": 25,
@@ -27827,7 +27831,7 @@
     "source": "Drops From: Skyfire Mountains: Talendor - Severilous - Gorenaire",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shield-of-the-white-dragon/",
     "stats_plus0": {
       "AC": 25,
@@ -27901,7 +27905,7 @@
     "source": "Drops From: Howling Stones (Charasis): various Shissar",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/shissar-fangs/",
     "stats_plus0": {
       "DLY": 15,
@@ -27970,8 +27974,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Phara Dar",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Improved Healing III",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/shroud-of-veeshan/",
     "stats_plus0": {
       "AC": 15,
@@ -28047,8 +28051,8 @@
     "quest_source": "",
     "source": "Drops From: Warsliks Woods: Grachnist the Destroyer",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Grim Aura (Must Equip, Casting Time: Instant, Req Level 15)",
+    "flags": "Magic Item",
     "url": "https://eqlegendstools.com/items/shrunken-goblin-skull-earring/",
     "stats_plus0": {
       "AC": 3
@@ -28104,7 +28108,7 @@
     "source": "Drops From: Sebilis: froglok kor shaman, froglok dar wizard, froglok krup shaman",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/siblisian-berserker-cloak/",
     "stats_plus0": {
       "AC": 9,
@@ -28162,7 +28166,7 @@
     "quest_source": "",
     "source": "Drops From: Nektropos Castle: Lord Rikantus Everling",
     "level": null,
-    "effect": "",
+    "effect": "Focus Effect: Mana Preservation III",
     "flags": "",
     "url": "https://eqlegendstools.com/items/signet-ring-of-lord-everling/",
     "stats_plus0": {
@@ -28233,7 +28237,7 @@
     "source": "Drops From: Chardok: Korucust's Courier",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Magic Item \u00b7 Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/slick-leather-couriers-cape/",
     "stats_plus0": {
       "AC": 9,
@@ -28292,8 +28296,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Venril's Left Hand",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Blaze",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/smoldering-cudgel/",
     "stats_plus0": {
       "DLY": 34,
@@ -28345,8 +28349,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: skeletal captain",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Soul Bond (Req Level 46)",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/soul-binder/",
     "stats_plus0": {
       "DLY": 36,
@@ -28412,7 +28416,7 @@
     "source": "Drops From: Chardok: Grand Lorekeeper Kino Shai`din",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/spirit-wracked-cord/",
     "stats_plus0": {
       "AC": 12,
@@ -28480,8 +28484,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: Gangrenous scarab",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Enduring Breath",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/staff-of-the-waterwalker/",
     "stats_plus0": {
       "DLY": 38,
@@ -28546,8 +28550,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: The Bridge Keeper",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Click Effect: Ultravision",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/stained-cloth-mask/",
     "stats_plus0": {
       "AC": 6,
@@ -28606,8 +28610,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: an Imperial Defender",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Major Shielding",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/stave-of-shielding/",
     "stats_plus0": {
       "DLY": 28,
@@ -28655,7 +28659,7 @@
     "source": "Drops From: Temple of Droga: a goblin fanatic",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/stone-of-morid/",
     "stats_plus0": {
       "STA": -5,
@@ -28700,7 +28704,7 @@
     "source": "Drops From: Karnor's Castle: Enraged Pawbuster",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/sturdy-heater/",
     "stats_plus0": {
       "AC": 30,
@@ -28753,8 +28757,8 @@
     "quest_source": "",
     "source": "Drops From: Swamp of No Hope: Soblohg",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Endure Cold",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/swamp-leather-belt/",
     "stats_plus0": {
       "STR": 4,
@@ -28806,8 +28810,8 @@
     "quest_source": "",
     "source": "Drops From: Swamp of No Hope: Bloodgorge, Soblohg",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Endure Disease",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/swamp-leather-boots/",
     "stats_plus0": {
       "AC": 4,
@@ -28863,8 +28867,8 @@
     "quest_source": "",
     "source": "Drops From: Swamp of No Hope: Weeping Mantrap",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Endure Poison",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/swamp-leather-leggings/",
     "stats_plus0": {
       "AC": 9,
@@ -28916,8 +28920,8 @@
     "quest_source": "",
     "source": "Drops From: Swamp of No Hope: Vissix",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Worn Effect: Endure Poison",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/swamp-leather-sleeves/",
     "stats_plus0": {
       "AC": 6,
@@ -28964,8 +28968,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Phara Dar",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Steelskin",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/sword-of-rile/",
     "stats_plus0": {
       "DLY": 40,
@@ -29028,8 +29032,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: Hierophant Prime Grekal",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Rain of Fire",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/sword-of-skyfire/",
     "stats_plus0": {
       "DLY": 22,
@@ -29084,8 +29088,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Hoshkar",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Envenomed Breath",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/sword-of-the-shissar/",
     "stats_plus0": {
       "DLY": 23,
@@ -29152,7 +29156,7 @@
     "source": "Drops From: Kurn's Tower: Crackling Bones",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/tailbone-staff/",
     "stats_plus0": {
       "DLY": 32,
@@ -29208,7 +29212,7 @@
     "source": "Drops From: Howling Stones (Charasis): The Crypt Spectre",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Quest \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/tainted-shield-of-blessed-faith/",
     "stats_plus0": {
       "AC": 10,
@@ -29259,8 +29263,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Commander Grimsnarl",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Spirit Tap",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/the-jagged-scimitar-of-slaying/",
     "stats_plus0": {
       "DLY": 18,
@@ -29311,8 +29315,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Commander Grimsnarl",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Spirit Tap",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/the-scimitar-of-lifestealing/",
     "stats_plus0": {
       "DLY": 18,
@@ -29363,7 +29367,7 @@
     "source": "Drops From: Karnor's Castle: Enraged Pawbuster",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/thick-bladed-naginata/",
     "stats_plus0": {
       "DLY": 53,
@@ -29428,7 +29432,7 @@
     "source": "Drops From: Kurn's Tower: thick skulled skeleton",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/thick-boned-hammer/",
     "stats_plus0": {
       "DLY": 30,
@@ -29478,8 +29482,8 @@
     "quest_source": "",
     "source": "Drops From: Chardok: a Chokidai Fleshripper",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Ykesha (Req Level 46)",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/throneblade-of-the-ykesha/",
     "stats_plus0": {
       "DLY": 51,
@@ -29544,7 +29548,7 @@
     "source": "Drops From: Kurn's Tower: an odd Mole",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Quest",
     "url": "https://eqlegendstools.com/items/tiny-collar/",
     "stats_plus0": {
       "AC": 2,
@@ -29598,7 +29602,7 @@
     "source": "Drops From: Chardok: Overseer Dal`guur",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/tribal-war-boots/",
     "stats_plus0": {
       "AC": 12,
@@ -29665,7 +29669,7 @@
     "source": "Drops From: Chardok: Captain Di'ouz",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/tribal-war-mask/",
     "stats_plus0": {
       "AC": 4,
@@ -29720,7 +29724,7 @@
     "source": "Drops From: Karnor's Castle: Watch Captain Troveg",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/trovegs-flurryblade/",
     "stats_plus0": {
       "DLY": 19,
@@ -29782,7 +29786,7 @@
     "source": "Drops From: Chardok: A Alchemist`s Acolyte",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/vile-sarnak-brew/",
     "stats_plus0": {
       "MANA": 50,
@@ -29839,8 +29843,8 @@
     "quest_source": "",
     "source": "Drops From: Karnor's Castle: Watch Captain Troveg",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Burning Affliction III",
+    "flags": "Attunable",
     "url": "https://eqlegendstools.com/items/waistguard-of-withering/",
     "stats_plus0": {
       "AC": 6,
@@ -29895,7 +29899,7 @@
     "source": "Drops From: Karnor's Castle: Mortiferous Protector - loot chest",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/war-hardened-legplates/",
     "stats_plus0": {
       "AC": 40,
@@ -29952,7 +29956,7 @@
     "source": "Drops From: Chardok: Korocust",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable",
     "url": "https://eqlegendstools.com/items/worn-crescent-axe/",
     "stats_plus0": {
       "DLY": 40,
@@ -30008,7 +30012,7 @@
     "source": "Drops From: Chardok: a Security Advisor",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/worn-shai-din-naginata/",
     "stats_plus0": {
       "DLY": 45,
@@ -30074,7 +30078,7 @@
     "source": "Drops From: City of Mist: a greater spurbone",
     "level": null,
     "effect": "",
-    "flags": "",
+    "flags": "Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/wraith-bone-hammer/",
     "stats_plus0": {
       "DLY": 26,
@@ -30137,8 +30141,8 @@
     "quest_source": "",
     "source": "Drops From: Burning Woods: Nezekezena, Phurzikon",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Improved Damage II",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped",
     "url": "https://eqlegendstools.com/items/wurm-scale-coat/",
     "stats_plus0": {
       "AC": 8,
@@ -30184,8 +30188,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Nexona",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Ykesha",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/ykeshan-broad-axe/",
     "stats_plus0": {
       "DLY": 40,
@@ -30251,8 +30255,8 @@
     "quest_source": "",
     "source": "Drops From: Veeshan's Peak: Phara Dar",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Focus Effect: Enhancement Haste III",
+    "flags": "Lore Equipped \u00b7 No Trade",
     "url": "https://eqlegendstools.com/items/yunnbs-earring/",
     "stats_plus0": {
       "AC": 2,
@@ -30308,8 +30312,8 @@
     "quest_source": "",
     "source": "Drops From: Sebilis: a froglock pickler",
     "level": null,
-    "effect": "",
-    "flags": "",
+    "effect": "Combat Effect: Soul Bond",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
     "url": "https://eqlegendstools.com/items/zealots-incarnadine-sword/",
     "stats_plus0": {
       "DLY": 35,
@@ -30338,5 +30342,3682 @@
       "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
     ],
     "__catalogOrder": 918
+  },
+  {
+    "name": "A Vile Substance",
+    "itemID": null,
+    "slots": [
+      "RANGED"
+    ],
+    "slot": "RANGED",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Clan Runnyeye",
+    "drops_mobs": "Sludge Dankmire",
+    "quest_source": "",
+    "source": "Drops From: Clan Runnyeye: Sludge Dankmire",
+    "level": null,
+    "effect": "Effect: Disease (Combat, Casting Time: Instant) at Level 30",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/a-vile-substance/",
+    "stats_plus0": {
+      "DLY": 25,
+      "DMG": 3
+    },
+    "stats_plus10": {
+      "DLY": 25,
+      "DMG": 6
+    },
+    "ratio_plus0": 0.12,
+    "ratio_plus10": 0.24,
+    "tooltipLines": [
+      "Slot: RANGE",
+      "Skill: Throwingv1 Atk Delay: 25",
+      "DMG: 3",
+      "Effect: Disease (Combat, Casting Time: Instant) at Level 30",
+      "WT: 0.0 Range: 50 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Clan Runnyeye: Sludge Dankmire",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 919
+  },
+  {
+    "name": "Black Alloy Girdle",
+    "itemID": null,
+    "slots": [
+      "WAIST"
+    ],
+    "slot": "WAIST",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Bard, Rogue, Shaman, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Clan Runnyeye",
+    "drops_mobs": "a Pickclaw Destroyer, a Pickclaw Foeseeker, Lord Pickclaw",
+    "quest_source": "",
+    "source": "Drops From: Clan Runnyeye: a Pickclaw Destroyer, a Pickclaw Foeseeker, Lord Pickclaw",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/black-alloy-girdle/",
+    "stats_plus0": {
+      "AC": 8,
+      "STA": 5
+    },
+    "stats_plus10": {
+      "AC": 18.0,
+      "STA": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: WAIST",
+      "AC: 8",
+      "STA: +5",
+      "WT: 1.0 Size: SMALL",
+      "Class: WAR CLR PAL RNG SHD BRD ROG SHM BER",
+      "Drops From: Clan Runnyeye: a Pickclaw Destroyer, a Pickclaw Foeseeker, Lord Pickclaw",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 920
+  },
+  {
+    "name": "Blazing Bracer of Fennin Ro",
+    "itemID": null,
+    "slots": [
+      "WRIST"
+    ],
+    "slot": "WRIST",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Shadow Knight",
+      "Bard"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Shadow Knight, Bard",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Skyfire Mountains",
+    "drops_mobs": "Zordakalicus Ragefire",
+    "quest_source": "",
+    "source": "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+    "level": null,
+    "effect": "Click Effect: Fire Bolt (Must Equip, Casting Time: 4.0 seconds) at Level 40",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/blazing-bracer-of-fennin-ro/",
+    "stats_plus0": {
+      "AC": 8,
+      "DEX": 8,
+      "CHA": 5,
+      "SVF": 6
+    },
+    "stats_plus10": {
+      "AC": 18.0,
+      "DEX": 18.0,
+      "CHA": 15.0,
+      "SVF": 16.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: WRIST",
+      "AC: 8",
+      "DEX: +8  CHA: +5",
+      "SV Fire: +6",
+      "Click Effect: Fire Bolt (Must Equip, Casting Time: 4.0 seconds) at Level 40",
+      "WT: 3.0 Size: MEDIUM",
+      "Class: WAR CLR PAL SHD BRD",
+      "Clicky Effect: Fire Bolt",
+      "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 921
+  },
+  {
+    "name": "Blazing Gauntlets of Fennin Ro",
+    "itemID": null,
+    "slots": [
+      "HANDS"
+    ],
+    "slot": "HANDS",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Shadow Knight",
+      "Bard"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Shadow Knight, Bard",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Skyfire Mountains",
+    "drops_mobs": "Zordakalicus Ragefire",
+    "quest_source": "",
+    "source": "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+    "level": null,
+    "effect": "Worn Effect: Firefist",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/blazing-gauntlets-of-fennin-ro/",
+    "stats_plus0": {
+      "AC": 15,
+      "DEX": 8,
+      "CHA": 5,
+      "AGI": 8,
+      "SVF": 8
+    },
+    "stats_plus10": {
+      "AC": 30,
+      "DEX": 18.0,
+      "CHA": 15.0,
+      "AGI": 18.0,
+      "SVF": 18.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: HANDS",
+      "AC: 15",
+      "DEX: +8  CHA: +5  AGI: +8",
+      "SV Fire: +8",
+      "Worn Effect: Firefist",
+      "WT: 3.8 Size: MEDIUM",
+      "Class: WAR CLR PAL SHD BRD",
+      "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 922
+  },
+  {
+    "name": "Blazing Greaves of Fennin Ro",
+    "itemID": null,
+    "slots": [
+      "LEGS"
+    ],
+    "slot": "LEGS",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Shadow Knight",
+      "Bard"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Shadow Knight, Bard",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Skyfire Mountains",
+    "drops_mobs": "Zordakalicus Ragefire",
+    "quest_source": "",
+    "source": "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+    "level": null,
+    "effect": "Click Effect: Fingers of Fire (Must Equip, Casting Time: 4.0 seconds) at Level 40",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/blazing-greaves-of-fennin-ro/",
+    "stats_plus0": {
+      "AC": 16,
+      "DEX": 12,
+      "STA": 10,
+      "CHA": 5,
+      "SVF": 15
+    },
+    "stats_plus10": {
+      "AC": 32,
+      "DEX": 24,
+      "STA": 20,
+      "CHA": 15.0,
+      "SVF": 30
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: LEGS",
+      "AC: 16",
+      "DEX: +12  STA: +10  CHA: +5",
+      "SV Fire: +15",
+      "Click Effect: Fingers of Fire (Must Equip, Casting Time: 4.0 seconds) at Level 40",
+      "WT: 5.5 Size: MEDIUM",
+      "Class: WAR CLR PAL SHD BRD",
+      "Clicky Effect: Fingers of Fire",
+      "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 923
+  },
+  {
+    "name": "Blazing Helm of Fennin Ro",
+    "itemID": null,
+    "slots": [
+      "HEAD"
+    ],
+    "slot": "HEAD",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Shadow Knight",
+      "Bard"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Shadow Knight, Bard",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Skyfire Mountains",
+    "drops_mobs": "Zordakalicus Ragefire",
+    "quest_source": "",
+    "source": "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+    "level": null,
+    "effect": "Click Effect: Column of Fire (Must Equip, Casting Time: 7.0 seconds)",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/blazing-helm-of-fennin-ro/",
+    "stats_plus0": {
+      "AC": 14,
+      "CHA": 5,
+      "INT": 5,
+      "AGI": 5,
+      "SVF": 10
+    },
+    "stats_plus10": {
+      "AC": 28,
+      "CHA": 15.0,
+      "INT": 15.0,
+      "AGI": 15.0,
+      "SVF": 20
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: HEAD",
+      "AC: 14",
+      "CHA: +5  INT: +5  AGI: +5",
+      "SV Fire: +10",
+      "Click Effect: Column of Fire (Must Equip, Casting Time: 7.0 seconds)",
+      "WT: 4.5 Size: MEDIUM",
+      "Class: WAR CLR PAL SHD BRD",
+      "Clicky Effect: Column of Fire",
+      "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 924
+  },
+  {
+    "name": "Blazing Vambraces",
+    "itemID": null,
+    "slots": [
+      "ARMS"
+    ],
+    "slot": "ARMS",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Shadow Knight",
+      "Bard"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Shadow Knight, Bard",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Skyfire Mountains",
+    "drops_mobs": "Zordakalicus Ragefire",
+    "quest_source": "",
+    "source": "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+    "level": null,
+    "effect": "Click Effect: Shield of Flame (Must Equip, Casting Time: Instant) at Level 45",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/blazing-vambraces/",
+    "stats_plus0": {
+      "AC": 15,
+      "DEX": 8,
+      "CHA": 5,
+      "AGI": 8,
+      "SVF": 20
+    },
+    "stats_plus10": {
+      "AC": 30,
+      "DEX": 18.0,
+      "CHA": 15.0,
+      "AGI": 18.0,
+      "SVF": 40
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: ARMS",
+      "AC: 15",
+      "DEX: +8  CHA: +5  AGI: +8",
+      "SV Fire: +20",
+      "Click Effect: Shield of Flame (Must Equip, Casting Time: Instant) at Level 45",
+      "WT: 3.7 Size: MEDIUM",
+      "Class: WAR CLR PAL SHD BRD",
+      "Clicky Effect: Shield of Flame",
+      "Drops From: Skyfire Mountains: Zordakalicus Ragefire",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 925
+  },
+  {
+    "name": "Blood Wine",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Mistmoore Castle",
+    "drops_mobs": "a hemo enologist",
+    "quest_source": "",
+    "source": "Drops From: Mistmoore Castle: a hemo enologist",
+    "level": null,
+    "effect": "",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/blood-wine/",
+    "stats_plus0": {
+      "MANA": 5,
+      "CHA": 2
+    },
+    "stats_plus10": {
+      "MANA": 15.0,
+      "CHA": 12.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: DRINK",
+      "MANA: +5",
+      "CHA: +2",
+      "WT: 0.1",
+      "Class: ALL",
+      "Drops From: Mistmoore Castle: a hemo enologist",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 926
+  },
+  {
+    "name": "Blue Diamond Electrum Earring",
+    "itemID": null,
+    "slots": [
+      "EAR"
+    ],
+    "slot": "EAR",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/blue-diamond-electrum-earring/",
+    "stats_plus0": {
+      "MANA": 15,
+      "SVF": 6,
+      "SVD": 11,
+      "SVC": 6,
+      "SVM": 4,
+      "SVP": 11
+    },
+    "stats_plus10": {
+      "MANA": 30,
+      "SVF": 16.0,
+      "SVD": 22,
+      "SVC": 16.0,
+      "SVM": 14.0,
+      "SVP": 22
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: EAR",
+      "MANA: +15",
+      "SV FIRE: +6 SV DISEASE: +11 SV COLD: +6 SV MAGIC: +4 SV POISON: +11",
+      "WT: 0.1 Size: TINY",
+      "Class: ALL",
+      "Player Crafted: Jewelry Crafting (Trivial: 148)",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 927
+  },
+  {
+    "name": "Brahhms Horn",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Beholder's Maze",
+    "drops_mobs": "Brahhm, Walthin Fireweaver",
+    "quest_source": "",
+    "source": "Drops From: Beholder's Maze: Brahhm; Temple of Solusek Ro: Walthin Fireweaver",
+    "level": null,
+    "effect": "Focus Effect: Wind Resonance: 11",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/brahhms-horn/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Wind Resonance: 11",
+      "WT: 0.1 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Wind Resonance: 11",
+      "Drops From: Beholder's Maze: Brahhm; Temple of Solusek Ro: Walthin Fireweaver",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 928
+  },
+  {
+    "name": "Broken Minotaur Lord's Horn",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Steamfont Mountains",
+    "drops_mobs": "Minotaur Lord",
+    "quest_source": "",
+    "source": "Drops From: Steamfont Mountains: Minotaur Lord",
+    "level": null,
+    "effect": "Focus Effect: Wind Resonance: 8",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/broken-minotaur-lords-horn/",
+    "stats_plus0": {
+      "SVP": 10
+    },
+    "stats_plus10": {
+      "SVP": 20
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Wind Resonance: 8",
+      "SV POISON: +10",
+      "WT: 2.7 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Wind Resonance: 8",
+      "Drops From: Steamfont Mountains: Minotaur Lord",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 929
+  },
+  {
+    "name": "Chef's Surprise",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Nektropos Castle",
+    "drops_mobs": "Head Chef Vy'zen",
+    "quest_source": "",
+    "source": "Drops From: Nektropos Castle: Head Chef Vy'zen",
+    "level": null,
+    "effect": "",
+    "flags": "No Trade",
+    "url": "https://eqlegendstools.com/items/chefs-surprise/",
+    "stats_plus0": {
+      "HP": 65,
+      "STA": 15
+    },
+    "stats_plus10": {
+      "HP": 130,
+      "STA": 30
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FOOD",
+      "HP: +65",
+      "STA: +15",
+      "WT: 0.5 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Nektropos Castle: Head Chef Vy'zen",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly.",
+      "Note: Food benefits apply while in your inventory in a priority slot such as a top-most slot of your top-left bag. To prevent accidental consumption, bind your cheap bread to a movement key on your hotbar. That way, every time you move, you force-feed yourself cheap rations."
+    ],
+    "__catalogOrder": 930
+  },
+  {
+    "name": "Cloudy Potion",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "Effect: Invisibility (Any Slot, Casting Time: Instant) at Level 1",
+    "flags": "MAGIC ITEM \u00b7 CONSUMABLE",
+    "url": "https://eqlegendstools.com/items/cloudy-potion/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "EXPENDABLE Charges: 1",
+      "Effect: Invisibility (Any Slot, Casting Time: Instant) at Level 1",
+      "WT: 0.8 Size: SMALL",
+      "Class: ALL",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 931
+  },
+  {
+    "name": "Collar of Undead Protection",
+    "itemID": null,
+    "slots": [
+      "NECK"
+    ],
+    "slot": "NECK",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Upper Guk",
+    "drops_mobs": "a froglok gaz squire",
+    "quest_source": "",
+    "source": "Drops From: Upper Guk: a froglok gaz squire",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/collar-of-undead-protection/",
+    "stats_plus0": {
+      "AC": 5,
+      "SVD": 7,
+      "SVP": 7
+    },
+    "stats_plus10": {
+      "AC": 15.0,
+      "SVD": 17.0,
+      "SVP": 17.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: NECK",
+      "AC: 5",
+      "SV DISEASE: +7 SV POISON: +7",
+      "WT: 0.2 Size: TINY",
+      "Class: ALL",
+      "Drops From: Upper Guk: a froglok gaz squire",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 932
+  },
+  {
+    "name": "Crude Wooden Flute",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Sky",
+    "drops_mobs": "The Spiroc Lord",
+    "quest_source": "",
+    "source": "Drops From: Plane of Sky: The Spiroc Lord",
+    "level": null,
+    "effect": "Focus Effect: Wind Resonance: 8",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/crude-wooden-flute/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Wind Resonance: 8",
+      "WT: 0.1 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Wind Resonance: 8",
+      "Drops From: Plane of Sky: The Spiroc Lord",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 933
+  },
+  {
+    "name": "Enchanted Teir'Dal Great Staff",
+    "itemID": null,
+    "slots": [
+      "PRIMARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Shadow Knight, Druid, Monk, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Kithicor Forest",
+    "drops_mobs": "Coercer Q`ioul",
+    "quest_source": "",
+    "source": "Drops From: Kithicor Forest: Coercer Q`ioul",
+    "level": null,
+    "effect": "",
+    "flags": "Attunable \u00b7 Placeable",
+    "url": "https://eqlegendstools.com/items/enchanted-teirdal-great-staff/",
+    "stats_plus0": {
+      "DLY": 42,
+      "DMG": 15,
+      "INT": 4,
+      "WIS": 4
+    },
+    "stats_plus10": {
+      "DLY": 42,
+      "DMG": 30,
+      "INT": 14.0,
+      "WIS": 14.0
+    },
+    "ratio_plus0": 0.3571,
+    "ratio_plus10": 0.7143,
+    "tooltipLines": [
+      "Slot: PRIMARY",
+      "Skill: 2H Blunt Atk Delay: 42",
+      "DMG: 15",
+      "Dmg Bon: 31",
+      "INT: +4",
+      "WIS: +4",
+      "WT: 7.5",
+      "Class: WAR CLR PAL SHD DRU MNK SHM NEC WIZ MAG ENC BST BER",
+      "Drops From: Kithicor Forest: Coercer Q`ioul",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 934
+  },
+  {
+    "name": "Essence of Earth",
+    "itemID": null,
+    "slots": [
+      "NECK"
+    ],
+    "slot": "NECK",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "The Hole",
+    "drops_mobs": "Retseth Tretse",
+    "quest_source": "",
+    "source": "Drops From: The Hole: Retseth Tretse",
+    "level": null,
+    "effect": "Clicky: Illusion: Earth Elemental (Can Equip, Cast Time: Instant, Charges: 2) at Level 30",
+    "flags": "Attunable \u00b7 Lore Equipped",
+    "url": "https://eqlegendstools.com/items/essence-of-earth/",
+    "stats_plus0": {
+      "AC": 4,
+      "STR": 5,
+      "STA": 5,
+      "SVF": 2
+    },
+    "stats_plus10": {
+      "AC": 14.0,
+      "STR": 15.0,
+      "STA": 15.0,
+      "SVF": 12.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: NECK",
+      "Charges: 2",
+      "AC: 4",
+      "STR: +5 STA: +5",
+      "SV FIRE: +2",
+      "Clicky: Illusion: Earth Elemental (Can Equip, Cast Time: Instant, Charges: 2) at Level 30",
+      "WT: 1.1 Size: MEDIUM",
+      "Class: ALL",
+      "Drops From: The Hole: Retseth Tretse",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 935
+  },
+  {
+    "name": "Filth Covered Boots",
+    "itemID": null,
+    "slots": [
+      "FEET"
+    ],
+    "slot": "FEET",
+    "classes": [
+      "Warrior",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Shaman",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Ranger, Shadow Knight, Druid, Shaman, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "The Warrens",
+    "drops_mobs": "Packmaster Dledsh",
+    "quest_source": "",
+    "source": "Drops From: The Warrens: Packmaster Dledsh",
+    "level": null,
+    "effect": "",
+    "flags": "Lore Equipped \u00b7 ATTUNABLE",
+    "url": "https://eqlegendstools.com/items/filth-covered-boots/",
+    "stats_plus0": {
+      "AC": 7,
+      "STA": 4,
+      "CHA": -9,
+      "HP": 15,
+      "SVD": 3,
+      "SVP": 3
+    },
+    "stats_plus10": {
+      "AC": 17.0,
+      "STA": 14.0,
+      "CHA": 0,
+      "HP": 30,
+      "SVD": 13.0,
+      "SVP": 13.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FEET",
+      "AC: 7",
+      "STA: +4 CHA: -9 HP: +15",
+      "SV DISEASE: +3 SV POISON: +3",
+      "WT: 3.7 Size: MEDIUM",
+      "Class: WAR RNG SHD DRU SHM BER",
+      "Drops From: The Warrens: Packmaster Dledsh",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 936
+  },
+  {
+    "name": "Gloves of the Rock Climber",
+    "itemID": null,
+    "slots": [
+      "HANDS"
+    ],
+    "slot": "HANDS",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Stonebrunt Mountains",
+    "drops_mobs": "Old Ghostback",
+    "quest_source": "",
+    "source": "Drops From: Stonebrunt Mountains: Old Ghostback",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/gloves-of-the-rock-climber/",
+    "stats_plus0": {
+      "AC": 3,
+      "STR": 4,
+      "DEX": 5,
+      "STA": 2
+    },
+    "stats_plus10": {
+      "AC": 13.0,
+      "STR": 14.0,
+      "DEX": 15.0,
+      "STA": 12.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: HANDS",
+      "AC: 3",
+      "STR: +4 DEX: +5 STA: +2",
+      "WT: 4.5 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Stonebrunt Mountains: Old Ghostback",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 937
+  },
+  {
+    "name": "Golden Black Pearl Choker",
+    "itemID": null,
+    "slots": [
+      "NECK"
+    ],
+    "slot": "NECK",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/golden-black-pearl-choker/",
+    "stats_plus0": {
+      "DEX": 7,
+      "AGI": 7
+    },
+    "stats_plus10": {
+      "DEX": 17.0,
+      "AGI": 17.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: NECK",
+      "DEX: +7 AGI: +7",
+      "WT: 0.1 Size: TINY",
+      "Class: ALL",
+      "Player Crafted: Jewelry Making (Trivial: 194)",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 938
+  },
+  {
+    "name": "Golden Fire Wedding Ring",
+    "itemID": null,
+    "slots": [
+      "FINGER"
+    ],
+    "slot": "FINGER",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/golden-fire-wedding-ring/",
+    "stats_plus0": {
+      "AC": 4,
+      "HP": 45
+    },
+    "stats_plus10": {
+      "AC": 14.0,
+      "HP": 90
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FINGER",
+      "AC: 4",
+      "HP: +45",
+      "WT: 0.1 Size: TINY",
+      "Class: ALL",
+      "Player Crafted: Jewelry Crafting",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 939
+  },
+  {
+    "name": "Golem Metal Wand",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Befallen",
+    "drops_mobs": "Kahaptra Z`Taj",
+    "quest_source": "",
+    "source": "Drops From: Befallen: Kahaptra Z`Taj",
+    "level": null,
+    "effect": "Effect: Pillage Enchantment (Any Slot, Casting Time: 1.5)",
+    "flags": "Attunable",
+    "url": "https://eqlegendstools.com/items/golem-metal-wand/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Attunable",
+      "Charges: Unlimited",
+      "Effect: Pillage Enchantment (Any Slot, Casting Time: 1.5)",
+      "Cooldown: 240 seconds",
+      "WT: 0.1 Size: TINY",
+      "Class: ALL",
+      "Primary Secondary",
+      "Drops From: Befallen: Kahaptra Z`Taj",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 940
+  },
+  {
+    "name": "Greenmist",
+    "itemID": null,
+    "slots": [
+      "PRIMARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "Reward from Quest: Crusader's Tests",
+    "level": null,
+    "effect": "Combat Effect: Greenmist",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist/",
+    "stats_plus0": {
+      "DLY": 22,
+      "DMG": 18,
+      "AC": 5,
+      "STR": 5,
+      "DEX": 5,
+      "INT": 10,
+      "SVM": 25,
+      "SVD": 10,
+      "SVP": 5
+    },
+    "stats_plus10": {
+      "DLY": 22,
+      "DMG": 36,
+      "AC": 15.0,
+      "STR": 15.0,
+      "DEX": 15.0,
+      "INT": 20,
+      "SVM": 50,
+      "SVD": 20,
+      "SVP": 15.0
+    },
+    "ratio_plus0": 0.8182,
+    "ratio_plus10": 1.6364,
+    "tooltipLines": [
+      "Slot: PRIMARY",
+      "Skill: 1H Slashing Atk Delay: 22",
+      "DMG: 18",
+      "Bane DMG: Shissar: +6",
+      "AC: +5",
+      "STR: +5  DEX: +5  INT: +10",
+      "SV MAGIC: +25  SV DISEASE: +10  SV POISON: +5",
+      "Combat Effect: Greenmist",
+      "WT: 4.0",
+      "Class: SHD",
+      "Proc Effect: Greenmist",
+      "Reward from Quest: Crusader's Tests",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 941
+  },
+  {
+    "name": "Greenmist Boots",
+    "itemID": null,
+    "slots": [
+      "FEET"
+    ],
+    "slot": "FEET",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "a nightmare",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: a nightmare",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist-boots/",
+    "stats_plus0": {
+      "AC": 17,
+      "STR": 5,
+      "STA": 5,
+      "INT": 5,
+      "AGI": 5,
+      "HP": 30,
+      "MANA": 30
+    },
+    "stats_plus10": {
+      "AC": 34,
+      "STR": 15.0,
+      "STA": 15.0,
+      "INT": 15.0,
+      "AGI": 15.0,
+      "HP": 60,
+      "MANA": 60
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FEET",
+      "AC: 17",
+      "STR: +5  STA: +5  INT: +5",
+      "AGI: +5",
+      "HP: +30  MANA: +30",
+      "WT: 3.5 Size: MEDIUM",
+      "Class: SHD",
+      "Drops From: Plane of Fear: a nightmare",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 942
+  },
+  {
+    "name": "Greenmist Bracer",
+    "itemID": null,
+    "slots": [
+      "WRIST"
+    ],
+    "slot": "WRIST",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "a nightmare",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: a nightmare",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist-bracer/",
+    "stats_plus0": {
+      "AC": 10,
+      "STR": 5,
+      "DEX": 5,
+      "MANA": 20,
+      "SVF": 5,
+      "SVC": 5
+    },
+    "stats_plus10": {
+      "AC": 20,
+      "STR": 15.0,
+      "DEX": 15.0,
+      "MANA": 40,
+      "SVF": 15.0,
+      "SVC": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: WRIST",
+      "AC: 10",
+      "STR: +5  DEX: +5",
+      "MANA: +20",
+      "SV FIRE: +5  SV COLD: +5",
+      "WT: 1.8 Size: SMALL",
+      "Class: SHD",
+      "Drops From: Plane of Fear: a nightmare",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 943
+  },
+  {
+    "name": "Greenmist Breastplate",
+    "itemID": null,
+    "slots": [
+      "CHEST"
+    ],
+    "slot": "CHEST",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "a nightmare",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: a nightmare",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist-breastplate/",
+    "stats_plus0": {
+      "AC": 30,
+      "STR": 15,
+      "STA": 10,
+      "INT": 10,
+      "SVM": 5
+    },
+    "stats_plus10": {
+      "AC": 60,
+      "STR": 30,
+      "STA": 20,
+      "INT": 20,
+      "SVM": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: CHEST",
+      "AC: 30",
+      "STR: +15  STA: +10  INT: +10",
+      "SV MAGIC: +5",
+      "WT: 6.0 Size: MEDIUM",
+      "Class: SHD",
+      "Drops From: Plane of Fear: a nightmare",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 944
+  },
+  {
+    "name": "Greenmist Greaves",
+    "itemID": null,
+    "slots": [
+      "LEGS"
+    ],
+    "slot": "LEGS",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "a nightmare",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: a nightmare",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist-greaves/",
+    "stats_plus0": {
+      "AC": 18,
+      "STA": 10,
+      "INT": 5,
+      "AGI": 5,
+      "MANA": 10,
+      "SVD": 5,
+      "SVM": 5,
+      "SVP": 5
+    },
+    "stats_plus10": {
+      "AC": 36,
+      "STA": 20,
+      "INT": 15.0,
+      "AGI": 15.0,
+      "MANA": 20,
+      "SVD": 15.0,
+      "SVM": 15.0,
+      "SVP": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: LEGS",
+      "AC: 18",
+      "STA: +10  INT: +5  AGI: +5",
+      "MANA: +10",
+      "SV DISEASE: +5  SV MAGIC: +5  SV POISON: +5",
+      "WT: 4.0 Size: MEDIUM",
+      "Class: SHD",
+      "Drops From: Plane of Fear: a nightmare",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 945
+  },
+  {
+    "name": "Greenmist Helm",
+    "itemID": null,
+    "slots": [
+      "HEAD"
+    ],
+    "slot": "HEAD",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "a nightmare",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: a nightmare",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist-helm/",
+    "stats_plus0": {
+      "AC": 17,
+      "INT": 10,
+      "HP": 30,
+      "SVF": 5,
+      "SVD": 5,
+      "SVC": 5,
+      "SVM": 5,
+      "SVP": 5
+    },
+    "stats_plus10": {
+      "AC": 34,
+      "INT": 20,
+      "HP": 60,
+      "SVF": 15.0,
+      "SVD": 15.0,
+      "SVC": 15.0,
+      "SVM": 15.0,
+      "SVP": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: HEAD",
+      "AC: 17",
+      "INT: +10",
+      "HP: +30",
+      "SV FIRE: +5  SV DISEASE: +5  SV COLD: +5",
+      "SV MAGIC: +5  SV POISON: +5",
+      "WT: 3.0 Size: SMALL",
+      "Class: SHD",
+      "Drops From: Plane of Fear: a nightmare",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 946
+  },
+  {
+    "name": "Greenmist Mask",
+    "itemID": null,
+    "slots": [
+      "FACE"
+    ],
+    "slot": "FACE",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "a nightmare",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: a nightmare",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist-mask/",
+    "stats_plus0": {
+      "AC": 10,
+      "STR": 5,
+      "INT": 5,
+      "AGI": 5,
+      "MANA": 10,
+      "SVD": 5,
+      "SVP": 5
+    },
+    "stats_plus10": {
+      "AC": 20,
+      "STR": 15.0,
+      "INT": 15.0,
+      "AGI": 15.0,
+      "MANA": 20,
+      "SVD": 15.0,
+      "SVP": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FACE",
+      "AC: 10",
+      "STR: +5  INT: +5  AGI: +5",
+      "MANA: +10",
+      "SV DISEASE: +5  SV POISON: +5",
+      "WT: 1.0 Size: MEDIUM",
+      "Class: SHD",
+      "Drops From: Plane of Fear: a nightmare",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 947
+  },
+  {
+    "name": "Greenmist Vambraces",
+    "itemID": null,
+    "slots": [
+      "ARMS"
+    ],
+    "slot": "ARMS",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "a nightmare",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: a nightmare",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/greenmist-vambraces/",
+    "stats_plus0": {
+      "AC": 16,
+      "STR": 5,
+      "DEX": 6,
+      "WIS": 5,
+      "HP": 20
+    },
+    "stats_plus10": {
+      "AC": 32,
+      "STR": 15.0,
+      "DEX": 16.0,
+      "WIS": 15.0,
+      "HP": 40
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: ARMS",
+      "AC: 16",
+      "STR: +5  DEX: +6  WIS: +5",
+      "HP: +20",
+      "WT: 3.5 Size: SMALL",
+      "Class: SHD",
+      "Drops From: Plane of Fear: a nightmare",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 948
+  },
+  {
+    "name": "Gypsy Lute",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Mistmoore Castle",
+    "drops_mobs": "a gypsy musician",
+    "quest_source": "",
+    "source": "Drops From: Mistmoore Castle: a gypsy musician",
+    "level": null,
+    "effect": "Focus Effect: String Resonance: 11",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/gypsy-lute/",
+    "stats_plus0": {
+      "SVM": 5
+    },
+    "stats_plus10": {
+      "SVM": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "String Resonance: 11",
+      "SV MAGIC: +5",
+      "WT: 0.8 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: String Resonance: 11",
+      "Drops From: Mistmoore Castle: a gypsy musician",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 949
+  },
+  {
+    "name": "Halas 10lb Meat Pie",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/halas-10lb-meat-pie/",
+    "stats_plus0": {
+      "HP": 30,
+      "STA": 5,
+      "AGI": 5,
+      "DEX": 5
+    },
+    "stats_plus10": {
+      "HP": 60,
+      "STA": 15.0,
+      "AGI": 15.0,
+      "DEX": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FOOD",
+      "HP: +30",
+      "STA: +5 AGI: +5 DEX: +5",
+      "WT: 7.2 Size: GIANT",
+      "Class: ALL",
+      "Crafted: Baking",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly.",
+      "Note: Food benefits apply while in your inventory in a priority slot such as a top-most slot of your top-left bag. To prevent accidental consumption, bind your cheap bread to a movement key on your hotbar. That way, every time you move, you force-feed yourself cheap rations."
+    ],
+    "__catalogOrder": 950
+  },
+  {
+    "name": "Hand Drum",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "Reward from Quest: Spiderling Silks",
+    "level": null,
+    "effect": "Focus Effect: Percussion Resonance: 8",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/hand-drum/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Percussion Resonance: 8",
+      "WT: 0.5 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Percussion Resonance: 8",
+      "Reward from Quest: Spiderling Silks",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 951
+  },
+  {
+    "name": "Horn",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "Focus Effect: Brass Resonance: 10",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/horn/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Brass Resonance: 10",
+      "WT: 0.6 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Brass Resonance: 10",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 952
+  },
+  {
+    "name": "Lord Bergurgle's Crown",
+    "itemID": null,
+    "slots": [
+      "HEAD"
+    ],
+    "slot": "HEAD",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Bard, Rogue, Shaman, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Lake Rathetear",
+    "drops_mobs": "an aqua goblin",
+    "quest_source": "",
+    "source": "Drops From: Lake Rathetear: an aqua goblin",
+    "level": null,
+    "effect": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Quest",
+    "url": "https://eqlegendstools.com/items/lord-bergurgles-crown/",
+    "stats_plus0": {
+      "AC": 2,
+      "SVF": 4
+    },
+    "stats_plus10": {
+      "AC": 12.0,
+      "SVF": 14.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: HEAD",
+      "AC: +2",
+      "SV FIRE: +4",
+      "WT: 2.0",
+      "Class: WAR CLR PAL RNG SHD DRU BRD ROG SHM BER",
+      "Drops From: Lake Rathetear: an aqua goblin",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 953
+  },
+  {
+    "name": "Lute",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "Focus Effect: String Resonance: 10",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/lute/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "String Resonance: 10",
+      "WT: 0.8 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: String Resonance: 10",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 954
+  },
+  {
+    "name": "Lute of the Gypsy Princess",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Mistmoore Castle",
+    "drops_mobs": "a werewolf, Mynthi Davissi",
+    "quest_source": "",
+    "source": "Drops From: Mistmoore Castle: a werewolf, Mynthi Davissi",
+    "level": null,
+    "effect": "Focus Effect: String Resonance: 11",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/lute-of-the-gypsy-princess/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "String Resonance: 11",
+      "WT: 0.8 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: String Resonance: 11",
+      "Drops From: Mistmoore Castle: a werewolf, Mynthi Davissi",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 955
+  },
+  {
+    "name": "Lyssa`s Darkwood Piccolo",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "Cazic Thule (God)",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: Cazic Thule (God)",
+    "level": null,
+    "effect": "Focus Effect: Wind Resonance: 14",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/lyssa-s-darkwood-piccolo/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Wind Resonance: 14",
+      "WT: 0.5 Size: TINY",
+      "Class: ALL",
+      "Focus Effect: Wind Resonance: 14",
+      "Drops From: Plane of Fear: Cazic Thule (God)",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 956
+  },
+  {
+    "name": "Mandolin",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "East Freeport",
+    "drops_mobs": "Branis Noolright, Canlan Talespinner, Caskin Marsheart, Fabian, Marus Kemson, Misty Storyswapper, Baenar Swiftsong",
+    "quest_source": "",
+    "source": "Drops From: East Freeport: Branis Noolright, Canlan Talespinner, Caskin Marsheart, Fabian, Marus Kemson; Qeynos Hills: Misty Storyswapper; Southern Karana: Baenar Swiftsong",
+    "level": null,
+    "effect": "Focus Effect: String Resonance: 10",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/mandolin/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "String Resonance: 10",
+      "WT: 0.0 Size: TINY",
+      "Class: ALL",
+      "Focus Effect: String Resonance: 10",
+      "Drops From: East Freeport: Branis Noolright, Canlan Talespinner, Caskin Marsheart, Fabian, Marus Kemson; Qeynos Hills: Misty Storyswapper; Southern Karana: Baenar Swiftsong",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 957
+  },
+  {
+    "name": "McVaxius` Horn of War",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Permafrost",
+    "drops_mobs": "Lady Vox",
+    "quest_source": "",
+    "source": "Drops From: Permafrost: Lady Vox",
+    "level": null,
+    "effect": "Focus Effect: Brass Resonance: 13",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped",
+    "url": "https://eqlegendstools.com/items/mcvaxius-horn-of-war/",
+    "stats_plus0": {
+      "DEX": 9,
+      "CHA": 15,
+      "INT": 9
+    },
+    "stats_plus10": {
+      "DEX": 19.0,
+      "CHA": 30,
+      "INT": 19.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Brass Resonance: 13",
+      "DEX: +9 CHA: +15 INT: +9",
+      "WT: 0.6 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Brass Resonance: 13",
+      "Drops From: Permafrost: Lady Vox",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 958
+  },
+  {
+    "name": "Minotaur Horn",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Ak'Anon",
+    "drops_mobs": "a lesser minotaur, a chasm minotaur, a gorge minotaur, a greater minotaur, a minotaur elder, A Minotaur, a minotaur slaver, Minotaur Guard, Minotaur Hero, Minotaur Lord, Minotaur Sentry",
+    "quest_source": "",
+    "source": "Drops From: Ak'Anon: a lesser minotaur; Beholder's Maze: a chasm minotaur, a gorge minotaur; Lower Guk: a greater minotaur, a minotaur elder; Najena: A Minotaur; Steamfont Mountains: a minotaur slaver, Minotaur Guard, Minotaur Hero, Minotaur Lord, Minotaur Sentry",
+    "level": null,
+    "effect": "Focus Effect: Wind Resonance: 10",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/minotaur-horn/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Wind Resonance: 10",
+      "WT: 0.1 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Wind Resonance: 10",
+      "Drops From: Ak'Anon: a lesser minotaur; Beholder's Maze: a chasm minotaur, a gorge minotaur; Lower Guk: a greater minotaur, a minotaur elder; Najena: A Minotaur; Steamfont Mountains: a minotaur slaver, Minotaur Guard, Minotaur Hero, Minotaur Lord, Minotaur Sentry",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 959
+  },
+  {
+    "name": "Mistmoore Battle Drums",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Mistmoore Castle",
+    "drops_mobs": "a werewolf, Mynthi Davissi",
+    "quest_source": "",
+    "source": "Drops From: Mistmoore Castle: a werewolf, Mynthi Davissi",
+    "level": null,
+    "effect": "Focus Effect: Percussion Resonance: 11",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/mistmoore-battle-drums/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Percussion Resonance: 11",
+      "WT: 0.5 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Percussion Resonance: 11",
+      "Drops From: Mistmoore Castle: a werewolf, Mynthi Davissi",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 960
+  },
+  {
+    "name": "Moss Mask",
+    "itemID": null,
+    "slots": [
+      "FACE"
+    ],
+    "slot": "FACE",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Upper Guk",
+    "drops_mobs": "a froglok idealist",
+    "quest_source": "",
+    "source": "Drops From: Upper Guk: a froglok idealist",
+    "level": null,
+    "effect": "Effect: Enduring Breath (Any Slot, Casting Time: Instant)",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/moss-mask/",
+    "stats_plus0": {
+      "AC": 2
+    },
+    "stats_plus10": {
+      "AC": 12.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FACE",
+      "Charges: 10",
+      "AC: 2",
+      "Effect: Enduring Breath (Any Slot, Casting Time: Instant)",
+      "WT: 0.1 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Upper Guk: a froglok idealist",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 961
+  },
+  {
+    "name": "Obsidian Bead Hoop",
+    "itemID": null,
+    "slots": [
+      "EAR"
+    ],
+    "slot": "EAR",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Solusek's Eye",
+    "drops_mobs": "Singe",
+    "quest_source": "",
+    "source": "Drops From: Solusek's Eye: Singe",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/obsidian-bead-hoop/",
+    "stats_plus0": {
+      "AC": 2,
+      "INT": 3,
+      "AGI": 3
+    },
+    "stats_plus10": {
+      "AC": 12.0,
+      "INT": 13.0,
+      "AGI": 13.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: EAR",
+      "AC: 2",
+      "INT: +3 AGI: +3",
+      "WT: 0.1 Size: TINY",
+      "Class: ALL",
+      "Drops From: Solusek's Eye: Singe",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 962
+  },
+  {
+    "name": "Platinum Blue Diamond Tiara",
+    "itemID": null,
+    "slots": [
+      "HEAD"
+    ],
+    "slot": "HEAD",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/platinum-blue-diamond-tiara/",
+    "stats_plus0": {
+      "MANA": 25,
+      "SVF": 8,
+      "SVD": 8,
+      "SVC": 8,
+      "SVM": 8,
+      "SVP": 8
+    },
+    "stats_plus10": {
+      "MANA": 50,
+      "SVF": 18.0,
+      "SVD": 18.0,
+      "SVC": 18.0,
+      "SVM": 18.0,
+      "SVP": 18.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: HEAD",
+      "MANA: +25",
+      "SV FIRE: +8 SV DISEASE: +8 SV COLD: +8 SV MAGIC: +8 SV POISON: +8",
+      "WT: 0.1 Size: TINY",
+      "Class: ALL",
+      "Player Crafted: Jewelry Crafting (Trivial: 295)",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 963
+  },
+  {
+    "name": "Prayers of Life",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Nagafen's Lair",
+    "drops_mobs": "Lord Nagafen",
+    "quest_source": "",
+    "source": "Drops From: Nagafen's Lair: Lord Nagafen",
+    "level": null,
+    "effect": "Effect: Word of Healing (Any Slot, Casting Time: 2.0)",
+    "flags": "MAGIC ITEM \u00b7 CONSUMABLE",
+    "url": "https://eqlegendstools.com/items/prayers-of-life/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Charges: 5",
+      "Effect: Word of Healing (Any Slot, Casting Time: 2.0)",
+      "WT: 0.4 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Nagafen's Lair: Lord Nagafen",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 964
+  },
+  {
+    "name": "Puppet Strings",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Plane of Fear",
+    "drops_mobs": "Fright, Dread, Terror, Cazic Thule (God)",
+    "quest_source": "",
+    "source": "Drops From: Plane of Fear: Fright, Dread, Terror, Cazic Thule (God)",
+    "level": null,
+    "effect": "Effect: Allure (Any Slot, Casting Time: 3.0)",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped \u00b7 CONSUMABLE",
+    "url": "https://eqlegendstools.com/items/puppet-strings/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Charges: 10",
+      "Effect: Allure (Any Slot, Casting Time: 3.0)",
+      "WT: 0.2 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Plane of Fear: Fright, Dread, Terror, Cazic Thule (God)",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 965
+  },
+  {
+    "name": "Ring of Shadows",
+    "itemID": null,
+    "slots": [
+      "FINGER"
+    ],
+    "slot": "FINGER",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Southern Karana",
+    "drops_mobs": "Groi Gutblade",
+    "quest_source": "",
+    "source": "Drops From: Southern Karana: Groi Gutblade",
+    "level": null,
+    "effect": "Effect: Gather Shadows (Any Slot, Casting Time: Instant)",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/ring-of-shadows/",
+    "stats_plus0": {
+      "DEX": 2
+    },
+    "stats_plus10": {
+      "DEX": 12.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FINGER",
+      "Charges: 3",
+      "DEX: +2",
+      "Effect: Gather Shadows (Any Slot, Casting Time: Instant)",
+      "WT: 0.1 Size: TINY",
+      "Class: ALL",
+      "Drops From: Southern Karana: Groi Gutblade",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 966
+  },
+  {
+    "name": "Ring of the Ancients",
+    "itemID": null,
+    "slots": [
+      "WRIST"
+    ],
+    "slot": "WRIST",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Ocean of Tears",
+    "drops_mobs": "an ancient cyclops",
+    "quest_source": "",
+    "source": "Drops From: Ocean of Tears: an ancient cyclops",
+    "level": null,
+    "effect": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Quest",
+    "url": "https://eqlegendstools.com/items/ring-of-the-ancients/",
+    "stats_plus0": {
+      "AC": 6,
+      "INT": 5
+    },
+    "stats_plus10": {
+      "AC": 16.0,
+      "INT": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: WRIST",
+      "AC: 6",
+      "INT: +5",
+      "WT: 2.0 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Ocean of Tears: an ancient cyclops",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 967
+  },
+  {
+    "name": "Ruined Battleworn Morning Star",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Beastlord"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Beastlord",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Kithicor Forest",
+    "drops_mobs": "Advisor C`zatl",
+    "quest_source": "",
+    "source": "Drops From: Kithicor Forest: Advisor C`zatl",
+    "level": null,
+    "effect": "",
+    "flags": "No Trade \u00b7 Placeable",
+    "url": "https://eqlegendstools.com/items/ruined-battleworn-morning-star/",
+    "stats_plus0": {
+      "DLY": 33,
+      "DMG": 7,
+      "WIS": 6,
+      "SVD": -5
+    },
+    "stats_plus10": {
+      "DLY": 33,
+      "DMG": 14,
+      "WIS": 16.0,
+      "SVD": 0
+    },
+    "ratio_plus0": 0.2121,
+    "ratio_plus10": 0.4242,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Skill: 1H Blunt Atk Delay: 33",
+      "DMG: 7",
+      "Dmg Bon: 17",
+      "WIS: +6",
+      "SV DISEASE: -5",
+      "WT: 9.0",
+      "Class: WAR CLR PAL RNG SHD DRU MNK BRD ROG SHM BST",
+      "Drops From: Kithicor Forest: Advisor C`zatl",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 968
+  },
+  {
+    "name": "Runed Lava Pendant",
+    "itemID": null,
+    "slots": [
+      "NECK"
+    ],
+    "slot": "NECK",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Solusek's Eye",
+    "drops_mobs": "lava elemental",
+    "quest_source": "",
+    "source": "Drops From: Solusek's Eye: lava elemental",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM \u00b7 Lore Equipped",
+    "url": "https://eqlegendstools.com/items/runed-lava-pendant/",
+    "stats_plus0": {
+      "AC": 5,
+      "STR": 6,
+      "SVF": 5
+    },
+    "stats_plus10": {
+      "AC": 15.0,
+      "STR": 16.0,
+      "SVF": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: NECK",
+      "AC: 5",
+      "STR: +6",
+      "SV FIRE: +5",
+      "WT: 0.2 Size: SMALL",
+      "Class: ALL",
+      "Drops From: Solusek's Eye: lava elemental",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 969
+  },
+  {
+    "name": "Scarab Ring",
+    "itemID": null,
+    "slots": [
+      "FINGER"
+    ],
+    "slot": "FINGER",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "North Ro",
+    "drops_mobs": "Rahotep",
+    "quest_source": "",
+    "source": "Drops From: North Ro: Rahotep",
+    "level": null,
+    "effect": "",
+    "flags": "Attunable",
+    "url": "https://eqlegendstools.com/items/scarab-ring/",
+    "stats_plus0": {
+      "AC": 2,
+      "SVM": 2,
+      "SVC": 2,
+      "SVF": 2,
+      "SVD": 2,
+      "SVP": 2
+    },
+    "stats_plus10": {
+      "AC": 12.0,
+      "SVM": 12.0,
+      "SVC": 12.0,
+      "SVF": 12.0,
+      "SVD": 12.0,
+      "SVP": 12.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: FINGER",
+      "AC: +2",
+      "SV MAGIC: +2",
+      "SV COLD: +2",
+      "SV FIRE: +2",
+      "SV DISEASE: +2",
+      "SV POISON: +2",
+      "WT: 0.1",
+      "Class: ALL",
+      "Drops From: North Ro: Rahotep",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 970
+  },
+  {
+    "name": "Sceptre of Ixiblat Fer",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Shaman, Necromancer, Wizard, Magician, Enchanter",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Burning Woods",
+    "drops_mobs": "Ixiblat Fer",
+    "quest_source": "",
+    "source": "Drops From: Burning Woods: Ixiblat Fer",
+    "level": null,
+    "effect": "",
+    "flags": "Lore Equipped \u00b7 No Trade",
+    "url": "https://eqlegendstools.com/items/sceptre-of-ixiblat-fer/",
+    "stats_plus0": {
+      "DMG": 15,
+      "DLY": 32,
+      "SVF": 10
+    },
+    "stats_plus10": {
+      "DMG": 30,
+      "DLY": 32,
+      "SVF": 20
+    },
+    "ratio_plus0": 0.4688,
+    "ratio_plus10": 0.9375,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Skill: 1H Blunt",
+      "DMG: 15",
+      "Delay: 32",
+      "SV Fire: +10",
+      "WT: 0.1 Size: SMALL",
+      "Class: WAR CLR PAL RNG SHD DRU MNK SHM NEC WIZ MAG ENC",
+      "Drops From: Burning Woods: Ixiblat Fer",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 971
+  },
+  {
+    "name": "Scorpion Telson",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Ranger",
+      "Shadow Knight",
+      "Bard",
+      "Rogue",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord"
+    ],
+    "classes_str": "Warrior, Ranger, Shadow Knight, Bard, Rogue, Necromancer, Wizard, Magician, Enchanter, Beastlord",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "The Field of Bone",
+    "drops_mobs": "a heartsting scorpion",
+    "quest_source": "",
+    "source": "Drops From: The Field of Bone: a heartsting scorpion",
+    "level": null,
+    "effect": "Clicky: Poison Bolt (Consumable, Instant)",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Placeable",
+    "url": "https://eqlegendstools.com/items/scorpion-telson/",
+    "stats_plus0": {
+      "DLY": 24,
+      "DMG": 3
+    },
+    "stats_plus10": {
+      "DLY": 24,
+      "DMG": 6
+    },
+    "ratio_plus0": 0.125,
+    "ratio_plus10": 0.25,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Skill: 1H Piercing Atk Delay: 24",
+      "DMG: 3",
+      "Backstab DMG: 3",
+      "Clicky: Poison Bolt (Consumable, Instant)",
+      "WT: 2.5",
+      "Class: WAR RNG SHD BRD ROG NEC WIZ MAG ENC BST",
+      "Clicky Effect: Poison Bolt",
+      "Drops From: The Field of Bone: a heartsting scorpion",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 972
+  },
+  {
+    "name": "Selo`s Drums of the March",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Nagafen's Lair",
+    "drops_mobs": "Lord Nagafen",
+    "quest_source": "",
+    "source": "Drops From: Nagafen's Lair: Lord Nagafen",
+    "level": null,
+    "effect": "Focus Effect: Percussion Resonance: 14",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/selo-s-drums-of-the-march/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Percussion Resonance: 14",
+      "WT: 0.5 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Percussion Resonance: 14",
+      "Drops From: Nagafen's Lair: Lord Nagafen",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 973
+  },
+  {
+    "name": "Sharkskin Drum",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Kedge Keep",
+    "drops_mobs": "Coralyn Kelpmaiden",
+    "quest_source": "",
+    "source": "Drops From: Kedge Keep: Coralyn Kelpmaiden",
+    "level": null,
+    "effect": "Focus Effect: Percussion Resonance: 12",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/sharkskin-drum/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Percussion Resonance: 12",
+      "WT: 0.8 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Percussion Resonance: 12",
+      "Drops From: Kedge Keep: Coralyn Kelpmaiden",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 974
+  },
+  {
+    "name": "Silver-Plated Bracer",
+    "itemID": null,
+    "slots": [
+      "WRIST"
+    ],
+    "slot": "WRIST",
+    "classes": [
+      "Warrior",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Monk",
+      "Bard",
+      "Rogue"
+    ],
+    "classes_str": "Warrior, Paladin, Ranger, Shadow Knight, Monk, Bard, Rogue",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Upper Guk",
+    "drops_mobs": "the froglok shin lord",
+    "quest_source": "",
+    "source": "Drops From: Upper Guk: the froglok shin lord",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/silver-plated-bracer/",
+    "stats_plus0": {
+      "AC": 7,
+      "SVD": 5,
+      "SVP": 5
+    },
+    "stats_plus10": {
+      "AC": 17.0,
+      "SVD": 15.0,
+      "SVP": 15.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: WRIST",
+      "AC: 7",
+      "SV DISEASE: +5 SV POISON: +5",
+      "WT: 1.0 Size: SMALL",
+      "Class: WAR PAL RNG SHD MNK BRD ROG",
+      "Drops From: Upper Guk: the froglok shin lord",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 975
+  },
+  {
+    "name": "Slaver's Lash",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Bard"
+    ],
+    "classes_str": "Paladin, Ranger, Shadow Knight, Bard",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Crushbone",
+    "drops_mobs": "Orc Slaver",
+    "quest_source": "",
+    "source": "Drops From: Crushbone: Orc Slaver",
+    "level": null,
+    "effect": "",
+    "flags": "Attunable",
+    "url": "https://eqlegendstools.com/items/slavers-lash/",
+    "stats_plus0": {
+      "DLY": 40,
+      "DMG": 9,
+      "INT": 2,
+      "WIS": 2,
+      "HP": 5,
+      "END": 5
+    },
+    "stats_plus10": {
+      "DLY": 40,
+      "DMG": 18,
+      "INT": 12.0,
+      "WIS": 12.0,
+      "HP": 15.0,
+      "END": 15.0
+    },
+    "ratio_plus0": 0.225,
+    "ratio_plus10": 0.45,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Skill: 1H Slashing Atk Delay: 40",
+      "DMG: 9",
+      "INT: +2 WIS: +2 HP: +5 END: +5",
+      "WT: 4.0 Size: SMALL",
+      "Class: PAL RNG SHD BRD",
+      "Drops From: Crushbone: Orc Slaver",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 976
+  },
+  {
+    "name": "Split Paw Hide Gloves",
+    "itemID": null,
+    "slots": [
+      "HANDS"
+    ],
+    "slot": "HANDS",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Berserker",
+      "Beastlord"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Monk, Bard, Rogue, Shaman, Berserker, Beastlord",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Southern Karana",
+    "drops_mobs": "Splitpaw Gnolls, Splitpaw Gnolls",
+    "quest_source": "",
+    "source": "Drops From: Southern Karana: Splitpaw Gnolls; Splitpaw Lair: Splitpaw Gnolls",
+    "level": null,
+    "effect": "",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/split-paw-hide-gloves/",
+    "stats_plus0": {
+      "AC": 4,
+      "DEX": 3,
+      "WIS": 2
+    },
+    "stats_plus10": {
+      "AC": 14.0,
+      "DEX": 13.0,
+      "WIS": 12.0
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: HANDS",
+      "AC: 4",
+      "DEX: +3 WIS: +2",
+      "WT: 2.0 Size: TINY",
+      "Class: WAR CLR PAL RNG SHD MNK BRD ROG SHM BER BST",
+      "Drops From: Southern Karana: Splitpaw Gnolls; Splitpaw Lair: Splitpaw Gnolls",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 977
+  },
+  {
+    "name": "Spyglass",
+    "itemID": null,
+    "slots": [],
+    "slot": "",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "Effect: Telescope (Any Slot, Casting Time: Instant)",
+    "flags": "QUEST ITEM",
+    "url": "https://eqlegendstools.com/items/spyglass/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Effect: Telescope (Any Slot, Casting Time: Instant)",
+      "WT: 0.2 Size: SMALL",
+      "Class: ALL",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 978
+  },
+  {
+    "name": "Stein of Moggok",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "Reward from Quest: Exotic Drinks",
+    "level": null,
+    "effect": "Effect: Light Healing (Any Slot, Casting Time: Instant)",
+    "flags": "MAGIC ITEM Lore Equipped",
+    "url": "https://eqlegendstools.com/items/stein-of-moggok/",
+    "stats_plus0": {
+      "DEX": 5,
+      "INT": 10,
+      "HP": 10,
+      "SVD": 25
+    },
+    "stats_plus10": {
+      "DEX": 15.0,
+      "INT": 20,
+      "HP": 20,
+      "SVD": 50
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Charges: 3",
+      "DEX: +5 INT: +10 HP: +10",
+      "SV DISEASE: +25",
+      "Effect: Light Healing (Any Slot, Casting Time: Instant)",
+      "WT: 2.5 Size: SMALL",
+      "Class: ALL",
+      "Reward from Quest: Exotic Drinks",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 979
+  },
+  {
+    "name": "Summoned: Sword of Runes",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Bard",
+      "Rogue"
+    ],
+    "classes_str": "Warrior, Paladin, Ranger, Shadow Knight, Bard, Rogue",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "Effect: Ward Summoned (Combat, Casting Time: Instant) at Level 20",
+    "flags": "MAGIC ITEM \u00b7 TEMPORARY",
+    "url": "https://eqlegendstools.com/items/summoned-sword-of-runes/",
+    "stats_plus0": {
+      "DLY": 27,
+      "DMG": 7
+    },
+    "stats_plus10": {
+      "DLY": 27,
+      "DMG": 14
+    },
+    "ratio_plus0": 0.2593,
+    "ratio_plus10": 0.5185,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Skill: 1H Slashing Atk Delay: 27",
+      "DMG: 7",
+      "Effect: Ward Summoned (Combat, Casting Time: Instant) at Level 20",
+      "WT: 6.5 Size: MEDIUM",
+      "Class: WAR PAL RNG SHD BRD ROG",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 980
+  },
+  {
+    "name": "Two Handed Practice Sword",
+    "itemID": null,
+    "slots": [
+      "PRIMARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Paladin, Ranger, Shadow Knight, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Crypt of Dalnir",
+    "drops_mobs": "lumpy goo",
+    "quest_source": "",
+    "source": "Drops From: Crypt of Dalnir: lumpy goo",
+    "level": 22,
+    "effect": "Combat Effect: Shield of Thistles (Required Level 22)",
+    "flags": "Lore Equipped \u00b7 Attunable \u00b7 Placeable",
+    "url": "https://eqlegendstools.com/items/two-handed-practice-sword/",
+    "stats_plus0": {
+      "DLY": 47,
+      "DMG": 19
+    },
+    "stats_plus10": {
+      "DLY": 47,
+      "DMG": 38
+    },
+    "ratio_plus0": 0.4043,
+    "ratio_plus10": 0.8085,
+    "tooltipLines": [
+      "Slot: PRIMARY",
+      "Skill: 2H Slashing Atk Delay: 47",
+      "DMG: 19",
+      "Combat Effect: Shield of Thistles (Required Level 22)",
+      "WT: 10.0",
+      "Class: WAR PAL RNG SHD BER",
+      "Proc Effect: Shield of Thistles",
+      "Drops From: Crypt of Dalnir: lumpy goo",
+      "Farming Speed: Fair \u2014 Can be farmed with a reasonable time investment."
+    ],
+    "__catalogOrder": 981
+  },
+  {
+    "name": "Unicorn Horn",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "Lesser Faydark",
+    "drops_mobs": "Equestrielle, Equestrielle the Corrupted",
+    "quest_source": "",
+    "source": "Drops From: Lesser Faydark: Equestrielle, Equestrielle the Corrupted",
+    "level": null,
+    "effect": "Effect: Purge (Any Slot, Casting Time: Instant) \u00b7 Focus Effect: Wind Resonance: 12",
+    "flags": "MAGIC ITEM",
+    "url": "https://eqlegendstools.com/items/unicorn-horn/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Charges: 5",
+      "Wind Resonance: 12",
+      "Effect: Purge (Any Slot, Casting Time: Instant)",
+      "WT: 0.1 Size: SMALL",
+      "Class: ALL",
+      "Focus Effect: Wind Resonance: 12",
+      "Drops From: Lesser Faydark: Equestrielle, Equestrielle the Corrupted",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 982
+  },
+  {
+    "name": "Will of Innoruuk",
+    "itemID": null,
+    "slots": [
+      "CHEST"
+    ],
+    "slot": "CHEST",
+    "classes": [
+      "Shadow Knight"
+    ],
+    "classes_str": "Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "Reward from Quest: Innoruuk's Curse Quest",
+    "level": null,
+    "effect": "",
+    "flags": "Lore Equipped \u00b7 No Trade \u00b7 Quest",
+    "url": "https://eqlegendstools.com/items/will-of-innoruuk/",
+    "stats_plus0": {
+      "AC": 40,
+      "HP": 25,
+      "STR": 15,
+      "STA": 10,
+      "INT": 8,
+      "SVM": 10,
+      "SVF": 15
+    },
+    "stats_plus10": {
+      "AC": 80,
+      "HP": 50,
+      "STR": 30,
+      "STA": 20,
+      "INT": 18.0,
+      "SVM": 20,
+      "SVF": 30
+    },
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: CHEST",
+      "AC: +40",
+      "HP: +25",
+      "STR: +15  STA: +10  INT: +8",
+      "SV MAGIC: +10  SV FIRE: +15",
+      "WT: 1",
+      "Class: SHD",
+      "Reward from Quest: Innoruuk's Curse Quest",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 983
+  },
+  {
+    "name": "Wooden Flute",
+    "itemID": null,
+    "slots": [
+      "PRIMARY",
+      "SECONDARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Cleric",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight",
+      "Druid",
+      "Monk",
+      "Bard",
+      "Rogue",
+      "Shaman",
+      "Necromancer",
+      "Wizard",
+      "Magician",
+      "Enchanter",
+      "Beastlord",
+      "Berserker"
+    ],
+    "classes_str": "Warrior, Cleric, Paladin, Ranger, Shadow Knight, Druid, Monk, Bard, Rogue, Shaman, Necromancer, Wizard, Magician, Enchanter, Beastlord, Berserker",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "",
+    "level": null,
+    "effect": "Focus Effect: Wind Resonance: 8",
+    "flags": "",
+    "url": "https://eqlegendstools.com/items/wooden-flute/",
+    "stats_plus0": {},
+    "stats_plus10": {},
+    "ratio_plus0": null,
+    "ratio_plus10": null,
+    "tooltipLines": [
+      "Slot: PRIMARY SECONDARY",
+      "Wind Resonance: 8",
+      "WT: 0.5 Size: TINY",
+      "Class: ALL",
+      "Focus Effect: Wind Resonance: 8",
+      "Farming Speed: Fast \u2014 Can be farmed very rapidly."
+    ],
+    "__catalogOrder": 984
+  },
+  {
+    "name": "Wurmslayer",
+    "itemID": null,
+    "slots": [
+      "PRIMARY"
+    ],
+    "slot": "PRIMARY",
+    "classes": [
+      "Warrior",
+      "Paladin",
+      "Ranger",
+      "Shadow Knight"
+    ],
+    "classes_str": "Warrior, Paladin, Ranger, Shadow Knight",
+    "bis_for": [],
+    "bis_for_str": "",
+    "zone": "",
+    "drops_mobs": "",
+    "quest_source": "",
+    "source": "Reward from Quest: Dragon Scales Quest",
+    "level": null,
+    "effect": "",
+    "flags": "Attunable \u00b7 Placeable",
+    "url": "https://eqlegendstools.com/items/wurmslayer/",
+    "stats_plus0": {
+      "DLY": 40,
+      "DMG": 25,
+      "AC": 5,
+      "STR": 5,
+      "SVM": 5
+    },
+    "stats_plus10": {
+      "DLY": 40,
+      "DMG": 50,
+      "AC": 15.0,
+      "STR": 15.0,
+      "SVM": 15.0
+    },
+    "ratio_plus0": 0.625,
+    "ratio_plus10": 1.25,
+    "tooltipLines": [
+      "Slot: PRIMARY",
+      "Skill: 1H Slashing Atk Delay: 40",
+      "DMG: 25",
+      "AC: +5  STR: +5  SV MAGIC: +5",
+      "Bane Dmg: Dragon +5",
+      "WT: 15.0 Size: GIANT",
+      "Class: WAR PAL RNG SHD",
+      "Reward from Quest: Dragon Scales Quest",
+      "Farming Speed: Slow \u2014 Very time-consuming to acquire multiple copies."
+    ],
+    "__catalogOrder": 985
   }
 ]

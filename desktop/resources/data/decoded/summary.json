@@ -26,11 +26,11 @@
   ],
   "counts": {
     "catalog_weapons": 202,
-    "aggregate": 677,
+    "aggregate": 1361,
     "merged_unique": 674,
     "tri_bis_intersection_PAL_MNK_WIZ": 130,
     "usable_by_PAL_MNK_WIZ": 130,
-    "items_with_worn_haste": 23,
+    "items_with_worn_haste": 37,
     "catalog_tip_worn_haste": 12,
     "bis_Bard": 263,
     "bis_Beastlord": 182,

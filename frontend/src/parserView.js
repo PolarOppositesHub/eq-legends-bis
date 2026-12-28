@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.20'
+export const WHATS_NEW_ID = '1.1.21'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.20"
+export const WHATS_NEW_TITLE = "What's new in 1.1.21"
 
 export const WHATS_NEW_POINTS = [
-  'Rulers of Kunark items with sourced stats are in Item Search and Best in Slot, including class epics. A stat the source page does not list stays unknown.',
-  'Character level goes to 55. Upgrade sliders go to +11. At +11, stats follow the eqlegendstools rank-11 rules, and heroic amplification is shown separately.',
-  'Currencies include Fragments of Potential, Void Fragment of the Beyond, and the reincarnation tokens. Counts still use + / − and a starting count.',
-  'Kunark zones are on Maps. Weapon Affinity, Anchored, Bifurcation, and the three Artes are listed on the Simulator from the wiki. They are not scored.',
+  'Item Search and Best in Slot now include the sourced catalog, including Kunark and VP pieces that were stored but never scored. Missing live items were added from eqlegendstools pages.',
+  'Best in Slot scores gear at the selected upgrade, keeps one worn haste item, and does not put a lore item in both paired slots.',
+  'Caster and healer weapons rank by mana, caster stats, and sourced focus or click effects. Melee weapons still use damage and delay.',
+  'A stat, flag, or effect the source page does not list stays unknown.',
 ]
 
 export function currentClassText(current) {

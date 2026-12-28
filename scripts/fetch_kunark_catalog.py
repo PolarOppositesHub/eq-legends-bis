@@ -236,9 +236,15 @@ def parse_item(slug: str, html: str) -> dict | None:
     stats = parse_stats(lines)
     drops, source, zone = parse_drops(lines)
     flags = []
-    for line in lines[:3]:
-        if re.search(r"lore|no trade|magic item|attunable|placeable", line, re.I) and "Slot:" not in line:
-            flags.append(line)
+    flag_html = re.search(r'class="tooltip-flags"[^>]*>(.*?)</p>', html, re.S)
+    if flag_html:
+        flag_text = unescape(re.sub(r"<[^>]+>", "", flag_html.group(1))).strip()
+        if flag_text:
+            flags.append(flag_text)
+    if not flags:
+        for line in lines[:3]:
+            if re.search(r"lore|no trade|magic item|attunable|placeable", line, re.I) and "Slot:" not in line:
+                flags.append(line)
     skill = ""
     for line in lines:
         match = re.search(r"Skill:\s*([^A]+?)(?:\s+Atk Delay:|$)", line)

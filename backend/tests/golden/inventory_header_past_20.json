@@ -17,11 +17,11 @@
     }
   ],
   "catalog_coverage": {
-    "eqlwiki_names": 11899,
+    "eqlwiki_names": 11905,
     "index_path": "eqlwiki_item_names.json",
     "note": "Item Search covers tools stats plus every eqlwiki item name (equipable and non-equipable). Stats come from decoded data or the wiki page only.",
-    "search_catalog": 11951,
-    "tools_items": 1488
+    "search_catalog": 11957,
+    "tools_items": 1564
   },
   "character": null,
   "equipment": {

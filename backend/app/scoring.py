@@ -133,7 +133,16 @@ def item_haste(item: dict, level: int = 10) -> float:
     b0 = _haste_raw(s0)
     b10 = _haste_raw(s10)
     if b0 is None and b10 is None:
-        return 0.0
+        # Worn haste sometimes lives only on the tooltip line.
+        for line in item.get("tooltipLines") or []:
+            text = str(line).strip()
+            if text.lower().startswith("haste:"):
+                digits = "".join(ch for ch in text.split(":", 1)[1] if ch.isdigit())
+                if digits:
+                    b0 = float(digits)
+                    break
+        if b0 is None:
+            return 0.0
     lvl = max(0, min(11, int(level)))
     if lvl == 10 and b0 is not None and b10 is not None and abs(num(b0) - num(b10)) > 1e-6:
         return num(b10)
@@ -144,8 +153,10 @@ def item_haste(item: dict, level: int = 10) -> float:
 
 
 def haste_level_of(item: dict | None) -> int:
-    """+10 unless the item carries an owned copy's +N."""
+    """Owned +N, else the planner upgrade being scored, else +10."""
     raw = (item or {}).get("owned_upgrade")
+    if raw is None or raw == "":
+        raw = (item or {}).get("score_upgrade")
     if raw is None or raw == "":
         return 10
     try:
@@ -157,6 +168,26 @@ def haste_level_of(item: dict | None) -> int:
 def haste_bonus(item: dict) -> float:
     h = item_haste(item, haste_level_of(item))
     return h * 2.0 if h > 0 else 0.0
+
+
+_FOCUS_RANK = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8, "ix": 9}
+
+
+def focus_bonus(item: dict | None) -> float:
+    """Caster value for a sourced Focus line. Rank comes from the tooltip text."""
+    if not isinstance(item, dict):
+        return 0.0
+    chunks = [str(item.get("effect") or "")]
+    chunks.extend(str(x) for x in (item.get("tooltipLines") or []))
+    best = 0
+    for text in chunks:
+        for match in re.finditer(r"focus(?: effect)?:\s*([^\n]+)", text, re.I):
+            rank = 1
+            tail = match.group(1).strip().split()
+            if tail:
+                rank = _FOCUS_RANK.get(tail[-1].lower().rstrip("."), 1)
+            best = max(best, rank)
+    return float(best * 12) if best else 0.0
 
 
 def expand_slots(slot_field) -> list[str]:
@@ -276,8 +307,13 @@ def max_all_stat_sum(s10: dict, opts: dict[str, Any] | None = None) -> float:
     attrs = sum(num(s10.get(k)) * float(attr_w.get(k, 1.5)) for k in ("STR", "STA", "AGI", "DEX", "WIS", "INT", "CHA"))
 
     # Survivability without drowning attrs: HP gets the tank bump; AC uses softcap model.
-    hp_w = 1.55 if opts.get("has_tank") else 1.0
-    mana_w = 1.2 if opts.get("uses_mana") else 0.05
+    hp_w = 1.55 if opts.get("has_tank") else (0.85 if opts.get("uses_mana") else 1.0)
+    if opts.get("has_tank"):
+        mana_w = 0.35 if opts.get("uses_mana") else 0.05
+    elif opts.get("uses_mana"):
+        mana_w = 1.8
+    else:
+        mana_w = 0.05
 
     softcap = float(opts.get("ac_softcap") or ac_softcap.softcap_target(opts.get("character_level") or 55))
     post = float(opts.get("ac_post_cap_return") or ac_softcap.best_post_cap_return(opts.get("classes") or []))
@@ -289,12 +325,16 @@ def max_all_stat_sum(s10: dict, opts: dict[str, Any] | None = None) -> float:
         current = float(opts.get("current_worn_ac") or 0.0)
     ac_score = ac_softcap.valued_ac(ac, current, softcap, post)
 
-    score = hp * hp_w + mana * mana_w + ac_score + attrs + resists * 1.0 + end * 0.5
+    end_w = 0.25 if opts.get("uses_mana") and not opts.get("has_tank") else 0.5
+    score = hp * hp_w + mana * mana_w + ac_score + attrs + resists * 1.0 + end * end_w
+    if ac < 0:
+        score += ac * 3.0
 
     if opts.get("maximize_hp_regen"):
         score += num(s10.get("HP_REGEN")) * 40.0
     if opts.get("uses_mana"):
         score += num(s10.get("MANA_REGEN")) * 18.0
+        score += focus_bonus(opts.get("_item"))
     else:
         score += num(s10.get("MANA_REGEN")) * 0.5
     score += num(s10.get("END_REGEN")) * 4.0
@@ -343,7 +383,8 @@ def score_priority(item: dict, stat_key: str) -> tuple[float, float, str]:
 
 
 def score_max_all(item: dict, opts: dict[str, Any] | None = None) -> tuple[float, float, str]:
-    opts = opts or default_score_opts()
+    opts = dict(opts or default_score_opts())
+    opts["_item"] = item
     s10 = enrich_stats_with_regen(item)
     bang = max_all_stat_sum(s10, opts)
     hb = haste_bonus(item)
@@ -385,17 +426,20 @@ def score_ai_choice(item: dict, opts: dict[str, Any]) -> tuple[float, float, str
     # Extra AI nudges from role tags
     role_bonus = 0.0
     tags = set(opts.get("roles") or [])
-    if "healer" in tags or "caster" in tags:
-        role_bonus += num(s10.get("WIS")) * 2.0 + num(s10.get("INT")) * 2.0 + num(s10.get("MANA")) * 0.8
+    if ("healer" in tags or "caster" in tags) and "tank" not in tags:
+        role_bonus += num(s10.get("WIS")) * 3.0 + num(s10.get("INT")) * 3.0 + num(s10.get("MANA")) * 1.4
         role_bonus += num(s10.get("MANA_REGEN")) * 25.0
+        role_bonus += focus_bonus(item)
+        # Clicky / worn caster effects are real worn value, not a guessed proc rate.
+        effect = str(item.get("effect") or "")
+        if re.search(r"click|worn effect|focus", effect, re.I):
+            role_bonus += 18.0
     if "tank" in tags:
-        # Softcap model already values under-cap AC; prefer STA/HP here.
+        # Softcap model already values under-cap AC; prefer STA/HP/AC here.
         role_bonus += num(s10.get("HP")) * 1.5 + num(s10.get("STA")) * 2.5
-        # Tiny AC nudge only when still under softcap (fill floor).
-        softcap = float(opts.get("ac_softcap") or 0)
-        current = float(opts.get("current_worn_ac") if opts.get("current_worn_ac") is not None else softcap * 0.45)
-        if softcap and current < softcap:
-            role_bonus += num(s10.get("AC")) * 0.35
+        role_bonus += num(s10.get("AC")) * 1.6
+        if num(s10.get("AC")) < 0:
+            role_bonus += num(s10.get("AC")) * 2.0
     if "melee" in tags or "dps" in tags:
         role_bonus += num(s10.get("STR")) * 1.5 + num(s10.get("DEX")) * 1.2 + num(s10.get("AGI")) * 1.0
     if opts.get("maximize_hp_regen"):
@@ -514,6 +558,9 @@ def rank_for_slot(
         if match_slots is None:
             if not pslots:
                 continue
+            # Weapon-only items stay in PRIMARY/SECONDARY/RANGE/AMMO.
+            if pslots <= WEAPON_SLOTS:
+                continue
         elif not (pslots & match_slots):
             continue
         score, pval, why = score_item(item, mode, stat_key, opts)
@@ -625,21 +672,41 @@ def pick_loadout(
     softcap_aware = mode_n in ("max", "ai")
     worn_ac = 0.0
 
+    # Pick the haste item whose slot cost is worth the haste. Highest % still
+    # wins when the displaced piece is close; a weak haste item does not burn a
+    # slot whose non-haste BiS is far better if another haste item is near BiS.
     best_haste_cand = None
     best_haste_slot_group = None
+    best_haste_value = None
     for group in groups:
+        if group[0] in WEAPON_SLOTS:
+            continue
         ranked = rank_for_slot(pool, group[0], mode, stat_key, opts)
+        best_non = next(
+            (
+                cand for cand in ranked
+                if item_haste(cand.get("item") or {}, haste_level_of(cand.get("item") or {})) <= 0
+            ),
+            None,
+        )
+        best_non_score = float(best_non["score"]) if best_non else 0.0
         for cand in ranked:
             h = item_haste(cand.get("item") or {}, haste_level_of(cand.get("item") or {}))
             if h <= 0:
                 continue
+            opportunity = max(0.0, best_non_score - float(cand["score"]))
+            # One haste point is worth more than a small stat gap, but not a
+            # slot whose non-haste piece wins by a wide margin.
+            value = h * 25.0 - opportunity
             cand_h = dict(cand)
             cand_h["_haste"] = h
-            if best_haste_cand is None or (h, cand["score"]) > (
-                best_haste_cand["_haste"], best_haste_cand["score"]
+            cand_h["_haste_value"] = value
+            if best_haste_value is None or (value, h, cand["score"]) > (
+                best_haste_value, best_haste_cand["_haste"], best_haste_cand["score"]
             ):
                 best_haste_cand = cand_h
                 best_haste_slot_group = group
+                best_haste_value = value
 
     reserved_haste_name = best_haste_cand["name"] if best_haste_cand else None
     reserved_haste_group = best_haste_slot_group
