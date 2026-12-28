@@ -194,6 +194,7 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
               >
                 {row.locked ? 'Unlock' : 'Lock'}
               </button>
+              {choice.id === 'keep' ? null : (
               <label>
                 Scope
                 <select
@@ -211,6 +212,7 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
                   <option value="zone">Zone</option>
                 </select>
               </label>
+              )}
             </div>
             <label>
               Background opacity

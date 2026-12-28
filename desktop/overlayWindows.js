@@ -5,7 +5,7 @@
  * if the toggle only calls setResizable.
  */
 
-const OVERLAY_IDS = ['dps', 'heal', 'alert', 'xp', 'con', 'buffs']
+const OVERLAY_IDS = ['dps', 'heal', 'alert', 'xp', 'con', 'buffs', 'keep']
 const SNAP_PX = 16
 
 const APPEARANCE_DEFAULTS = {
@@ -22,6 +22,7 @@ function defaultSize(id) {
   if (id === 'xp' || id === 'con') return { width: 320, height: 120 }
   if (id === 'buffs') return { width: 360, height: 220 }
   if (id === 'heal') return { width: 300, height: 280 }
+  if (id === 'keep') return { width: 380, height: 520 }
   return { width: 320, height: 360 }
 }
 

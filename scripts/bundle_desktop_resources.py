@@ -20,6 +20,7 @@ APP_DATA_FILES = (
     'pos_class_tests.json',
     'eqlwiki_quest_names.json',
     'eqlwiki_item_related_quests.json',
+    'epic_quest_items.json',
 )
 
 def main():

@@ -31,6 +31,7 @@ import {
   postPlaneOfSky,
   getParserLoot,
 } from './api.js'
+import { KeepAdvisorPanel } from './KeepAdvisorPanel.jsx'
 import LoadingOverlay from './LoadingOverlay.jsx'
 import {
   APP_HELP,
@@ -3296,6 +3297,7 @@ export default function App() {
     { id: 'search', label: 'Item Search' },
     { id: 'parser', label: 'Parser' },
     { id: 'alerts', label: 'Alerts' },
+    { id: 'keep', label: 'Keep Advisor' },
   ]
   const simClassDecision = simulatorRecalcDecision(classes, characterLevel)
 
@@ -4586,6 +4588,15 @@ export default function App() {
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {tab === 'keep' && (
+            <div className="panel">
+              <KeepAdvisorPanel
+                character={(String(parserLogPath || '').split(/[/\\]/).pop().match(/^eqlog_([^_]+)_/i) || [])[1] || wishCharacter}
+                importMeta={importMeta}
+              />
             </div>
           )}
 

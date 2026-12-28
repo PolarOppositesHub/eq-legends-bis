@@ -142,6 +142,23 @@ test('bounds snap to the work area edge', () => {
   assert.equal(snapped.y, 100)
 })
 
+test('keep advisor overlay is wired like the other overlay windows', () => {
+  assert.equal(OVERLAY_IDS.includes('keep'), true)
+  const options = overlayBrowserOptions('keep', { locked: false, x: 20, y: 30 })
+  assert.equal(options.alwaysOnTop, true)
+  assert.equal(options.frame, false)
+  assert.equal(options.width, 380)
+  assert.equal(options.height, 520)
+  assert.equal(overlayRoute('keep', 'Zasariz'), '/?overlay=keep&character=Zasariz')
+  const map = readOverlayMap({
+    overlays: { keep: { open: true, locked: false, x: 11, y: 22, width: 380, height: 520 } },
+  })
+  assert.equal(map.keep.open, true)
+  assert.equal(map.keep.width, 380)
+  const main = fs.readFileSync(path.join(__dirname, 'main.js'), 'utf8')
+  assert.match(main, /openOverlayWindow\('keep'\)/)
+})
+
 test('overlay routes and saved state round-trip', () => {
   assert.equal(overlayRoute('dps', 'Zasariz', 'zone'), '/?overlay=dps&character=Zasariz&scope=zone')
   const map = readOverlayMap({

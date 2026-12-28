@@ -1034,6 +1034,7 @@ function ensureTray() {
       { label: 'DPS meter', click: () => openOverlayWindow('dps') },
       { label: 'Heal meter', click: () => openOverlayWindow('heal') },
       { label: 'Alert banner', click: () => openOverlayWindow('alert') },
+      { label: 'Keep Advisor', click: () => openOverlayWindow('keep') },
       {
         label: 'Unlock meters',
         click: () => {
