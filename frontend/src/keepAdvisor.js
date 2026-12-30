@@ -35,6 +35,36 @@ export function filterLootRows(rows, filter) {
   return list.filter((row) => row?.keep?.keep)
 }
 
+export const KEEP_LOOT_REFRESH_WARNING = 'Could not refresh recent loot. Showing the last list.'
+
+/** Keep the last good loot list when a poll is stale, cancelled, or failed. */
+export function keepLootRefreshResult({
+  requestSeq,
+  latestSeq,
+  cancelled = false,
+  body = null,
+  failed = false,
+  previousLoot = [],
+} = {}) {
+  const previous = Array.isArray(previousLoot) ? previousLoot : []
+  if (cancelled || requestSeq !== latestSeq) {
+    return { apply: false, loot: previous, warning: null }
+  }
+  if (failed || body?.error) {
+    const detail = body?.error ? String(body.error) : ''
+    return {
+      apply: true,
+      loot: previous,
+      warning: detail || KEEP_LOOT_REFRESH_WARNING,
+    }
+  }
+  return {
+    apply: true,
+    loot: Array.isArray(body?.loot) ? body.loot : previous,
+    warning: '',
+  }
+}
+
 export function inventoryNames(importMeta) {
   const names = []
   const seen = new Set()

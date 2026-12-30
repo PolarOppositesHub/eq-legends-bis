@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { openParserStream } from './parserApi.js'
 import {
   getKeepAdvisor,
@@ -10,10 +10,12 @@ import {
 import {
   KEEP_ADVISOR_NOTE,
   KEEP_FILTERS,
+  KEEP_LOOT_REFRESH_WARNING,
   epicLine,
   filterLootRows,
   flagLine,
   inventoryNames,
+  keepLootRefreshResult,
   lootItemName,
   verdictClass,
 } from './keepAdvisor.js'
@@ -62,6 +64,10 @@ export function KeepAdvisorPanel({
   const [filter, setFilter] = useState('all')
   const [inventoryKeep, setInventoryKeep] = useState([])
   const [error, setError] = useState('')
+  const [lootWarning, setLootWarning] = useState('')
+  const lootSeqRef = useRef(0)
+  const lootRef = useRef([])
+  lootRef.current = loot
 
   useEffect(() => {
     let cancel = false
@@ -99,17 +105,34 @@ export function KeepAdvisorPanel({
 
   useEffect(() => {
     if (!character) {
+      lootSeqRef.current += 1
       setLoot([])
+      setLootWarning('')
       return undefined
     }
     let cancel = false
+    const applyRefresh = (requestSeq, body, failed) => {
+      const next = keepLootRefreshResult({
+        requestSeq,
+        latestSeq: lootSeqRef.current,
+        cancelled: cancel,
+        body,
+        failed,
+        previousLoot: lootRef.current,
+      })
+      if (!next.apply) return
+      lootRef.current = next.loot
+      setLoot(next.loot)
+      if (next.warning != null) setLootWarning(next.warning)
+    }
     const load = () => {
+      const requestSeq = ++lootSeqRef.current
       getKeepAdvisorLoot(character, { keepOnly: filter === 'keep', limit: compact ? 20 : 40 })
         .then((body) => {
-          if (!cancel) setLoot(Array.isArray(body?.loot) ? body.loot : [])
+          applyRefresh(requestSeq, body, false)
         })
         .catch(() => {
-          if (!cancel) setLoot([])
+          applyRefresh(requestSeq, { error: KEEP_LOOT_REFRESH_WARNING }, true)
         })
     }
     load()
@@ -128,6 +151,7 @@ export function KeepAdvisorPanel({
     })
     return () => {
       cancel = true
+      lootSeqRef.current += 1
       clearInterval(timer)
       clearTimeout(refreshTimer)
       stream.close()
@@ -191,6 +215,7 @@ export function KeepAdvisorPanel({
         </>
       )}
       {error ? <p className="warn-box" role="alert">{error}</p> : null}
+      {lootWarning ? <p className="note" data-testid="keep-loot-warning" role="status">{lootWarning}</p> : null}
       <label className="keep-search-label">
         Item lookup
         <input

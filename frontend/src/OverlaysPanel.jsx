@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   DEFAULT_OVERLAY_APPEARANCE,
   EXCLUSIVE_FULLSCREEN_WARNING,
@@ -31,7 +31,6 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
   const [rows, setRows] = useState(emptyState)
   const [notice, setNotice] = useState('')
   const [videoWarning, setVideoWarning] = useState(fullscreenWarning)
-  const syncedTarget = useRef(null)
 
   useEffect(() => {
     const desk = desktop()
@@ -80,33 +79,6 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
       if (typeof stop === 'function') stop()
     }
   }, [])
-
-  useEffect(() => {
-    const next = `${character || ''}\n${loadout || ''}`
-    if (syncedTarget.current == null) {
-      syncedTarget.current = next
-      return undefined
-    }
-    if (syncedTarget.current === next) return undefined
-    syncedTarget.current = next
-    const desk = desktop()
-    if (!desk?.getOverlayState || !desk?.openOverlay) return undefined
-    let cancel = false
-    desk.getOverlayState().then((state) => {
-      if (cancel || !state) return
-      for (const choice of OVERLAY_CHOICES) {
-        const row = state[choice.id]
-        if (!row?.open) continue
-        desk.openOverlay({
-          id: choice.id,
-          character: character || '',
-          loadout: loadout || '',
-          scope: row.scope === 'zone' ? 'zone' : 'fight',
-        }).catch(() => {})
-      }
-    }).catch(() => {})
-    return () => { cancel = true }
-  }, [character, loadout])
 
   useEffect(() => {
     const desk = desktop()

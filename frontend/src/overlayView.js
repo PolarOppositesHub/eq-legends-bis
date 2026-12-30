@@ -144,3 +144,23 @@ export function overlayIdFromSearch(search) {
 export function overlayNeedsAlertStream(id) {
   return id === 'alert'
 }
+
+export function overlayTargetKey(character, loadout) {
+  return `${character || ''}\n${loadout || ''}`
+}
+
+/** Re-open payloads for overlay windows that are already showing. */
+export function overlayRetargetRequests(state, { character = '', loadout = '' } = {}) {
+  const requests = []
+  for (const choice of OVERLAY_CHOICES) {
+    const row = state?.[choice.id]
+    if (!row?.open) continue
+    requests.push({
+      id: choice.id,
+      character: character || '',
+      loadout: loadout || '',
+      scope: row.scope === 'zone' ? 'zone' : 'fight',
+    })
+  }
+  return requests
+}

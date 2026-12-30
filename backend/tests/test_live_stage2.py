@@ -58,8 +58,8 @@ class LiveStatusAndDiagnoseTests(unittest.TestCase):
         service.set_eq_folder(str(install))
         return service, path
 
-    def test_version_is_1_1_25(self):
-        self.assertEqual(__version__, "1.1.25")
+    def test_version_is_1_1_26(self):
+        self.assertEqual(__version__, "1.1.26")
 
     def test_live_status_waiting_then_event_age(self):
         service, path = self._service()
