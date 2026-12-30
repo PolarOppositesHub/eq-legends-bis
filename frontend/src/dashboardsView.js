@@ -121,10 +121,66 @@ export function homeDpsText(value) {
   return `${n.toFixed(1)} DPS`
 }
 
+const FACTION_RULES = [
+  { needles: ['scowls at you', 'ready to attack', 'scowls'], faction: 'Scowls', label: 'Scowls (Ready to attack)', willAttack: true },
+  { needles: ['threateningly'], faction: 'Threateningly', label: 'Threateningly', willAttack: true },
+  { needles: ['dubiously'], faction: 'Dubiously', label: 'Dubiously', willAttack: false },
+  { needles: ['apprehensively'], faction: 'Apprehensively', label: 'Apprehensively', willAttack: false },
+  { needles: ['indifferently'], faction: 'Indifferently', label: 'Indifferently', willAttack: false },
+  { needles: ['amiably'], faction: 'Amiably', label: 'Amiably', willAttack: false },
+  { needles: ['kindly'], faction: 'Kindly', label: 'Kindly', willAttack: false },
+  { needles: ['warmly'], faction: 'Warmly', label: 'Warmly', willAttack: false },
+  { needles: ['as an ally', 'ally'], faction: 'Ally', label: 'Ally', willAttack: false },
+]
+
+/** Faction from a stored consider row, or from the regard phrase. Unknown stays unknown. */
+export function considerFaction(consider) {
+  if (!consider) {
+    return { faction: null, faction_label: null, will_attack: null, aggro: null, faction_status: null }
+  }
+  if (consider.will_attack === true || consider.will_attack === false) {
+    const label = consider.faction_label || consider.faction
+    const attack = consider.will_attack ? 'Will attack' : "Won't attack"
+    return {
+      faction: consider.faction || label,
+      faction_label: label,
+      will_attack: consider.will_attack,
+      aggro: consider.will_attack ? 'hostile' : 'peaceful',
+      faction_status: label ? `${label} · ${attack}` : null,
+    }
+  }
+  const text = String(consider.regard || '').toLowerCase().replace(/\s+/g, ' ').trim()
+  if (!text) {
+    return { faction: null, faction_label: null, will_attack: null, aggro: null, faction_status: null }
+  }
+  for (const rule of FACTION_RULES) {
+    if (rule.needles.some((needle) => text.includes(needle))) {
+      const attack = rule.willAttack ? 'Will attack' : "Won't attack"
+      return {
+        faction: rule.faction,
+        faction_label: rule.label,
+        will_attack: rule.willAttack,
+        aggro: rule.willAttack ? 'hostile' : 'peaceful',
+        faction_status: `${rule.label} · ${attack}`,
+      }
+    }
+  }
+  return { faction: null, faction_label: null, will_attack: null, aggro: null, faction_status: null }
+}
+
+export function conAggroClass(consider) {
+  const faction = considerFaction(consider)
+  if (faction.will_attack === true) return 'con-hostile'
+  if (faction.will_attack === false) return 'con-peaceful'
+  return 'con-neutral'
+}
+
 export function conLine(consider) {
   if (!consider) return 'No consider yet.'
   const mob = consider.mob || 'unknown mob'
   const con = consider.con || 'unknown'
   const level = consider.level == null ? 'level unknown' : `Lvl ${consider.level}`
-  return `${mob} — ${con} (${level})`
+  const faction = considerFaction(consider)
+  const status = faction.faction_status ? ` · ${faction.faction_status}` : ''
+  return `${mob} — ${con} (${level})${status}`
 }

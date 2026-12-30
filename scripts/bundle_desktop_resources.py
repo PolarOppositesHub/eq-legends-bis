@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
+import json
 import os
 import shutil
 import sys
@@ -15,6 +16,43 @@ if not (DECODED / 'catalog.json').exists():
     DECODED = LEGENDS / 'decoded'
 REQUIRED_SEED = ROOT / 'packaging' / 'required-decoded'
 REQUIRED_DECODED = ('eqlwiki_item_names.json', 'eqlwiki_mob_names.json', 'catalog.json')
+MIN_ITEM_NAMES = 11962
+
+
+def item_name_count(path: Path) -> int:
+    """Count names in an eqlwiki item-name catalog. Missing or bad files are 0."""
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return 0
+    if isinstance(data, dict):
+        names = data.get('names')
+        if isinstance(names, list):
+            return len(names)
+        count = data.get('count')
+        return int(count) if isinstance(count, int) else 0
+    if isinstance(data, list):
+        return len(data)
+    return 0
+
+
+def best_decoded_source(name: str, dest: Path) -> Path | None:
+    """Pick the catalog with the most item names so a stale seed cannot downgrade."""
+    candidates = []
+    for folder in (DECODED, REQUIRED_SEED, dest.parent):
+        path = folder / name
+        if path.exists():
+            candidates.append(path)
+    if not candidates:
+        return None
+    if name == 'eqlwiki_item_names.json':
+        return max(candidates, key=item_name_count)
+    for path in candidates:
+        if path != dest:
+            return path
+    return candidates[0]
+
+
 # Quest linkage data. 1.0.23 crashed when a required JSON file was left out of resources.
 APP_DATA_FILES = (
     'pos_class_tests.json',
@@ -40,18 +78,26 @@ def main():
         shutil.copy2(src, dst)
 
     # Ensure Item Search / mob index catalogs exist (Windows packs previously missed these).
+    # Never copy a shorter item-name list over a longer committed catalog.
     for req in REQUIRED_DECODED:
         dst_req = RES / 'data' / 'decoded' / req
-        src_req = DECODED / req
-        if not src_req.exists() and (REQUIRED_SEED / req).exists():
-            src_req = REQUIRED_SEED / req
-        if not src_req.exists() and req != 'catalog.json':
+        src_req = best_decoded_source(req, dst_req)
+        if src_req is None and req != 'catalog.json':
             # catalog comes from DECODED only; item/mob catalogs must ship
             print('ERROR: required decoded file missing:', req)
             print('  looked in', DECODED, 'and', REQUIRED_SEED)
             return 1
-        if src_req.exists():
-            shutil.copy2(src_req, dst_req)
+        if src_req is not None:
+            try:
+                same = src_req.resolve() == dst_req.resolve()
+            except OSError:
+                same = False
+            if not same:
+                if req == 'eqlwiki_item_names.json' and dst_req.exists():
+                    if item_name_count(src_req) < item_name_count(dst_req):
+                        print('  kept existing', req, f'({item_name_count(dst_req)} names)')
+                        continue
+                shutil.copy2(src_req, dst_req)
             print('  required', req, '->', dst_req, f'({dst_req.stat().st_size} bytes)')
 
     for name in APP_DATA_FILES:
@@ -179,6 +225,12 @@ def main():
     if missing:
         print('ERROR: pack resources missing after bundle:', missing)
         return 1
+    bundled_names = RES / 'data' / 'decoded' / 'eqlwiki_item_names.json'
+    name_count = item_name_count(bundled_names)
+    if name_count < MIN_ITEM_NAMES:
+        print('ERROR: bundled item names dropped below', MIN_ITEM_NAMES, ':', name_count)
+        return 1
+    print('  item names', name_count)
     print('Done.')
     return 0
 

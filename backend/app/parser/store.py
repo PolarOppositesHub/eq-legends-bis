@@ -21,6 +21,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from .breakdown import Breakdown
+from .consider import enrich_consider, faction_from_regard
 from .fights import FightState, SourceAgg
 from .models import ParsedEvent
 
@@ -277,6 +278,9 @@ CREATE TABLE IF NOT EXISTS consider_events (
     con_text TEXT,
     mob_level INTEGER,
     zone TEXT,
+    faction TEXT,
+    faction_label TEXT,
+    will_attack INTEGER,
     PRIMARY KEY (file_id, generation, offset)
 );
 
@@ -335,6 +339,13 @@ class ParserDB:
             self.conn.execute("ALTER TABLE fight_sources ADD COLUMN heal_hits INTEGER NOT NULL DEFAULT 0")
         if "unknown_heals" not in source_cols:
             self.conn.execute("ALTER TABLE fight_sources ADD COLUMN unknown_heals INTEGER NOT NULL DEFAULT 0")
+        consider_cols = {row[1] for row in self.conn.execute("PRAGMA table_info(consider_events)")}
+        if "faction" not in consider_cols:
+            self.conn.execute("ALTER TABLE consider_events ADD COLUMN faction TEXT")
+        if "faction_label" not in consider_cols:
+            self.conn.execute("ALTER TABLE consider_events ADD COLUMN faction_label TEXT")
+        if "will_attack" not in consider_cols:
+            self.conn.execute("ALTER TABLE consider_events ADD COLUMN will_attack INTEGER")
         self.conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_fights_retention ON fights(open, end_ts, start_ts)"
         )
@@ -678,16 +689,25 @@ class ParserDB:
             )
         elif event.kind == "consider":
             extra = event.extra or {}
+            faction = faction_from_regard(extra.get("regard"))
+            will_attack = extra.get("will_attack")
+            if will_attack is None:
+                will_attack = faction["will_attack"]
+            stored_attack = None if will_attack is None else (1 if will_attack else 0)
             self.conn.execute(
                 """
                 INSERT OR IGNORE INTO consider_events(
-                    file_id, generation, offset, ts, character, mob, regard, con_text, mob_level, zone
-                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    file_id, generation, offset, ts, character, mob, regard, con_text, mob_level, zone,
+                    faction, faction_label, will_attack
+                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     file_id, generation, offset, _iso(event.ts), character,
                     event.target, extra.get("regard"), extra.get("con") or event.text,
                     extra.get("mob_level"), event.zone,
+                    extra.get("faction") or faction["faction"],
+                    extra.get("faction_label") or faction["faction_label"],
+                    stored_attack,
                 ),
             )
 
@@ -1478,15 +1498,20 @@ class ParserDB:
         return out
 
     def list_consider(self, character: str | None = None, limit: int = 200) -> list[dict]:
-        sql = "SELECT ts, character, mob, regard, con_text, mob_level, zone, offset FROM consider_events"
+        sql = (
+            "SELECT ts, character, mob, regard, con_text, mob_level, zone, offset, "
+            "faction, faction_label, will_attack FROM consider_events"
+        )
         args: list = []
         if character:
             sql += " WHERE character=? COLLATE NOCASE"
             args.append(character)
         sql += " ORDER BY COALESCE(ts, '') DESC, offset DESC LIMIT ?"
         args.append(int(limit))
-        return [
-            {
+        rows = []
+        for row in self.conn.execute(sql, args):
+            stored_attack = row["will_attack"]
+            rows.append(enrich_consider({
                 "ts": row["ts"],
                 "character": row["character"],
                 "mob": row["mob"],
@@ -1495,9 +1520,11 @@ class ParserDB:
                 "level": row["mob_level"],
                 "zone": row["zone"],
                 "level_source": "consider line",
-            }
-            for row in self.conn.execute(sql, args)
-        ]
+                "faction": row["faction"],
+                "faction_label": row["faction_label"],
+                "will_attack": None if stored_attack is None else bool(stored_attack),
+            }))
+        return rows
 
     def list_your_slain(self, character: str, limit: int = 2000) -> list[dict]:
         sql = """

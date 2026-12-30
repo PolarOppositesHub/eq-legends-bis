@@ -59,14 +59,39 @@ async function dismissWhatsNew(page) {
   await page.locator('[data-testid="whats-new-dialog"] button', { hasText: 'Got it' }).click();
 }
 
+const PAGE_ROUTE = {
+  Overview: { workspace: 'live', subtab: 'overview' },
+  Parser: { workspace: 'live', subtab: 'parser' },
+  Loot: { workspace: 'live', subtab: 'loot' },
+  Leveling: { workspace: 'live', subtab: 'leveling' },
+  'Keep Advisor': { workspace: 'live', subtab: 'keep' },
+  Overlays: { workspace: 'overlays', subtab: 'overlays' },
+  'Alert Rules': { workspace: 'overlays', subtab: 'rules' },
+  'Overlays & Alerts': { workspace: 'overlays', subtab: 'overlays' },
+  'Best in Slot': { workspace: 'build', subtab: 'bis' },
+  Simulator: { workspace: 'build', subtab: 'sim' },
+  'Upgrade Priority': { workspace: 'build', subtab: 'upgrades' },
+  Requirements: { workspace: 'build', subtab: 'requirements' },
+  'Wish list': { workspace: 'build', subtab: 'wishlist' },
+  Character: { workspace: 'character', subtab: 'character' },
+  Currencies: { workspace: 'character', subtab: 'currencies' },
+  Companion: { workspace: 'character', subtab: 'companion' },
+  Maps: { workspace: 'world', subtab: 'maps' },
+  'Quest Hub': { workspace: 'world', subtab: 'quests' },
+  'Raid targets': { workspace: 'world', subtab: 'raids' },
+  Mobs: { workspace: 'world', subtab: 'mobs' },
+  'Item Search': { workspace: 'world', subtab: 'search' },
+};
+
 async function clickTab(page, label) {
-  await page.evaluate((name) => {
-    const button = Array.from(document.querySelectorAll('nav button, button')).find(
-      (node) => node.textContent.trim() === name,
-    );
-    if (!button) throw new Error(`no tab button: ${name}`);
-    button.click();
-  }, label);
+  const route = PAGE_ROUTE[label];
+  if (!route) throw new Error(`no tab button: ${label}`);
+  const workspace = page.locator(`[data-testid="workspace-${route.workspace}"]`);
+  if (!(await workspace.count())) throw new Error(`no workspace button: ${route.workspace}`);
+  await workspace.click();
+  const subtab = page.locator(`[data-testid="subtab-${route.subtab}"]`);
+  await subtab.waitFor({ timeout: 10000 });
+  await subtab.click();
 }
 
 async function readConfig(page) {

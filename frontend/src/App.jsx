@@ -65,6 +65,13 @@ import { LiveStatusBar } from './LiveStatusBar.jsx'
 import { OverlaysAlertsHub } from './OverlaysAlertsHub.jsx'
 import { CreditsDialog, WhatsNewDialog } from './parserChrome.jsx'
 import { WHATS_NEW_ID } from './parserView.js'
+import {
+  WORKSPACES,
+  resolveTab,
+  subtabIsActive,
+  trioIsProminent,
+  workspaceForTab,
+} from './workspaces.js'
 import { AskAiControl } from './askAi.jsx'
 import {
   DashboardToasts,
@@ -1064,6 +1071,7 @@ function TierSelects({ label, values, options, onChange }) {
 export default function App() {
   const [meta, setMeta] = useState(null)
   const [tab, setTab] = useState('overview')
+  const [alertsPane, setAlertsPane] = useState('overlays')
   const [classes, setClasses] = useState([])
   const [mode, setMode] = useState('priority')
   const [primaryStats, setPrimaryStats] = useState(() => [...EMPTY_TIERS])
@@ -1451,7 +1459,7 @@ export default function App() {
     } else {
       skipStatDefaultsForKeyRef.current = null
     }
-    setTab(state.tab || 'bis')
+    setTab(resolveTab(state.tab || 'overview'))
     setClasses(state.classes || [])
     setMode(state.mode || 'priority')
     setPrimaryStats(state.primaryStats || [...EMPTY_TIERS])
@@ -2656,7 +2664,11 @@ export default function App() {
       if (action.type === 'clear') return
       event.preventDefault()
       if (action.type === 'help') setShortcutsOpen(true)
-      else if (action.type === 'go') setTab(action.tab)
+      else if (action.type === 'go') {
+        const next = resolveTab(action.tab)
+        setTab(next)
+        if (next === 'alerts') setAlertsPane('overlays')
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => {
@@ -3308,6 +3320,16 @@ export default function App() {
     { id: 'alerts', label: 'Overlays & Alerts' },
     { id: 'keep', label: 'Keep Advisor' },
   ]
+  const activeWorkspace = workspaceForTab(tab)
+  const openTab = (nextTab, pane) => {
+    const resolved = resolveTab(nextTab)
+    setTab(resolved)
+    if (resolved === 'alerts') setAlertsPane(pane === 'rules' ? 'rules' : 'overlays')
+  }
+  const openWorkspace = (workspace) => {
+    if (workspace.tabs.some((row) => row.id === tab)) return
+    openTab(workspace.defaultTab)
+  }
   const simClassDecision = simulatorRecalcDecision(classes, characterLevel)
 
   const unmatchedNames = (importMeta?.unmatched || [])
@@ -3462,7 +3484,7 @@ export default function App() {
   }, [wishCharacter])
 
   return (
-    <div className="app" data-workspace-ready={sessionReady ? '1' : '0'} data-active-tab={tab}>
+    <div className="app" data-workspace-ready={sessionReady ? '1' : '0'} data-active-tab={tab} data-active-workspace={activeWorkspace.id} data-leaf-tabs={navItems.length}>
       <SyncBridge snapshot={syncSnapshot} onApply={applySync} enabled={sessionReady} />
       <LoadingOverlay
         open={loadJobs.length > 0}
@@ -3479,7 +3501,7 @@ export default function App() {
       <LiveStatusBar
         logPath={parserLogPath}
         onLogPath={setParserLogPath}
-        onOpenParser={() => setTab('parser')}
+        onOpenParser={() => openTab('parser')}
       />
       <header className="app-header">
         <div>
@@ -3557,16 +3579,17 @@ export default function App() {
       </header>
 
       <div className="app-shell">
-        <nav className="side-nav" aria-label="Main">
+        <nav className="side-nav" aria-label="Main" data-testid="workspace-nav">
           <div className="side-nav-heading">Menu</div>
-          {navItems.map((n) => (
+          {WORKSPACES.map((workspace) => (
             <button
-              key={n.id}
+              key={workspace.id}
               type="button"
-              className={tab === n.id ? 'active' : ''}
-              onClick={() => setTab(n.id)}
+              className={activeWorkspace.id === workspace.id ? 'active' : ''}
+              data-testid={`workspace-${workspace.id}`}
+              onClick={() => openWorkspace(workspace)}
             >
-              {n.label}
+              {workspace.label}
             </button>
           ))}
           {isDesktopApp && (
@@ -3579,10 +3602,27 @@ export default function App() {
         </nav>
 
         <div className="main-pane">
-          <div className="trio-banner" aria-live="polite">
-            <span className="label">Selected trio</span>
-            <span className="trio-value">{trioLabel}</span>
+          <div className="workspace-subtabs" role="tablist" aria-label={`${activeWorkspace.label} pages`} data-testid="workspace-subtabs">
+            {activeWorkspace.tabs.map((row) => (
+              <button
+                key={`${row.id}-${row.pane || row.label}`}
+                type="button"
+                role="tab"
+                aria-selected={subtabIsActive(tab, alertsPane, row)}
+                className={subtabIsActive(tab, alertsPane, row) ? 'active' : ''}
+                data-testid={`subtab-${row.pane || row.id}`}
+                onClick={() => openTab(row.id, row.pane)}
+              >
+                {row.label}
+              </button>
+            ))}
           </div>
+          {(trioIsProminent(tab) || classes.length > 0) ? (
+            <div className={`trio-banner${trioIsProminent(tab) ? '' : ' trio-banner-compact'}`} aria-live="polite">
+              <span className="label">Selected trio</span>
+              <span className="trio-value">{trioLabel}</span>
+            </div>
+          ) : null}
 
           <div className="panel" hidden={dashboardTab || tab === 'parser' || tab === 'alerts' || tab === 'keep'}>
             <div className="row">
@@ -3818,13 +3858,13 @@ export default function App() {
                 <OverviewPanel
                   character={wishCharacter}
                   wishes={wishNames}
-                  onOpenTab={setTab}
+                  onOpenTab={openTab}
                 />
               )}
               {tab === 'loot' && <LootPanel character={wishCharacter} wishes={wishNames} />}
               {tab === 'leveling' && <LevelingPanel character={wishCharacter} />}
               {tab === 'raids' && (
-                <RaidsPanel character={wishCharacter} onSelectMob={(name) => { setSelectedMobName(name); setTab('mobs') }} />
+                <RaidsPanel character={wishCharacter} onSelectMob={(name) => { setSelectedMobName(name); openTab('mobs') }} />
               )}
             </>
           )}
@@ -4631,7 +4671,7 @@ export default function App() {
               onToggleGroup={() => setParserGroupCollapsed((open) => !open)}
               loadout={loadoutKey(classes, characterLevel)}
               onFightSummary={setParserSummary}
-              onManageOverlays={() => setTab('alerts')}
+              onManageOverlays={() => openTab('alerts', 'overlays')}
             />
           )}
 
@@ -4717,6 +4757,9 @@ export default function App() {
               character={wishCharacter}
               folder={eqInstallFolder}
               loadout={loadoutKey(classes, characterLevel)}
+              pane={alertsPane}
+              onPane={setAlertsPane}
+              hideTabs
             />
           )}
 

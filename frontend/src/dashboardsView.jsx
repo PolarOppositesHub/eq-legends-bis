@@ -20,7 +20,9 @@ import {
   HOME_JUMPS,
   MULTI_CLASS_CAVEAT,
   XP_HONESTY,
+  conAggroClass,
   conLine,
+  considerFaction,
   dashboardEventRefreshes,
   debounceMs,
   dropRateLabel,
@@ -210,6 +212,7 @@ export function HomeOverview({ character, body, loading, error, onOpenTab }) {
         <>
           <h3 className="home-group">Right now</h3>
           <div className="dashboard-grid">
+            <ConTargetCard consider={body.consider} />
             <section className="dashboard-card" data-testid="card-current-mob">
               <h3>Current mob</h3>
               <p className="home-card-value">{homeMobLine(mob)}</p>
@@ -641,6 +644,34 @@ export function DashboardToasts() {
       {toast.kind === 'level' ? 'Level up' : 'Notable loot'}
       <strong>{toastText(toast)}</strong>
     </div>
+  )
+}
+
+export function ConTargetCard({ consider, compact = false }) {
+  const faction = considerFaction(consider)
+  const tone = conAggroClass(consider)
+  return (
+    <section
+      className={`dashboard-card con-target-card ${tone}`}
+      data-testid="con-target-card"
+      data-aggro={faction.will_attack === true ? 'hostile' : faction.will_attack === false ? 'peaceful' : 'unknown'}
+    >
+      <h3>Con / Target</h3>
+      {!consider ? (
+        <p className="muted">No consider yet.</p>
+      ) : (
+        <>
+          <p className="home-card-value con-target-name">{consider.mob || 'unknown mob'}</p>
+          <p className="muted">{consider.con || 'unknown'}{consider.level == null ? '' : ` · Lvl ${consider.level}`}</p>
+          {faction.faction_status ? (
+            <p className="con-faction-status" data-testid="con-faction-status">{faction.faction_status}</p>
+          ) : (
+            <p className="muted" data-testid="con-faction-unknown">Faction unknown</p>
+          )}
+          {!compact && consider.regard ? <p className="muted">{consider.regard}</p> : null}
+        </>
+      )}
+    </section>
   )
 }
 
