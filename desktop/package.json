@@ -9,7 +9,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
-    "test": "node --test workspaceSessionStore.test.js packagingConfig.test.js singleInstance.test.js inventoryWatcher.test.js overlayWindows.test.js eqclientIni.test.js onedriveAuth.test.js googleDriveAuth.test.js titleBar.test.js syncSchedule.test.js appLifecycle.test.js grokCli.test.js",
+    "test": "node --test workspaceSessionStore.test.js packagingConfig.test.js singleInstance.test.js inventoryWatcher.test.js overlayWindows.test.js eqclientIni.test.js onedriveAuth.test.js googleDriveAuth.test.js titleBar.test.js syncSchedule.test.js appLifecycle.test.js grokCli.test.js sseBudget.test.js",
     "test:e2e": "node rebuildIcons.e2e.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder",

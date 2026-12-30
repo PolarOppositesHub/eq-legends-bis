@@ -88,6 +88,12 @@ _FIZZLE_OTHER = re.compile(r"^(?P<source>.+?)'s (?P<spell>.+) spell fizzles!$")
 _LOOT_BANNER = re.compile(
     r"^--You have looted (?P<item>.+?) from (?P<mob>.+)'s corpse\.--$"
 )
+_LOOT_MANUAL = re.compile(
+    r"^--You have looted (?P<item>.+?)\.--$"
+)
+_LOOT_GROUP = re.compile(
+    r"^--(?P<who>.+?) has looted (?P<item>.+?)(?: from (?P<mob>.+)'s corpse)?\.--$"
+)
 _LOOT_AUTO = re.compile(
     r"^You looted (?P<item>.+?) from (?P<mob>.+)'s corpse"
     r"(?: and sold it for (?P<price>.+)| to create an? (?P<result>.+)"
@@ -561,19 +567,22 @@ def _cast(msg: str) -> ParsedEvent | None:
     return None
 
 
-def _loot_event(item_text: str, mob: str, mode: str, **kwargs) -> ParsedEvent:
+def _loot_event(item_text: str, mob: str | None, mode: str, source: str = "You", **kwargs) -> ParsedEvent:
     qty, item = parse_item_qty(item_text)
     kwargs.pop("result_tier", None)
     result = kwargs.get("result_item")
+    extra = {"is_mote": is_mote(item), "is_wind_rune": is_wind_rune(item)}
+    if source and source != "You":
+        extra["looter"] = source
     return _event(
         "loot",
-        source="You",
+        source=source or "You",
         target=mob,
         item=item,
         qty=qty,
         mode=mode,
         result_tier=item_tier(result) if result else item_tier(item),
-        extra={"is_mote": is_mote(item), "is_wind_rune": is_wind_rune(item)},
+        extra=extra,
         **kwargs,
     )
 
@@ -582,6 +591,15 @@ def _loot(msg: str) -> ParsedEvent | None:
     match = _LOOT_BANNER.match(msg)
     if match:
         return _loot_event(match.group("item"), match.group("mob"), "bag")
+    match = _LOOT_MANUAL.match(msg)
+    if match:
+        return _loot_event(match.group("item"), None, "bag")
+    match = _LOOT_GROUP.match(msg)
+    if match:
+        who = (match.group("who") or "").strip()
+        if who and who.casefold() != "you":
+            mob = (match.group("mob") or "").strip() or None
+            return _loot_event(match.group("item"), mob, "group", source=who)
     if msg.startswith("You looted "):
         stripped = msg[:-1] if msg.endswith(".") else msg
         match = _LOOT_AUTO.match(stripped)
@@ -959,7 +977,16 @@ def classify_message(message: str) -> ParsedEvent | None:
         event = _death(msg)
         if event:
             return event
-    if msg.startswith("You looted") or msg.startswith("--You have looted") or msg.startswith("You receive ") or msg.startswith("You have been given") or msg.startswith("You have successfully merged") or msg.startswith("You offered ") or msg.startswith("The item you are trying to add"):
+    if (
+        msg.startswith("You looted")
+        or msg.startswith("--You have looted")
+        or (msg.startswith("--") and " has looted " in msg)
+        or msg.startswith("You receive ")
+        or msg.startswith("You have been given")
+        or msg.startswith("You have successfully merged")
+        or msg.startswith("You offered ")
+        or msg.startswith("The item you are trying to add")
+    ):
         event = _loot(msg)
         if event:
             return event

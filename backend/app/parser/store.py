@@ -1303,6 +1303,7 @@ class ParserDB:
             SELECT file_id, generation, offset, ts, item, qty, mode
             FROM loot_events
             WHERE character = ? COLLATE NOCASE AND (is_mote = 1 OR is_wind_rune = 1)
+              AND IFNULL(mode, '') != 'group'
             ORDER BY COALESCE(ts, ''), offset
         """
         for row in self.conn.execute(loot_sql, (name,)):
@@ -1406,6 +1407,7 @@ class ParserDB:
             SELECT from_name AS mob, COUNT(*) AS n
             FROM loot_events
             WHERE character = ? COLLATE NOCASE AND from_name IS NOT NULL AND from_name != ''
+              AND IFNULL(mode, '') != 'group'
             GROUP BY from_name COLLATE NOCASE
         """
         return {row["mob"]: int(row["n"]) for row in self.conn.execute(sql, (character,))}

@@ -133,3 +133,8 @@ export function overlayIdFromSearch(search) {
   if (id === 'dps' || id === 'heal' || id === 'alert' || id === 'xp' || id === 'con' || id === 'buffs' || id === 'keep') return id
   return ''
 }
+
+/** Only the alert overlay needs a live SSE socket. Meters poll over fetch. */
+export function overlayNeedsAlertStream(id) {
+  return id === 'alert'
+}

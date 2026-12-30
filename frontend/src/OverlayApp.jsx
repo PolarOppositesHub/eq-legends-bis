@@ -14,6 +14,7 @@ import {
   overlayChromeStyle,
   overlayCloseControl,
   overlayIdFromSearch,
+  overlayNeedsAlertStream,
 } from './overlayView.js'
 
 function startPoll(load, apply) {
@@ -121,6 +122,7 @@ export default function OverlayApp() {
   }, [id, character, scope])
 
   useEffect(() => {
+    if (!overlayNeedsAlertStream(id)) return undefined
     const stream = openParserStream({
       events: ['alert'],
       alert: (data) => {
@@ -131,7 +133,7 @@ export default function OverlayApp() {
       },
     })
     return () => stream.close()
-  }, [])
+  }, [id])
 
   useEffect(() => {
     if (!banner || id !== 'alert') return undefined

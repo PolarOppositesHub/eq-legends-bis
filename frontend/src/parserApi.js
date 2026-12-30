@@ -166,31 +166,91 @@ export function parserStreamPath(events) {
   return `/api/parser/stream?events=${encodeURIComponent(cleaned.join(','))}`
 }
 
-/** SSE for replay progress and live fight updates. No-op when EventSource is missing. */
-export function openParserStream(handlers = {}) {
-  if (typeof EventSource === 'undefined') {
-    return { close() {} }
+const STREAM_TYPES = [
+  'hello', 'progress', 'fight', 'live', 'reset', 'upgrade', 'roster', 'message',
+  'alert', 'toast', 'loot', 'activity',
+]
+
+/** Chromium HTTP/1.1 allows 6 sockets per origin. The main window uses one SSE. */
+export const MAIN_WINDOW_SSE_BUDGET = 1
+export const CHROMIUM_HTTP1_SOCKET_LIMIT = 6
+
+let sharedSource = null
+let sharedSubs = []
+
+function wantedTypes(events) {
+  const list = Array.isArray(events) ? events : []
+  const cleaned = list.map((item) => String(item || '').trim()).filter(Boolean)
+  return cleaned.length ? new Set(cleaned) : null
+}
+
+function dispatchStreamEvent(type, data, ev) {
+  for (const sub of sharedSubs) {
+    if (sub.wanted && type !== 'hello' && !sub.wanted.has(type)) continue
+    const fn = sub.handlers[type] || sub.handlers.onEvent
+    if (typeof fn === 'function') fn(data, ev)
   }
-  const source = new EventSource(parserStreamPath(handlers.events))
-  const types = ['hello', 'progress', 'fight', 'live', 'reset', 'upgrade', 'roster', 'message', 'alert', 'toast']
-  for (const type of types) {
-    source.addEventListener(type, (ev) => {
+}
+
+function closeSharedSource() {
+  if (!sharedSource) return
+  try {
+    sharedSource.close()
+  } catch (_) {
+    /* already closed */
+  }
+  sharedSource = null
+}
+
+function ensureSharedSource() {
+  if (sharedSource || typeof EventSource === 'undefined') return
+  // One unfiltered socket. Subscribers filter locally so a progress-only
+  // listener and a fight listener share the same HTTP/1.1 connection.
+  sharedSource = new EventSource(parserStreamPath())
+  for (const type of STREAM_TYPES) {
+    sharedSource.addEventListener(type, (ev) => {
       let data = null
       try {
         data = JSON.parse(ev.data)
       } catch (_) {
         data = null
       }
-      const fn = handlers[type] || handlers.onEvent
-      if (typeof fn === 'function') fn(data, ev)
+      dispatchStreamEvent(type, data, ev)
     })
   }
-  source.onerror = () => {
-    if (typeof handlers.onError === 'function') handlers.onError()
+  sharedSource.onerror = () => {
+    for (const sub of sharedSubs) {
+      if (typeof sub.handlers.onError === 'function') sub.handlers.onError()
+    }
   }
+}
+
+/** How many EventSource sockets this renderer currently holds. */
+export function parserStreamSocketCount() {
+  return sharedSource ? 1 : 0
+}
+
+/** Test hook. Production callers leave the shared socket in place. */
+export function resetParserStreamForTests() {
+  sharedSubs = []
+  closeSharedSource()
+}
+
+/** SSE for replay progress and live fight updates. No-op when EventSource is missing. */
+export function openParserStream(handlers = {}) {
+  if (typeof EventSource === 'undefined') {
+    return { close() {} }
+  }
+  const sub = { handlers, wanted: wantedTypes(handlers.events) }
+  sharedSubs.push(sub)
+  ensureSharedSource()
+  let closed = false
   return {
     close() {
-      source.close()
+      if (closed) return
+      closed = true
+      sharedSubs = sharedSubs.filter((row) => row !== sub)
+      if (!sharedSubs.length) closeSharedSource()
     },
   }
 }

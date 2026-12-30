@@ -7,6 +7,7 @@ import { bagCountsFromImport, characterFromInventoryFile } from './currenciesVie
 
 test('inventory filename yields the character and bag counts', () => {
   assert.equal(characterFromInventoryFile('C:\\EQ\\Zasariz_qeynos-Inventory.txt'), 'Zasariz')
+  assert.equal(characterFromInventoryFile('Zasariz-Inventory.txt'), 'Zasariz')
   assert.equal(characterFromInventoryFile('notes.txt'), '')
   const counts = bagCountsFromImport({
     motes: [{ name: 'Mote of Minor Potential', count: 2 }],

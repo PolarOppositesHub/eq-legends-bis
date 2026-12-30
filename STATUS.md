@@ -8,8 +8,13 @@ Version: **1.1.23** â€” overlay windows stay usable over the game. **1.1.22** â€
 - Rapid close and reopen keeps one window per overlay id. Bounds saves skip minimized, zero, and NaN sizes.
 - Open overlays follow the Parser character and class loadout. Saved overlay rows keep the buff loadout for the next config push.
 - Locked overlays stay click-through until unlock. Keep Advisor item names and Epic notes wrap in the compact window.
+- The main window shares one live event stream. DPS, heal, buff, XP, con, and Keep overlays do not open an unused alert socket, so extra overlays no longer stall API requests.
+- Live loot, experience, kills, and economy refresh Overview, Loot, Leveling, Raids, and Keep Advisor. Manual `--You have looted a Bone Chips.--` and group `--Amop has looted a Runed Mithril Bracer.--` lines are stored, with corpse mob names kept when the line has them.
+- Parser, Companion, Maps, Overview, Loot, Leveling, Raids, and Keep Advisor share the character from `eqlog_<Char>_<Server>.txt`, `<Char>_<Server>-Inventory.txt`, or `<Char>-Inventory.txt`.
+- With Live on, the Parser tab follows the newest fight until an older fight is picked. Follow live snaps back. Load old log stops backend tailing.
+- Alerts labels keep a gap before cooldown and sound fields. A Best in Slot error clears when another tab is opened.
 - What's new dialog for 1.1.23.
-- Version bump across package.json, package-lock.json, and version.py sources. No release publishing.
+- Version stays 1.1.23. No release publishing.
 
 ## 1.1.22
 - Keep Advisor window and in-app page advise whether a No Trade drop is used in a class Epic, cataloged gear, or another quest.

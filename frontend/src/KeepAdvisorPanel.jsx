@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { openParserStream } from './parserApi.js'
 import {
   getKeepAdvisor,
   getKeepAdvisorClass,
@@ -113,9 +114,23 @@ export function KeepAdvisorPanel({
     }
     load()
     const timer = setInterval(load, 2500)
+    let refreshTimer = 0
+    const stream = openParserStream({
+      events: ['loot', 'activity'],
+      loot: () => {
+        clearTimeout(refreshTimer)
+        refreshTimer = setTimeout(load, 250)
+      },
+      activity: () => {
+        clearTimeout(refreshTimer)
+        refreshTimer = setTimeout(load, 250)
+      },
+    })
     return () => {
       cancel = true
       clearInterval(timer)
+      clearTimeout(refreshTimer)
+      stream.close()
     }
   }, [character, filter, compact])
 

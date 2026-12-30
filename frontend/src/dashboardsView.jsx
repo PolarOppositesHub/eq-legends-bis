@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { openParserStream } from './parserApi.js'
 import {
   getDashboardConsidered,
@@ -14,10 +14,13 @@ import {
   postDashboardWishes,
 } from './parserApi.js'
 import {
+  DASHBOARD_LIVE_EVENTS,
   HOME_JUMPS,
   MULTI_CLASS_CAVEAT,
   XP_HONESTY,
   conLine,
+  dashboardEventRefreshes,
+  debounceMs,
   dropRateLabel,
   formatHours,
   formatLevelsPerHour,
@@ -33,6 +36,34 @@ function useDashboard(loader, character, wishes, deps) {
   const [body, setBody] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const loaderRef = useRef(loader)
+  const wishesRef = useRef(wishes)
+  const characterRef = useRef(character)
+  loaderRef.current = loader
+  wishesRef.current = wishes
+  characterRef.current = character
+
+  const reload = useCallback(async () => {
+    const name = (characterRef.current || '').trim()
+    if (!name) {
+      setBody(null)
+      setError('')
+      return
+    }
+    setLoading(true)
+    try {
+      const wishList = wishesRef.current
+      if (Array.isArray(wishList)) await postDashboardWishes(name, wishList)
+      const next = await loaderRef.current(name)
+      setBody(next)
+      setError('')
+    } catch (err) {
+      setError(String(err.message || err))
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
   useEffect(() => {
     let cancelled = false
     const name = (character || '').trim()
@@ -61,13 +92,37 @@ function useDashboard(loader, character, wishes, deps) {
       cancelled = true
     }
   }, deps) // eslint-disable-line react-hooks/exhaustive-deps
-  return { body, error, loading, reload: () => setBody((current) => current) }
+
+  useEffect(() => {
+    const name = (character || '').trim()
+    if (!name) return undefined
+    let timer = 0
+    const schedule = () => {
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        reload()
+      }, debounceMs('dashboard'))
+    }
+    const stream = openParserStream({
+      events: DASHBOARD_LIVE_EVENTS,
+      onEvent: (data, ev) => {
+        const type = ev?.type || data?.type
+        if (dashboardEventRefreshes(type)) schedule()
+      },
+    })
+    return () => {
+      clearTimeout(timer)
+      stream.close()
+    }
+  }, [character, reload])
+
+  return { body, error, loading, reload }
 }
 
 function EmptyCharacter() {
   return (
     <p className="muted" data-testid="dashboard-need-character">
-      Choose a character on Currencies, or import that character, so these pages can use the combat log under that name.
+      Choose a Parser log, a character on Currencies, or import that character, so these pages can use the combat log under that name.
     </p>
   )
 }

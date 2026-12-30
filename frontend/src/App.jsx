@@ -76,7 +76,7 @@ import {
 import { CompanionPanel, MapsPanel } from './companionView.jsx'
 import { loadoutKey } from './companionView.js'
 import { CurrenciesPanel } from './currenciesView.jsx'
-import { bagCountsFromImport, characterFromInventoryFile } from './currenciesView.js'
+import { bagCountsFromImport, characterFromInventoryFile, resolveActiveCharacter } from './currenciesView.js'
 import { SyncBridge } from './SyncBridge.jsx'
 import { SyncSettingsHost, SyncStatusIndicatorHost } from './SyncSettings.jsx'
 import { ShortcutsDialog } from './shortcuts.jsx'
@@ -3242,7 +3242,15 @@ export default function App() {
     return () => stream.close()
   }, [])
 
-  const wishCharacter = (currencyCharacter || '').trim() || characterFromInventoryFile(importMeta?.source || '')
+  const wishCharacter = resolveActiveCharacter({
+    parserLogPath,
+    currencyCharacter,
+    inventorySource: importMeta?.source || '',
+  })
+
+  useEffect(() => {
+    setError('')
+  }, [tab])
   const syncSnapshot = useMemo(() => snapshotFromWorkspace({
     wishByCharacter,
     upgradeProgressByCharacter,
@@ -3819,7 +3827,7 @@ export default function App() {
             <>
               {tab === 'companion' && (
                 <CompanionPanel
-                  character={(String(parserLogPath || '').split(/[/\\]/).pop().match(/^eqlog_([^_]+)_/i) || [])[1] || wishCharacter}
+                  character={wishCharacter}
                   loadout={loadoutKey(classes, characterLevel)}
                   classes={classes}
                   level={characterLevel}
@@ -3839,7 +3847,7 @@ export default function App() {
               )}
               {tab === 'maps' && (
                 <MapsPanel
-                  character={(String(parserLogPath || '').split(/[/\\]/).pop().match(/^eqlog_([^_]+)_/i) || [])[1] || wishCharacter}
+                  character={wishCharacter}
                 />
               )}
             </>
@@ -4594,7 +4602,7 @@ export default function App() {
           {tab === 'keep' && (
             <div className="panel">
               <KeepAdvisorPanel
-                character={(String(parserLogPath || '').split(/[/\\]/).pop().match(/^eqlog_([^_]+)_/i) || [])[1] || wishCharacter}
+                character={wishCharacter}
                 importMeta={importMeta}
               />
             </div>
@@ -4698,7 +4706,7 @@ export default function App() {
           )}
 
           {tab === 'alerts' && (
-            <AlertsPanel character={(String(parserLogPath || '').split(/[/\\]/).pop().match(/^eqlog_([^_]+)_/i) || [])[1] || (currencyCharacter || '').trim()} />
+            <AlertsPanel character={wishCharacter} />
           )}
 
           {tab === 'search' && (

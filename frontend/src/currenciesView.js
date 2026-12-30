@@ -2,8 +2,27 @@
 
 export function characterFromInventoryFile(name) {
   const base = String(name || '').split(/[/\\]/).pop() || ''
-  const match = /^([^_]+)_.*-Inventory\.txt$/i.exec(base)
+  const withServer = /^([^_]+)_.*-Inventory\.txt$/i.exec(base)
+  if (withServer) return withServer[1]
+  const plain = /^(.+)-Inventory\.txt$/i.exec(base)
+  return plain ? plain[1] : ''
+}
+
+export function characterFromParserLog(path) {
+  const base = String(path || '').split(/[/\\]/).pop() || ''
+  const match = /^eqlog_([^_]+)_.+\.txt$/i.exec(base)
   return match ? match[1] : ''
+}
+
+/** One active character for Parser, Companion, Maps, dashboards, and Keep Advisor. */
+export function resolveActiveCharacter({
+  parserLogPath = '',
+  currencyCharacter = '',
+  inventorySource = '',
+} = {}) {
+  return characterFromParserLog(parserLogPath)
+    || String(currencyCharacter || '').trim()
+    || characterFromInventoryFile(inventorySource)
 }
 
 export function bagCountsFromImport(parsed) {
