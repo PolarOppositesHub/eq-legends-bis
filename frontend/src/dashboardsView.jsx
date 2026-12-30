@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { openParserStream } from './parserApi.js'
+import { xpOverlayModel } from './overlayView.js'
 import {
   getDashboardConsidered,
   getDashboardLeveling,
@@ -672,6 +673,39 @@ export function ConTargetCard({ consider, compact = false }) {
         </>
       )}
     </section>
+  )
+}
+
+export function XpOverlayCard({ payload }) {
+  const xp = xpOverlayModel(payload)
+  if (!xp.loaded) return <p className="overlay-banner xp-overlay-loading">Loading…</p>
+  return (
+    <div className="xp-overlay-card" data-testid="xp-overlay-card">
+      <div className="xp-overlay-head">
+        <span className="xp-overlay-level" data-testid="xp-overlay-level">{xp.level == null ? 'Lv —' : `Lv ${xp.level}`}</span>
+        <span className="xp-overlay-pct" data-testid="xp-overlay-pct">{xp.progressText}</span>
+        {xp.trio ? <span className="xp-overlay-trio" data-testid="xp-overlay-trio" title={xp.trio}>{xp.trio}</span> : null}
+      </div>
+      <div
+        className="xp-overlay-bar"
+        role="progressbar"
+        aria-label="Experience toward next level"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={xp.barKnown ? Math.round(xp.barPct) : undefined}
+        data-known={xp.barKnown ? '1' : '0'}
+        data-testid="xp-overlay-bar"
+      >
+        <div className="xp-overlay-bar-fill" style={{ width: `${xp.barPct}%` }} />
+      </div>
+      <div className="xp-overlay-grid">
+        <span className="xp-overlay-stat" data-testid="xp-overlay-session"><span className="xp-overlay-label">Session</span> {xp.sessionText}</span>
+        <span className="xp-overlay-stat xp-overlay-eta" data-testid="xp-overlay-eta"><span className="xp-overlay-label">To level</span> {xp.etaText}</span>
+        <span className="xp-overlay-stat" data-testid="xp-overlay-rolling"><span className="xp-overlay-label">30m</span> {xp.rollingText}</span>
+        <span className="xp-overlay-stat" data-testid="xp-overlay-kills"><span className="xp-overlay-label">Kills</span> {xp.killsText}</span>
+        <span className="xp-overlay-stat" data-testid="xp-overlay-last"><span className="xp-overlay-label">Last</span> {xp.lastGainText}</span>
+      </div>
+    </div>
   )
 }
 

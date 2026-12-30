@@ -38,7 +38,7 @@ class KeepAdvisorTests(unittest.TestCase):
         cls.data = json.loads(DATA.read_text(encoding="utf-8"))
 
     def test_version(self):
-        self.assertEqual(__version__, "1.1.26")
+        self.assertEqual(__version__, "1.1.27")
 
     def test_all_sixteen_classes_present_with_items(self):
         self.assertEqual(list(CLASSES), [

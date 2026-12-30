@@ -164,3 +164,73 @@ export function overlayRetargetRequests(state, { character = '', loadout = '' } 
   }
   return requests
 }
+
+/**
+ * Whether a live SSE `activity` event should reload a Con or XP overlay.
+ * Con reloads on a consider line; XP reloads on xp, level, slain, death, or
+ * zone lines. An activity event without a kinds list reloads either overlay.
+ */
+export const XP_OVERLAY_ACTIVITY_KINDS = ['xp', 'level', 'slain', 'death', 'zone']
+export const CON_OVERLAY_ACTIVITY_KINDS = ['consider']
+
+export function overlayActivityRefreshes(id, data) {
+  if (id !== 'con' && id !== 'xp') return false
+  const kinds = Array.isArray(data?.kinds) ? data.kinds.map((kind) => String(kind || '')) : null
+  if (!kinds) return true
+  const wanted = id === 'con' ? CON_OVERLAY_ACTIVITY_KINDS : XP_OVERLAY_ACTIVITY_KINDS
+  return kinds.some((kind) => wanted.includes(kind))
+}
+
+/** Activity for another character does not reload this overlay. */
+export function overlayActivityMatchesCharacter(data, character) {
+  const from = String(data?.character || '').trim().toLowerCase()
+  const mine = String(character || '').trim().toLowerCase()
+  if (!from || !mine) return true
+  return from === mine
+}
+
+/** Time to level for the XP overlay: ~1h 24m, ~42m, <1m, or an em dash. */
+export function formatLevelEta(hours) {
+  if (hours == null || hours === '') return '—'
+  const n = Number(hours)
+  if (!Number.isFinite(n) || n < 0) return '—'
+  const minutes = n * 60
+  if (minutes < 1) return '<1m'
+  const total = Math.round(minutes)
+  if (total < 1) return '<1m'
+  const h = Math.floor(total / 60)
+  const m = total % 60
+  if (h <= 0) return `~${m}m`
+  return `~${h}h ${m}m`
+}
+
+function finiteOrNull(value) {
+  if (value == null || value === '') return null
+  const n = Number(value)
+  return Number.isFinite(n) ? n : null
+}
+
+/** Display model for the XP overlay card. Missing numbers stay null. */
+export function xpOverlayModel(payload) {
+  const body = payload && typeof payload === 'object' ? payload : null
+  const progress = body ? finiteOrNull(body.progress_pct) : null
+  const barKnown = !!body && body.bar_known !== false && progress != null
+  const latest = body?.latest && typeof body.latest === 'object' ? finiteOrNull(body.latest.pct) : null
+  const kills = body ? finiteOrNull(body.kills_to_level) : null
+  const session = body ? finiteOrNull(body.pct_per_hour) : null
+  const rolling = body ? finiteOrNull(body.rolling_pct_per_hour) : null
+  return {
+    loaded: !!body,
+    level: body && body.level != null && body.level !== '' ? body.level : null,
+    trio: body && body.trio ? String(body.trio) : '',
+    progressPct: progress,
+    progressText: progress == null ? '—' : `${progress.toFixed(1)}%`,
+    barPct: barKnown ? Math.max(0, Math.min(100, progress)) : 0,
+    barKnown,
+    sessionText: session == null ? '—' : `${session.toFixed(1)}%/hr`,
+    etaText: body ? formatLevelEta(body.hours_to_level) : '—',
+    rollingText: rolling == null ? '—' : `${rolling.toFixed(1)}%/hr`,
+    killsText: kills == null ? '—' : `~${Math.max(0, Math.ceil(kills - 1e-9))} kills`,
+    lastGainText: latest == null ? '—' : `+${latest.toFixed(2)}%`,
+  }
+}

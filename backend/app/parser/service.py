@@ -262,20 +262,43 @@ class ParserService:
 
     @contextmanager
     def read_guard(self, timeout: float = READ_LOCK_TIMEOUT):
-        """Hold the DB lock for one UI read, or raise ParserBusy right away.
+        """Serve one UI read from a private read-only snapshot.
 
-        Replays hold ``db.lock`` for the whole log. UI reads must not queue
+        Replays hold the DB lock for the whole log. UI reads must not queue
         behind that; they answer 503 and the Parser tab refreshes when the
-        rebuild's ``upgrade`` done event arrives.
+        rebuild's upgrade done event arrives.
+
+        Outside a rebuild the read runs on its own read-only WAL connection
+        (ParserDB.read_snapshot). It does not take the DB lock, so live tail
+        writes and other overlay/dashboard reads can no longer make it time
+        out and answer a spurious 503 "rebuilding" during normal play.
+        timeout is kept for callers that pass it; it is no longer used.
         """
         if self._replaying:
             raise ParserBusy()
-        if not self.db.lock.acquire(timeout=timeout):
-            raise ParserBusy()
-        try:
+        with self.db.read_snapshot():
+            if self._replaying:
+                raise ParserBusy()
             yield
-        finally:
-            self.db.lock.release()
+            # A rebuild that started mid-read cleared and rewrote the tables.
+            # Do not hand back a half-rebuilt answer.
+            if self._replaying:
+                raise ParserBusy()
+
+    @contextmanager
+    def _read_lock(self):
+        """Serialize a read on the writer connection, unless this thread reads a snapshot.
+
+        Inside read_guard the thread reads its own read-only WAL
+        connection, so it must not queue behind db.lock. Called outside a
+        guard, the read uses the shared writer connection and still takes the
+        lock as before.
+        """
+        if self.db.in_read_snapshot():
+            yield
+            return
+        with self.db.lock:
+            yield
 
     def _stall_log_path(self) -> Path:
         return Path(self.user_data) / "logs" / "parser-stall.log"
@@ -738,7 +761,7 @@ class ParserService:
                         if event.kind in {"loot", "give", "merge"}:
                             saw_loot = True
                             activity_kinds.add(event.kind)
-                        elif event.kind in {"xp", "level", "slain", "death", "zone"}:
+                        elif event.kind in {"xp", "level", "slain", "death", "zone", "consider"}:
                             activity_kinds.add(event.kind)
                 if seg.fight is not None and seg.fight.open:
                     self.db.save_fight(file_id, generation, seg.fight)
@@ -1011,8 +1034,11 @@ class ParserService:
         self.hub.publish({"type": "fight", "fight": summary})
 
     def list_fights(self, character: str | None = None, limit: int = 200, offset: int = 0) -> dict:
-        with self.db.lock:
-            self.db.prune_fights(self.clock())
+        with self._read_lock():
+            # Retention deletes rows, so it only runs on the writer path. A UI
+            # read on its snapshot connection never writes.
+            if not self.db.in_read_snapshot():
+                self.db.prune_fights(self.clock())
             rows = self.db.list_fights(character=character, limit=limit, offset=offset)
         return {"fights": rows, "count": len(rows)}
 
@@ -1032,7 +1058,7 @@ class ParserService:
 
     def fight_lines(self, fight_id: int) -> dict | None:
         """Drill-down lines for one fight, re-read from the log byte range."""
-        with self.db.lock:
+        with self._read_lock():
             fight = self.db.get_fight_row(fight_id)
             if fight is None:
                 return None
@@ -1065,7 +1091,7 @@ class ParserService:
 
     def fight_timeline(self, fight_id: int, ability: str | None = None) -> dict | None:
         """DPS-over-time buckets re-read from the fight's log byte range."""
-        with self.db.lock:
+        with self._read_lock():
             fight = self.db.get_fight_row(fight_id)
             if fight is None:
                 return None
@@ -1123,12 +1149,12 @@ class ParserService:
         return payload
 
     def list_levels(self, character: str | None = None) -> dict:
-        with self.db.lock:
+        with self._read_lock():
             rows = self.db.list_level_events(character)
         return {"levels": rows}
 
     def fight_detail(self, fight_id: int, merge_pets: bool = True) -> dict | None:
-        with self.db.lock:
+        with self._read_lock():
             fight = self.db.get_fight_row(fight_id)
             if fight is None:
                 return None
@@ -1218,7 +1244,7 @@ class ParserService:
 
     def list_economy(self, character: str | None = None, limit: int = 500, offset: int = 0) -> dict:
         """Loot, turn-in, and merge streams captured for the currencies ledger."""
-        with self.db.lock:
+        with self._read_lock():
             return {
                 "loot": self.db.list_loot(character, limit, offset),
                 "gives": self.db.list_gives(character, limit, offset),
@@ -1384,7 +1410,7 @@ class ParserService:
         return resolved["current"]
 
     def roster(self, character: str) -> dict:
-        with self.db.lock:
+        with self._read_lock():
             group = self.db.list_group(character)
             allowlist = self.db.list_allowlist(character)
             candidates = self.db.list_candidates(character, "open")
@@ -1434,7 +1460,7 @@ class ParserService:
         return fired
 
     def list_alert_rules(self) -> dict:
-        with self.db.lock:
+        with self._read_lock():
             rules = self.db.list_alert_rules()
         return {"rules": rules, "share": share_encode(rules)}
 
@@ -1477,7 +1503,7 @@ class ParserService:
         return {"ok": True, "added": added, "rules": rules}
 
     def recent_alerts(self) -> dict:
-        with self.db.lock:
+        with self._read_lock():
             rows = self.db.recent_alerts()
         return {"alerts": rows}
 
@@ -1488,7 +1514,7 @@ class ParserService:
         tab. Zone scope does not invent a rate; it sums damage and heals.
         """
         scope = "zone" if scope == "zone" else "fight"
-        with self.db.lock:
+        with self._read_lock():
             fights = self.db.list_fights(character=character, limit=200)
             if not fights:
                 return {"scope": scope, "zone": None, "fight_id": None, "rows": [], "empty": True}
@@ -1578,7 +1604,7 @@ class ParserService:
             row.source_kind = kind
 
     def list_pets(self, character: str) -> list[dict]:
-        with self.db.lock:
+        with self._read_lock():
             rows = self.db.conn.execute(
                 "SELECT pet, owner, evidence, manual FROM pet_bindings WHERE character=? ORDER BY pet",
                 (character,),
@@ -1887,6 +1913,8 @@ class ParserService:
             zones.append({"zone": zone, "instance": row.get("instance"), "ts": row.get("start_ts")})
             if len(zones) >= 8:
                 break
+        # Leveling reads its own snapshot. Doing it before the curve keeps the
+        # curve read inside a snapshot too (see below).
         leveling = self.dashboard_leveling(character)
         cards = overview_cards(
             fight=fight,
@@ -1901,7 +1929,11 @@ class ParserService:
         fight_id = cards["dps"].get("fight_id")
         if fight_id:
             try:
-                curve = curve_from_timeline(self.fight_timeline(int(fight_id)))
+                # fight_timeline reads fight rows; keep it on the snapshot
+                # connection so Overview never waits on the writer lock.
+                with self.read_guard():
+                    timeline = self.fight_timeline(int(fight_id))
+                curve = curve_from_timeline(timeline)
             except ParserBusy:
                 curve = {"available": False, "buckets": [], "bin_seconds": None, "reason": "Parser is rebuilding."}
         cards["dps"]["curve"] = curve

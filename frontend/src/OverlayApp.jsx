@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { KeepAdvisorPanel } from './KeepAdvisorPanel.jsx'
 import { getCompanionBuffs, getDashboardOverlay, getParserMeters, openParserStream } from './parserApi.js'
 import { buffOverlayText } from './companionView.js'
-import { ConTargetCard, overlayCardText } from './dashboardsView.jsx'
+import { ConTargetCard, XpOverlayCard } from './dashboardsView.jsx'
 import { conAggroClass, considerFaction } from './dashboardsView.js'
 import { formatAlertRates, formatDamage, formatPerSecond } from './parserView.js'
 import {
@@ -14,6 +14,8 @@ import {
   overlayAppearance,
   overlayChromeStyle,
   overlayCloseControl,
+  overlayActivityMatchesCharacter,
+  overlayActivityRefreshes,
   overlayIdFromSearch,
   overlayNeedsAlertStream,
 } from './overlayView.js'
@@ -112,10 +114,38 @@ export default function OverlayApp() {
     let cancelled = false
     const stop = startPoll(
       () => getDashboardOverlay(character, id),
-      (body) => { if (!cancelled) setCard(body) },
+      // A failed poll rejects and lands in startPoll's catch, so the last
+      // good card stays on screen through a transient error.
+      (body) => { if (!cancelled && body) setCard(body) },
     )
+    // Live push: reload right away when the tail ingests a line this card shows.
+    let timer = 0
+    let seq = 0
+    const refresh = () => {
+      const ticket = ++seq
+      getDashboardOverlay(character, id)
+        .then((body) => {
+          if (!cancelled && ticket === seq && body) setCard(body)
+        })
+        .catch(() => {})
+    }
+    const stream = openParserStream({
+      events: ['activity', 'reset'],
+      activity: (data) => {
+        if (!overlayActivityRefreshes(id, data)) return
+        if (!overlayActivityMatchesCharacter(data, character)) return
+        clearTimeout(timer)
+        timer = setTimeout(refresh, 120)
+      },
+      reset: () => {
+        clearTimeout(timer)
+        timer = setTimeout(refresh, 120)
+      },
+    })
     return () => {
       cancelled = true
+      clearTimeout(timer)
+      stream.close()
       stop()
     }
   }, [id, character])
@@ -229,9 +259,9 @@ export default function OverlayApp() {
             {formatAlertRates(banner?.message) || 'Waiting for an alert.'}
           </p>
         ) : id === 'xp' ? (
-          <p className="overlay-banner" data-testid="overlay-xp">
-            {character ? overlayCardText(card) : 'Choose a character log in the Parser.'}
-          </p>
+          <div className="overlay-banner overlay-xp" data-testid="overlay-xp">
+            {character ? <XpOverlayCard payload={card} /> : 'Choose a character log in the Parser.'}
+          </div>
         ) : id === 'con' ? (
           <div className="overlay-banner" data-testid="overlay-con">
             {character ? <ConTargetCard consider={card?.consider} compact /> : 'Choose a character log in the Parser.'}
