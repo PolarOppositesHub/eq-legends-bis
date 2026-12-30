@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.23'
+export const WHATS_NEW_ID = '1.1.24'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,16 +23,14 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.23"
+export const WHATS_NEW_TITLE = "What's new in 1.1.24"
 
 export const WHATS_NEW_POINTS = [
-  'Overlay windows open without taking focus from the game, and Keep Advisor search stays focused while you type.',
-  'A meter restored after a monitor change is placed fully on a connected screen. Rapid open and close no longer leaves a second copy.',
-  'Open overlays follow the Parser character and class loadout. Locked overlays stay click-through until you unlock them.',
-  'Keep Advisor still reads the EQ log and the imported inventory file. Long item names and Epic notes wrap inside the compact window.',
-  'Live loot, experience, kills, and economy refresh Overview, Loot, Leveling, Raids, and Keep Advisor as the EQ log grows.',
-  'The Parser tab follows the newest live fight until you pick an older one. Follow live snaps back.',
-  'Manual and group loot lines are stored. Overlay windows share one live event stream so extra meters do not stall the app.',
+  'A live status bar stays at the top of every page: Live, Waiting, or Paused, the watched log, the character, and how long ago the last event arrived.',
+  'Live on and off from that bar stays in sync with the Parser. Diagnose checks the log file, Log=TRUE, the shared event stream, and an isolated test event.',
+  'Overlays & Alerts is one page for every overlay toggle, lock, reset position, and appearance. Alert rules stay on the second tab.',
+  'The Parser tab keeps the DPS table, fight list, and combat breakdown in front. Overlay sliders moved off that page.',
+  'Keep Advisor still pops out its overlay. Full overlay styling lives on Overlays & Alerts.',
 ]
 
 export function newestFightId(fights) {

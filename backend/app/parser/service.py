@@ -30,6 +30,7 @@ from .discover import (
     read_eq_install,
     write_settings,
 )
+from .eqclient import read_eq_log_flag
 from .fights import MIN_SECONDS, Segmenter, SourceAgg, merge_pet_rows, recompute_sdps
 from .sources import is_npc_pet_name
 from .store import SCHEMA_VERSION, ParserDB, _parse_iso
@@ -149,6 +150,8 @@ class ParserService:
         self._replay_lock = threading.Lock()
         self._replaying = False
         self._last_fight_emit = 0.0
+        self._last_event_at: float | None = None
+        self._live_lines = 0
         self._upgrade_thread: threading.Thread | None = None
         self._upgrading = False
         self._upgrade_error: str | None = None
@@ -221,6 +224,8 @@ class ParserService:
             "user_data": str(self.user_data),
             "live": self._thread is not None and self._thread.is_alive(),
             "live_path": self._live_path,
+            "last_event_at": self._last_event_at,
+            "live_lines": self._live_lines,
             "upgrading": self._upgrading,
             "schema_version": self._schema_version,
             "upgrade_error": self._upgrade_error,
@@ -433,6 +438,7 @@ class ParserService:
                 self.db.commit()
         self._thread = threading.Thread(target=self._live_loop, name="eq-log-tail", daemon=True)
         self._thread.start()
+        self._live_lines = 0
         self.hub.publish({"type": "live", "on": True, "path": str(path)})
         return {"ok": True, "live": True, "path": str(path), "offset": tail.offset}
 
@@ -447,6 +453,156 @@ class ParserService:
         self._live_path = None
         self.hub.publish({"type": "live", "on": False, "path": path})
         return {"ok": True, "live": False}
+
+    def _file_stat(self, path: str | Path | None) -> dict:
+        if not path:
+            return {
+                "path": "",
+                "exists": False,
+                "readable": False,
+                "size": None,
+                "mtime": None,
+            }
+        file_path = Path(path)
+        try:
+            st = file_path.stat()
+            readable = file_path.is_file() and os.access(file_path, os.R_OK)
+            return {
+                "path": str(file_path),
+                "exists": file_path.is_file(),
+                "readable": readable,
+                "size": int(st.st_size),
+                "mtime": float(st.st_mtime),
+            }
+        except OSError:
+            return {
+                "path": str(file_path),
+                "exists": False,
+                "readable": False,
+                "size": None,
+                "mtime": None,
+            }
+
+    def live_status(self, path: str | None = None) -> dict:
+        live = self._thread is not None and self._thread.is_alive()
+        path = path or self._live_path
+        parsed = parse_log_name(Path(path).name) if path else None
+        character, server = parsed if parsed else ("", "")
+        file_info = self._file_stat(path)
+        log_flag = read_eq_log_flag(self.eq_folder())
+        last = self._last_event_at
+        age = None if last is None else max(0.0, time.time() - last)
+        folder = self.eq_folder()
+        logs_dir = Path(folder) / "Logs" if folder else None
+        return {
+            "live": live,
+            "live_path": path,
+            "character": character,
+            "server": server,
+            "log_name": Path(path).name if path else "",
+            "eq_install_folder": folder,
+            "logs_folder": str(logs_dir) if logs_dir else "",
+            "logs_folder_exists": bool(logs_dir and logs_dir.is_dir()),
+            "file": file_info,
+            "log_flag": log_flag,
+            "last_event_at": last,
+            "last_event_age": age,
+            "live_lines": self._live_lines,
+            "sse_subscribers": self.hub.subscriber_count(),
+            "tail_alive": live,
+        }
+
+    def live_diagnose(self, path: str | None = None) -> dict:
+        status = self.live_status(path)
+        file_info = status["file"]
+        log_flag = status["log_flag"]
+        checks = [
+            {
+                "id": "log_file",
+                "ok": bool(status["logs_folder_exists"] and file_info["exists"] and file_info["readable"]),
+                "label": "EQ log folder and selected log file",
+                "detail": (
+                    f"{status['log_name']} is readable"
+                    if file_info["exists"] and file_info["readable"]
+                    else (
+                        "No log file is selected."
+                        if not status["live_path"]
+                        else f"{status['live_path']} is missing or not readable."
+                    )
+                ),
+            },
+            {
+                "id": "eqclient_log",
+                "ok": log_flag.get("enabled") is True,
+                "label": "eqclient.ini Log=TRUE",
+                "detail": (
+                    "Log=TRUE"
+                    if log_flag.get("enabled") is True
+                    else (
+                        "eqclient.ini is missing."
+                        if log_flag.get("missing")
+                        else (
+                            "Log= is missing from eqclient.ini. Type /log on in-game."
+                            if not log_flag.get("found")
+                            else f"Log={log_flag.get('value') or 'FALSE'}. Type /log on in-game."
+                        )
+                    )
+                ),
+                "reminder": log_flag.get("reminder") or "",
+            },
+            {
+                "id": "file_stat",
+                "ok": file_info["size"] is not None,
+                "label": "Log file size and last modified",
+                "detail": (
+                    f"{file_info['size']} bytes, modified {datetime.fromtimestamp(file_info['mtime']).isoformat(timespec='seconds')}"
+                    if file_info["size"] is not None and file_info["mtime"] is not None
+                    else "No file timestamp yet."
+                ),
+                "size": file_info["size"],
+                "mtime": file_info["mtime"],
+            },
+            {
+                "id": "sse",
+                "ok": status["sse_subscribers"] > 0,
+                "label": "Shared live event stream",
+                "detail": (
+                    f"{status['sse_subscribers']} subscriber(s) on the shared stream"
+                    if status["sse_subscribers"]
+                    else "The shared stream has no subscribers yet."
+                ),
+            },
+        ]
+        return {**status, "checks": checks}
+
+    def live_test(self, nonce: str = "") -> dict:
+        """Publish an isolated test event. Does not write fights, loot, or stats."""
+        token = str(nonce or "").strip() or f"test-{int(time.time() * 1000)}"
+        payload = {
+            "type": "live_test",
+            "ok": True,
+            "nonce": token,
+            "isolated": True,
+            "live": self._thread is not None and self._thread.is_alive(),
+        }
+        self.hub.publish(payload)
+        return payload
+
+    def verify_tail(self) -> dict:
+        status = self.live_status()
+        file_info = status["file"]
+        ok = bool(status["live"] and status["tail_alive"] and file_info["exists"] and file_info["readable"])
+        return {
+            "ok": ok,
+            "live": status["live"],
+            "tail_alive": status["tail_alive"],
+            "path": status["live_path"],
+            "readable": file_info["readable"],
+            "size": file_info["size"],
+            "mtime": file_info["mtime"],
+            "live_lines": status["live_lines"],
+            "isolated": True,
+        }
 
     def _live_loop(self) -> None:
         tail = self._tail
@@ -552,6 +708,8 @@ class ParserService:
                 row = self.db.file_row(file_id)
             if not batch.lines:
                 return
+            self._last_event_at = time.time()
+            self._live_lines += len(batch.lines)
             generation = int(row["generation"])
             seg = self._ensure_segmenter(file_id, generation, character)
             self.db.begin()
@@ -1937,6 +2095,10 @@ class EventHub:
     def unsubscribe(self, queue) -> None:
         with self._lock:
             self._subs = [row for row in self._subs if (row[0] if isinstance(row, tuple) else row) is not queue]
+
+    def subscriber_count(self) -> int:
+        with self._lock:
+            return len(self._subs)
 
     def publish(self, event: dict) -> None:
         with self._lock:

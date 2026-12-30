@@ -31,6 +31,29 @@ function videoModeSection(text) {
   return out.join('\n')
 }
 
+function parseLogFlag(text) {
+  const match = /^\s*Log\s*=\s*([^;\r\n]*)/im.exec(String(text || ''))
+  if (!match) return { found: false, enabled: null, value: '' }
+  const value = match[1].trim()
+  const lowered = value.toLowerCase()
+  const enabled = ['1', 'true', 'yes', 'on'].includes(lowered)
+    ? true
+    : (['0', 'false', 'no', 'off'].includes(lowered) ? false : null)
+  return { found: true, enabled, value }
+}
+
+function readEqClientLogFlag(folder, fsImpl = fs) {
+  const file = eqclientIniPath(folder)
+  let text = ''
+  try {
+    text = fsImpl.readFileSync(file, 'utf8')
+  } catch (_) {
+    return { path: file, missing: true, found: false, enabled: null, value: '' }
+  }
+  const parsed = parseLogFlag(text)
+  return { path: file, missing: false, ...parsed }
+}
+
 function parseVideoMode(text) {
   const section = videoModeSection(text)
   const match = /^\s*Fullscreen\s*=\s*([^;\r\n]*)/im.exec(section)
@@ -61,5 +84,7 @@ module.exports = {
   EXCLUSIVE_FULLSCREEN_WARNING,
   eqclientIniPath,
   parseVideoMode,
+  parseLogFlag,
   readEqClientVideoMode,
+  readEqClientLogFlag,
 }

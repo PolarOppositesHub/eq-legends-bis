@@ -26,11 +26,11 @@ export function dismissAlertContent() {
 export const OVERLAY_CHOICES = [
   { id: 'dps', label: 'DPS' },
   { id: 'heal', label: 'Heal' },
-  { id: 'alert', label: 'Alerts' },
-  { id: 'xp', label: 'XP' },
-  { id: 'con', label: 'Con card' },
-  { id: 'buffs', label: 'Buff timers' },
+  { id: 'buffs', label: 'Buffs' },
+  { id: 'xp', label: 'XP / Session' },
+  { id: 'con', label: 'Con / Target' },
   { id: 'keep', label: 'Keep Advisor' },
+  { id: 'alert', label: 'Alerts / Timers' },
 ]
 
 export const DEFAULT_OVERLAY_APPEARANCE = {
@@ -40,6 +40,8 @@ export const DEFAULT_OVERLAY_APPEARANCE = {
   backgroundColor: '#0a0a0a',
   accentColor: '#b8962e',
   showTitleWhenLocked: true,
+  compact: false,
+  alwaysOnTop: true,
 }
 
 function clampUnit(value, fallback, min, max) {
@@ -72,6 +74,8 @@ export function overlayAppearance(raw) {
     showTitleWhenLocked: src.showTitleWhenLocked == null
       ? DEFAULT_OVERLAY_APPEARANCE.showTitleWhenLocked
       : !!src.showTitleWhenLocked,
+    compact: src.compact == null ? DEFAULT_OVERLAY_APPEARANCE.compact : !!src.compact,
+    alwaysOnTop: src.alwaysOnTop == null ? DEFAULT_OVERLAY_APPEARANCE.alwaysOnTop : !!src.alwaysOnTop,
   }
 }
 

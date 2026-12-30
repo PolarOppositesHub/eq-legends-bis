@@ -283,7 +283,7 @@ export function KeepAdvisorPanel({
               </select>
             </label>
             <button type="button" data-testid="keep-open-overlay" onClick={openPopout}>
-              Open Keep Advisor window
+              Pop out overlay
             </button>
           </div>
           {classItems ? (

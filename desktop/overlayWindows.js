@@ -15,6 +15,13 @@ const APPEARANCE_DEFAULTS = {
   backgroundColor: '#0a0a0a',
   accentColor: '#b8962e',
   showTitleWhenLocked: true,
+  compact: false,
+  alwaysOnTop: true,
+}
+
+function defaultBounds(id, displays) {
+  const size = defaultSize(id)
+  return keepOnScreen({ x: 0, y: 0, width: size.width, height: size.height }, displays)
 }
 
 function defaultSize(id) {
@@ -54,6 +61,8 @@ function appearanceFromRow(row) {
     backgroundColor: hexColor(src.backgroundColor, APPEARANCE_DEFAULTS.backgroundColor),
     accentColor: hexColor(src.accentColor, APPEARANCE_DEFAULTS.accentColor),
     showTitleWhenLocked: src.showTitleWhenLocked == null ? APPEARANCE_DEFAULTS.showTitleWhenLocked : !!src.showTitleWhenLocked,
+    compact: src.compact == null ? APPEARANCE_DEFAULTS.compact : !!src.compact,
+    alwaysOnTop: src.alwaysOnTop == null ? APPEARANCE_DEFAULTS.alwaysOnTop : !!src.alwaysOnTop,
   }
 }
 
@@ -146,7 +155,7 @@ function overlayBrowserOptions(id, saved = {}, displays) {
     height,
     frame: false,
     transparent: true,
-    alwaysOnTop: true,
+    alwaysOnTop: appearanceFromRow(saved).alwaysOnTop,
     skipTaskbar: true,
     focusable: !locked,
     resizable: !locked,
@@ -383,6 +392,7 @@ module.exports = {
   readOverlayMap,
   appearanceFromRow,
   defaultSize,
+  defaultBounds,
   clampOpacity,
   persistableBounds,
   overlayWindowAlive,

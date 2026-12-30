@@ -775,10 +775,13 @@ function raiseOverlay(win, locked, reason) {
   if (plan.unfocusableDuringRaise) {
     try { win.setFocusable(false); } catch (_) { /* ignore */ }
   }
+  const overlayId = [...overlayWindows.entries()].find(([, candidate]) => candidate === win)?.[0] || '';
+  const savedLook = overlayLib.appearanceFromRow(overlayLib.readOverlayMap(readSettings())[overlayId] || {});
+  const stayOnTop = savedLook.alwaysOnTop !== false;
   try {
-    win.setAlwaysOnTop(true, plan.level);
+    win.setAlwaysOnTop(stayOnTop, plan.level);
   } catch (_) {
-    try { win.setAlwaysOnTop(true, plan.fallbackLevel); } catch (_) { /* ignore */ }
+    try { win.setAlwaysOnTop(stayOnTop, plan.fallbackLevel); } catch (_) { /* ignore */ }
   }
   try {
     win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: !!plan.visibleOnFullScreen });
@@ -1181,7 +1184,10 @@ ipcMain.handle('eq:overlay-appearance', async (_evt, args) => {
     : overlayLib.appearanceFromRow({ ...saved, ...args });
   saveOverlay(id, { ...appearance, opacity: appearance.backgroundOpacity });
   const win = overlayWindows.get(id);
-  if (overlayAlive(win)) sendOverlayConfig(win, id, { ...saved, ...appearance });
+  if (overlayAlive(win)) {
+    sendOverlayConfig(win, id, { ...saved, ...appearance });
+    try { win.setAlwaysOnTop(appearance.alwaysOnTop !== false); } catch (_) { /* ignore */ }
+  }
   broadcastOverlayState();
   return { ok: true, appearance };
 });
@@ -1190,6 +1196,42 @@ ipcMain.handle('eq:video-mode', async (_evt, args) => {
   const settings = readSettings();
   const folder = (args && args.folder) || settings.eqInstallFolder || '';
   return eqclientIni.readEqClientVideoMode(folder);
+});
+
+ipcMain.handle('eq:log-flag', async (_evt, args) => {
+  const settings = readSettings();
+  const folder = (args && args.folder) || settings.eqInstallFolder || '';
+  return eqclientIni.readEqClientLogFlag(folder);
+});
+
+ipcMain.handle('eq:overlay-reset-bounds', async (_evt, args) => {
+  const id = args && args.id;
+  if (!overlayLib.OVERLAY_IDS.includes(id)) return { ok: false };
+  const size = overlayLib.defaultSize(id);
+  const placed = overlayLib.keepOnScreen(
+    { x: -100000, y: -100000, width: size.width, height: size.height },
+    overlayDisplays(),
+  );
+  saveOverlay(id, { x: placed.x, y: placed.y, width: placed.width, height: placed.height });
+  const win = overlayWindows.get(id);
+  if (overlayAlive(win)) {
+    try { win.setBounds(placed); } catch (_) { /* ignore */ }
+  }
+  broadcastOverlayState();
+  return { ok: true, bounds: placed };
+});
+
+ipcMain.handle('eq:pick-eq-log-file', async () => {
+  const settings = readSettings();
+  const folder = settings.eqInstallFolder || '';
+  const result = await dialog.showOpenDialog({
+    title: 'Choose an EQ log file',
+    defaultPath: folder ? path.join(folder, 'Logs') : undefined,
+    properties: ['openFile'],
+    filters: [{ name: 'EQ logs', extensions: ['txt'] }],
+  });
+  if (result.canceled || !result.filePaths || !result.filePaths[0]) return { path: '' };
+  return { path: result.filePaths[0] };
 });
 
 ipcMain.handle('eq:overlay-state', async () => {

@@ -81,7 +81,6 @@ import {
   visibleDamage,
   visibleRate,
 } from './parserView.js'
-import { OverlaysPanel } from './OverlaysPanel.jsx'
 
 function HistoryControls({
   retentionDays,
@@ -492,6 +491,7 @@ export function ParserPanel({
   itemNameProps = null,
   groupCollapsed = false,
   onToggleGroup,
+  onManageOverlays,
 }) {
   const [assignPet, setAssignPet] = useState('')
   const [assignOwner, setAssignOwner] = useState('')
@@ -595,7 +595,15 @@ export function ParserPanel({
         Damage, DPS, and SDPS come from that file.
       </p>
 
-      <OverlaysPanel character={character || selected?.character || ''} folder={folder || ''} loadout={loadout || ''} />
+      <div className="parser-overlay-link">
+        <button
+          type="button"
+          data-testid="parser-manage-overlays"
+          onClick={() => { if (typeof onManageOverlays === 'function') onManageOverlays() }}
+        >
+          Manage Overlays →
+        </button>
+      </div>
 
       <div className="parser-toolbar">
         <div className="field" style={{ minWidth: 280, flex: '1 1 280px' }}>
@@ -638,31 +646,6 @@ export function ParserPanel({
           </button>
         ) : null}
       </div>
-
-      <HistoryControls
-        retentionDays={retentionDays}
-        character={character || ''}
-        onRetentionDays={onRetentionDays}
-        onClearHistory={onClearHistory}
-        historyBusy={!!historyBusy}
-        upgrading={!!upgrading}
-      />
-
-      {folder ? (
-        <p className="note" data-testid="parser-folder">
-          EQ install folder: <code>{folder}</code>
-        </p>
-      ) : (
-        <p className="note">EQ install folder is not set.</p>
-      )}
-
-      <IdentityBar
-        character={character || selected?.character || ''}
-        current={current}
-        history={history}
-        onSetIdentity={onSetIdentity}
-        onClearIdentity={onClearIdentity}
-      />
 
       {logsStatus === 'loading' ? <p className="muted">Looking for logs…</p> : null}
       {logsError ? <p className="warn-box" role="alert">{logsError}</p> : null}
@@ -713,76 +696,6 @@ export function ParserPanel({
             <p className="muted">Set the EQ install folder in the desktop app, then press Refresh.</p>
           )}
         </div>
-      ) : null}
-
-      {!empty && logsStatus === 'ready' ? (
-        <section className="parser-roster" data-testid="parser-group">
-          <button
-            type="button"
-            className="character-collapse-btn"
-            aria-expanded={!groupCollapsed}
-            data-testid="parser-group-toggle"
-            data-collapse-id="group"
-            onClick={() => onToggleGroup && onToggleGroup()}
-          >
-            <span className="character-collapse-arrow" aria-hidden="true">{groupCollapsed ? '▶' : '▼'}</span>
-            <span>Group</span>
-          </button>
-          {groupCollapsed ? null : (
-            <>
-          <p className="note">
-            From the log: {members.length ? members.map((row) => row.name || row).join(', ') : 'none yet'}
-          </p>
-          <form
-            className="parser-allow"
-            onSubmit={(e) => {
-              e.preventDefault()
-              const name = allowName.trim()
-              if (!name || !onAddAllow) return
-              onAddAllow(name)
-              setAllowName('')
-            }}
-          >
-            <label htmlFor="parser-allow-input">Allowlist</label>
-            <input
-              id="parser-allow-input"
-              data-testid="parser-allow-input"
-              value={allowName}
-              onChange={(e) => setAllowName(e.target.value)}
-              placeholder="Character name"
-            />
-            <button type="submit">Add</button>
-          </form>
-          {allowNames.length ? (
-            <ul className="parser-allow-list" data-testid="parser-allow-list">
-              {allowNames.map((name) => (
-                <li key={name}>
-                  {name}
-                  <button type="button" data-testid="parser-allow-remove" data-member={name} onClick={() => onRemoveAllow && onRemoveAllow(name)}>
-                    Remove
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Allowlist is empty. Names here stay in the group across restarts.</p>
-          )}
-          <h3 className="parser-subhead">Classes from /who</h3>
-          {classes.length ? (
-            <ul className="parser-loadouts" data-testid="parser-loadouts">
-              {classes.map((row) => (
-                <li key={`${row.name}:${row.classes}`}>
-                  {row.name} · {row.classes} · {row.level}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">No /who lines yet. A line looks like [36 PAL/DRU/WIZ] Zasariz.</p>
-          )}
-          <p className="note">{PET_LEADER_HINT}</p>
-            </>
-          )}
-        </section>
       ) : null}
 
       {!empty && logsStatus === 'ready' ? (
@@ -1161,6 +1074,101 @@ export function ParserPanel({
         </div>
       ) : null}
 
+      <HistoryControls
+        retentionDays={retentionDays}
+        character={character || ''}
+        onRetentionDays={onRetentionDays}
+        onClearHistory={onClearHistory}
+        historyBusy={!!historyBusy}
+        upgrading={!!upgrading}
+      />
+
+      {folder ? (
+        <p className="note" data-testid="parser-folder">
+          EQ install folder: <code>{folder}</code>
+        </p>
+      ) : (
+        <p className="note">EQ install folder is not set.</p>
+      )}
+
+      <IdentityBar
+        character={character || selected?.character || ''}
+        current={current}
+        history={history}
+        onSetIdentity={onSetIdentity}
+        onClearIdentity={onClearIdentity}
+      />
+
+      {!empty && logsStatus === 'ready' ? (
+        <section className="parser-roster" data-testid="parser-group">
+          <button
+            type="button"
+            className="character-collapse-btn"
+            aria-expanded={!groupCollapsed}
+            data-testid="parser-group-toggle"
+            data-collapse-id="group"
+            onClick={() => onToggleGroup && onToggleGroup()}
+          >
+            <span className="character-collapse-arrow" aria-hidden="true">{groupCollapsed ? '▶' : '▼'}</span>
+            <span>Group</span>
+          </button>
+          {groupCollapsed ? null : (
+            <>
+          <p className="note">
+            From the log: {members.length ? members.map((row) => row.name || row).join(', ') : 'none yet'}
+          </p>
+          <form
+            className="parser-allow"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const name = allowName.trim()
+              if (!name || !onAddAllow) return
+              onAddAllow(name)
+              setAllowName('')
+            }}
+          >
+            <label htmlFor="parser-allow-input">Allowlist</label>
+            <input
+              id="parser-allow-input"
+              data-testid="parser-allow-input"
+              value={allowName}
+              onChange={(e) => setAllowName(e.target.value)}
+              placeholder="Character name"
+            />
+            <button type="submit">Add</button>
+          </form>
+          {allowNames.length ? (
+            <ul className="parser-allow-list" data-testid="parser-allow-list">
+              {allowNames.map((name) => (
+                <li key={name}>
+                  {name}
+                  <button type="button" data-testid="parser-allow-remove" data-member={name} onClick={() => onRemoveAllow && onRemoveAllow(name)}>
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted">Allowlist is empty. Names here stay in the group across restarts.</p>
+          )}
+          <h3 className="parser-subhead">Classes from /who</h3>
+          {classes.length ? (
+            <ul className="parser-loadouts" data-testid="parser-loadouts">
+              {classes.map((row) => (
+                <li key={`${row.name}:${row.classes}`}>
+                  {row.name} · {row.classes} · {row.level}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted">No /who lines yet. A line looks like [36 PAL/DRU/WIZ] Zasariz.</p>
+          )}
+          <p className="note">{PET_LEADER_HINT}</p>
+            </>
+          )}
+        </section>
+      ) : null}
+
       <p className="note" data-testid="parser-level-note">{LEVEL_LOADOUT_NOTE}</p>
       <p className="note">
         <button type="button" className="zone-link" onClick={onOpenCredits}>Credits</button>
@@ -1186,6 +1194,7 @@ export default function ParserTab({
   onToggleGroup,
   loadout = '',
   onFightSummary,
+  onManageOverlays,
 }) {
   const [folder, setFolder] = useState('')
   const [logs, setLogs] = useState([])
@@ -1616,6 +1625,7 @@ export default function ParserTab({
   return (
     <ParserPanel
       loadout={loadout}
+      onManageOverlays={onManageOverlays}
       folder={folder}
       logs={logs}
       logsStatus={logsStatus}

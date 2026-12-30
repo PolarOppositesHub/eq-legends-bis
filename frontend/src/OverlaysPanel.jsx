@@ -186,11 +186,21 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
     desk.setOverlayAppearance({ id, ...patch }).catch(fail)
   }
 
+  const resetBounds = (id) => {
+    const desk = desktop()
+    if (!desk?.resetOverlayBounds) {
+      setNotice('Overlay windows open in the desktop app.')
+      return
+    }
+    setNotice('')
+    desk.resetOverlayBounds({ id }).catch(fail)
+  }
+
   return (
     <section className="overlays-panel" data-testid="overlays-panel">
       <h3 className="parser-subhead">Overlays</h3>
       <p className="muted" style={{ marginTop: 0 }}>
-        Open a meter, then drag its title bar. Lock makes it click-through. Each meter keeps its own look, and the meter updates as you change it.
+        Open a meter, then drag its title bar. Lock makes it click-through. Appearance stays in the panel below.
       </p>
       <p className="note" data-testid="overlay-game-note">{OVERLAY_GAME_NOTE}</p>
       {videoWarning ? <p className="warn-box" data-testid="overlay-fullscreen-warning">{videoWarning}</p> : null}
@@ -200,124 +210,162 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
         <button type="button" data-testid="overlays-lock-all" onClick={() => lockAll(true)}>Lock all</button>
         <button type="button" data-testid="overlays-unlock-all" onClick={() => lockAll(false)}>Unlock all</button>
       </div>
-      {OVERLAY_CHOICES.map((choice) => {
-        const row = rows[choice.id] || emptyState()[choice.id]
-        const look = overlayAppearance(row)
-        return (
-          <div className="overlays-row" key={choice.id} data-overlay-row={choice.id}>
-            <h3>{choice.label}</h3>
-            <span data-testid={`overlay-state-${choice.id}`}>
-              {row.open ? 'Open' : 'Closed'}
-              {' · '}
-              {row.locked ? 'Locked' : 'Unlocked'}
-            </span>
-            <div className="overlays-actions">
-              <button type="button" data-testid={`overlay-toggle-${choice.id}`} onClick={() => openOrClose(choice.id)}>
-                {row.open ? `Close ${choice.label}` : `Open ${choice.label}`}
-              </button>
+      <div className="overlay-quick-grid" data-testid="overlay-quick-grid">
+        {OVERLAY_CHOICES.map((choice) => {
+          const row = rows[choice.id] || emptyState()[choice.id]
+          return (
+            <div className="overlay-quick-card" key={choice.id} data-overlay-row={choice.id}>
+              <h3>{choice.label}</h3>
+              <span data-testid={`overlay-state-${choice.id}`}>
+                {row.open ? 'Open' : 'Closed'}
+                {' · '}
+                {row.locked ? 'Locked' : 'Unlocked'}
+              </span>
+              <div className="overlays-actions">
+                <button type="button" data-testid={`overlay-toggle-${choice.id}`} onClick={() => openOrClose(choice.id)}>
+                  {row.open ? `Close ${choice.label}` : `Open ${choice.label}`}
+                </button>
+                <button
+                  type="button"
+                  data-testid={`overlay-lock-${choice.id}`}
+                  onClick={() => lockOne(choice.id, !row.locked)}
+                >
+                  {row.locked ? 'Unlock' : 'Lock'}
+                </button>
+                <button
+                  type="button"
+                  data-testid={`overlay-reset-bounds-${choice.id}`}
+                  onClick={() => resetBounds(choice.id)}
+                >
+                  Reset position
+                </button>
+                {choice.id === 'keep' ? null : (
+                <label>
+                  Scope
+                  <select
+                    aria-label={`${choice.label} scope`}
+                    value={row.scope === 'zone' ? 'zone' : 'fight'}
+                    onChange={(event) => {
+                      const scope = event.target.value === 'zone' ? 'zone' : 'fight'
+                      setRows((current) => ({ ...current, [choice.id]: { ...current[choice.id], scope } }))
+                      if (row.open) {
+                        desktop()?.openOverlay?.({ id: choice.id, character: character || '', scope })?.catch(fail)
+                      }
+                    }}
+                  >
+                    <option value="fight">Fight</option>
+                    <option value="zone">Zone</option>
+                  </select>
+                </label>
+                )}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <details className="overlay-appearance-panel" data-testid="overlay-appearance-panel">
+        <summary>Appearance</summary>
+        {OVERLAY_CHOICES.map((choice) => {
+          const row = rows[choice.id] || emptyState()[choice.id]
+          const look = overlayAppearance(row)
+          return (
+            <div className="overlays-row" key={`look-${choice.id}`}>
+              <h3>{choice.label}</h3>
+              <label>
+                Background opacity
+                <input
+                  aria-label={`${choice.label} background opacity`}
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={Math.round(look.backgroundOpacity * 100)}
+                  onChange={(event) => patchLook(choice.id, { backgroundOpacity: Number(event.target.value) / 100 })}
+                />
+              </label>
+              <label>
+                Text opacity
+                <input
+                  aria-label={`${choice.label} text opacity`}
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={Math.round(look.textOpacity * 100)}
+                  onChange={(event) => patchLook(choice.id, { textOpacity: Number(event.target.value) / 100 })}
+                />
+              </label>
+              <label>
+                Text size
+                <input
+                  aria-label={`${choice.label} text size`}
+                  type="range"
+                  min="10"
+                  max="32"
+                  value={look.textSize}
+                  onChange={(event) => patchLook(choice.id, { textSize: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                Background
+                <input
+                  aria-label={`${choice.label} background color`}
+                  type="color"
+                  value={look.backgroundColor}
+                  onChange={(event) => patchLook(choice.id, { backgroundColor: event.target.value })}
+                />
+              </label>
+              <label>
+                Accent
+                <input
+                  aria-label={`${choice.label} accent color`}
+                  type="color"
+                  value={look.accentColor}
+                  onChange={(event) => patchLook(choice.id, { accentColor: event.target.value })}
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  aria-label={`${choice.label} title when locked`}
+                  checked={look.showTitleWhenLocked}
+                  onChange={(event) => patchLook(choice.id, { showTitleWhenLocked: event.target.checked })}
+                />
+                Title when locked
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  aria-label={`${choice.label} compact mode`}
+                  checked={!!look.compact}
+                  onChange={(event) => patchLook(choice.id, { compact: event.target.checked })}
+                />
+                Compact
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  aria-label={`${choice.label} always on top`}
+                  checked={look.alwaysOnTop !== false}
+                  onChange={(event) => patchLook(choice.id, { alwaysOnTop: event.target.checked })}
+                />
+                Always on top
+              </label>
               <button
                 type="button"
-                data-testid={`overlay-lock-${choice.id}`}
-                onClick={() => lockOne(choice.id, !row.locked)}
+                data-testid={`overlay-reset-${choice.id}`}
+                onClick={() => {
+                  setRows((current) => ({
+                    ...current,
+                    [choice.id]: { ...current[choice.id], ...DEFAULT_OVERLAY_APPEARANCE },
+                  }))
+                  desktop()?.setOverlayAppearance?.({ id: choice.id, reset: true })?.catch(fail)
+                }}
               >
-                {row.locked ? 'Unlock' : 'Lock'}
+                Reset to defaults
               </button>
-              {choice.id === 'keep' ? null : (
-              <label>
-                Scope
-                <select
-                  aria-label={`${choice.label} scope`}
-                  value={row.scope === 'zone' ? 'zone' : 'fight'}
-                  onChange={(event) => {
-                    const scope = event.target.value === 'zone' ? 'zone' : 'fight'
-                    setRows((current) => ({ ...current, [choice.id]: { ...current[choice.id], scope } }))
-                    if (row.open) {
-                      desktop()?.openOverlay?.({ id: choice.id, character: character || '', scope })?.catch(fail)
-                    }
-                  }}
-                >
-                  <option value="fight">Fight</option>
-                  <option value="zone">Zone</option>
-                </select>
-              </label>
-              )}
             </div>
-            <label>
-              Background opacity
-              <input
-                aria-label={`${choice.label} background opacity`}
-                type="range"
-                min="0"
-                max="100"
-                value={Math.round(look.backgroundOpacity * 100)}
-                onChange={(event) => patchLook(choice.id, { backgroundOpacity: Number(event.target.value) / 100 })}
-              />
-            </label>
-            <label>
-              Text opacity
-              <input
-                aria-label={`${choice.label} text opacity`}
-                type="range"
-                min="0"
-                max="100"
-                value={Math.round(look.textOpacity * 100)}
-                onChange={(event) => patchLook(choice.id, { textOpacity: Number(event.target.value) / 100 })}
-              />
-            </label>
-            <label>
-              Text size
-              <input
-                aria-label={`${choice.label} text size`}
-                type="range"
-                min="10"
-                max="32"
-                value={look.textSize}
-                onChange={(event) => patchLook(choice.id, { textSize: Number(event.target.value) })}
-              />
-            </label>
-            <label>
-              Background
-              <input
-                aria-label={`${choice.label} background color`}
-                type="color"
-                value={look.backgroundColor}
-                onChange={(event) => patchLook(choice.id, { backgroundColor: event.target.value })}
-              />
-            </label>
-            <label>
-              Accent
-              <input
-                aria-label={`${choice.label} accent color`}
-                type="color"
-                value={look.accentColor}
-                onChange={(event) => patchLook(choice.id, { accentColor: event.target.value })}
-              />
-            </label>
-            <label>
-              <input
-                type="checkbox"
-                aria-label={`${choice.label} title when locked`}
-                checked={look.showTitleWhenLocked}
-                onChange={(event) => patchLook(choice.id, { showTitleWhenLocked: event.target.checked })}
-              />
-              Title when locked
-            </label>
-            <button
-              type="button"
-              data-testid={`overlay-reset-${choice.id}`}
-              onClick={() => {
-                setRows((current) => ({
-                  ...current,
-                  [choice.id]: { ...current[choice.id], ...DEFAULT_OVERLAY_APPEARANCE },
-                }))
-                desktop()?.setOverlayAppearance?.({ id: choice.id, reset: true })?.catch(fail)
-              }}
-            >
-              Reset to defaults
-            </button>
-          </div>
-        )
-      })}
+          )
+        })}
+      </details>
     </section>
   )
 }
