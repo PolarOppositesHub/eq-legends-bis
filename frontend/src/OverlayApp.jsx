@@ -105,20 +105,32 @@ export default function OverlayApp() {
   }, [id, character, loadout])
 
   useEffect(() => {
+    setCard(null)
     if (id !== 'xp' && id !== 'con') return undefined
     if (!character) return undefined
-    return startPoll(
+    let cancelled = false
+    const stop = startPoll(
       () => getDashboardOverlay(character, id),
-      (body) => setCard(body),
+      (body) => { if (!cancelled) setCard(body) },
     )
+    return () => {
+      cancelled = true
+      stop()
+    }
   }, [id, character])
 
   useEffect(() => {
+    setMeter(null)
     if (id === 'alert' || id === 'xp' || id === 'con' || id === 'buffs' || id === 'keep' || !character) return undefined
-    return startPoll(
+    let cancelled = false
+    const stop = startPoll(
       () => getParserMeters(character, scope),
-      (body) => setMeter(body),
+      (body) => { if (!cancelled) setMeter(body) },
     )
+    return () => {
+      cancelled = true
+      stop()
+    }
   }, [id, character, scope])
 
   useEffect(() => {
@@ -233,6 +245,7 @@ export default function OverlayApp() {
                   {id === 'heal' ? (
                     <span>
                       {formatDamage(row.heals)}
+                      {row.unknown_heals ? ` · ${row.unknown_heals} without amount` : ''}
                       {scope === 'fight' && row.hps != null ? ` · ${formatPerSecond(row.hps)} HPS` : ''}
                     </span>
                   ) : (

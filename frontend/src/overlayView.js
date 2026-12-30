@@ -100,6 +100,8 @@ export function meterRows(payload) {
       source: row?.source || '',
       damage: Number(row?.damage) || 0,
       heals: Number(row?.heals) || 0,
+      heal_hits: Number(row?.heal_hits) || 0,
+      unknown_heals: Number(row?.unknown_heals) || 0,
     }
     if (scope === 'fight') {
       line.dps = row?.dps == null ? null : row.dps

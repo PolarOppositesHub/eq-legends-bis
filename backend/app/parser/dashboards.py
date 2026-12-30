@@ -242,17 +242,6 @@ def level_history(rows: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
     return segments
 
 
-def _pace(points: list[tuple[datetime, float]]) -> float | None:
-    if len(points) < 2:
-        return None
-    points = sorted(points, key=lambda item: item[0])
-    hours = (points[-1][0] - points[0][0]).total_seconds() / 3600.0
-    if hours <= 0:
-        return None
-    total = sum(value for _, value in points)
-    return total / hours
-
-
 def leveling_summary(
     xp_rows: Iterable[dict[str, Any]],
     level_rows: Iterable[dict[str, Any]],
@@ -262,95 +251,31 @@ def leveling_summary(
     spells: Iterable[dict[str, Any]] | None = None,
     zone: str | None = None,
     zone_level: str | None = None,
+    deaths: Iterable[dict[str, Any]] | None = None,
+    logins: Iterable[dict[str, Any]] | None = None,
+    kills: Iterable[dict[str, Any]] | None = None,
+    checkpoint: dict[str, Any] | None = None,
+    session_reset: dict[str, Any] | None = None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
-    """XP per hour as levels of progress, time to level, and AA pace.
+    """XP pace, trio progress, and AA pace. See ``leveling.leveling_summary``."""
+    from .leveling import leveling_summary as _summary
 
-    Percent-less experience lines increment nothing. They do not count as 0.
-    """
-    xp = [row for row in xp_rows if isinstance(row, dict)]
-    levels = [row for row in level_rows if isinstance(row, dict)]
-    defined: list[tuple[datetime, float]] = []
-    missing = 0
-    for row in xp:
-        pct = _pct(row.get("pct"))
-        when = _as_dt(row.get("ts"))
-        if pct is None:
-            missing += 1
-            continue
-        if when is None:
-            continue
-        defined.append((when, pct))
-
-    levels_per_hour = None
-    if defined:
-        pace = _pace([(when, pct / 100.0) for when, pct in defined])
-        levels_per_hour = pace
-
-    level_lines = [
-        row for row in levels
-        if row.get("level") is not None and row.get("evidence") != "ability"
-    ]
-    level_lines.sort(key=lambda row: (_as_dt(row.get("ts")) or datetime.min, int(row.get("offset") or 0)))
-    last_level_at = _as_dt(level_lines[-1].get("ts")) if level_lines else None
-    since = [(when, pct) for when, pct in defined if last_level_at is None or when >= last_level_at]
-    missing_since = 0
-    for row in xp:
-        when = _as_dt(row.get("ts"))
-        if _pct(row.get("pct")) is not None or when is None:
-            continue
-        if last_level_at is None or when >= last_level_at:
-            missing_since += 1
-    bar_known = missing_since == 0
-    progress_pct = sum(pct for _, pct in since) if bar_known else None
-    hours_to_level = None
-    if bar_known and progress_pct is not None and levels_per_hour and levels_per_hour > 0:
-        if progress_pct >= 100:
-            hours_to_level = 0.0
-        else:
-            hours_to_level = ((100.0 - progress_pct) / 100.0) / levels_per_hour
-
-    aa_points: list[tuple[datetime, float]] = []
-    aa_total = None
-    for row in levels:
-        gained = row.get("ability_points")
-        if row.get("ability_total") is not None:
-            aa_total = row.get("ability_total")
-        if not gained:
-            continue
-        when = _as_dt(row.get("ts"))
-        if when is None:
-            continue
-        aa_points.append((when, float(gained)))
-    aa_per_hour = _pace(aa_points)
-
-    selected = _expand_classes(classes)
-    current_level = level
-    if current_level is None and level_lines:
-        current_level = level_lines[-1].get("level")
-
-    return {
-        "caveat": MULTI_CLASS_CAVEAT,
-        "honesty": _XP_HONESTY,
-        "levels_per_hour": levels_per_hour,
-        "progress_pct": progress_pct,
-        "bar_known": bar_known,
-        "hours_to_level": hours_to_level,
-        "xp_lines": len(xp),
-        "xp_lines_without_percent": missing,
-        "aa_per_hour": aa_per_hour,
-        "aa_total": aa_total,
-        "aa_note": "Ability points are the gained amounts on the log lines. The total is the last 'you now have' number.",
-        "history": level_history(levels),
-        "new_at_level": spells_new_at_level(spells or [], selected, current_level),
-        "classes": selected,
-        "level": current_level,
-        "zone_band": {
-            "zone": zone or None,
-            "level_requirement": zone_level or None,
-            "status": "sourced" if zone_level else "unknown",
-            "note": None if zone_level else "No sourced level band for this zone is in the app data.",
-        },
-    }
+    return _summary(
+        xp_rows,
+        level_rows,
+        classes=classes,
+        level=level,
+        spells=spells,
+        zone=zone,
+        zone_level=zone_level,
+        deaths=deaths,
+        logins=logins,
+        kills=kills,
+        checkpoint=checkpoint,
+        session_reset=session_reset,
+        now=now,
+    )
 
 
 def spells_new_at_level(
@@ -544,11 +469,16 @@ def overview_cards(
         },
         "leveling": {
             "levels_per_hour": leveling.get("levels_per_hour"),
+            "pct_per_hour": leveling.get("pct_per_hour"),
+            "rolling_pct_per_hour": leveling.get("rolling_pct_per_hour"),
             "hours_to_level": leveling.get("hours_to_level"),
+            "progress_pct": leveling.get("progress_pct"),
             "level": leveling.get("level"),
             "classes": leveling.get("classes") or [],
+            "trio": leveling.get("trio"),
             "caveat": leveling.get("caveat"),
             "bar_known": leveling.get("bar_known"),
+            "baseline_source": leveling.get("baseline_source"),
         },
         "recent_loots": recent_loots,
         "recent_kills": recent_kills,

@@ -72,6 +72,64 @@ _HEAL_RE = re.compile(
     r"(?P<actual>\d+)(?: \((?P<full>\d+)\))? hit points"
     r"(?: by (?P<spell>.+?))?\.?$"
 )
+_HEAL_POINTS = re.compile(
+    r"^(?P<source>.+?) healed (?P<target>.+?)(?P<hot> over time)? for "
+    r"(?P<actual>\d+)(?: \((?P<full>\d+)\))? points? of damage"
+    r"(?: by (?P<spell>.+?))?\.?$"
+)
+_HEAL_SELF_CLASSIC = re.compile(
+    r"^You (?:have )?heal(?:ed)? yourself for (?P<actual>\d+)(?: \((?P<full>\d+)\))? "
+    r"(?:hit points|points? of damage)(?: by (?P<spell>.+?))?\.?$"
+)
+_HEAL_BEEN = re.compile(
+    r"^(?:You have been|You have been) healed(?: over time)? for "
+    r"(?P<actual>\d+)(?: \((?P<full>\d+)\))? (?:hit points|points? of damage)"
+    r"(?: by (?P<spell>.+?))?\.?$"
+)
+_HEAL_HAS_BEEN = re.compile(
+    r"^(?P<target>.+?) has been healed(?P<hot> over time)? for "
+    r"(?P<actual>\d+)(?: \((?P<full>\d+)\))? (?:hit points|points? of damage)"
+    r"(?: by (?P<spell>.+?))?\.?$"
+)
+_HEALS_VERB = re.compile(
+    r"^(?P<source>.+?) heals (?P<target>.+?)(?P<hot> over time)? for "
+    r"(?P<actual>\d+)(?: \((?P<full>\d+)\))? (?:hit points|points? of damage)"
+    r"(?: by (?P<spell>.+?))?\.?$"
+)
+_MEND_NUMERIC = re.compile(
+    r"^You (?:have )?(?:magically )?mend(?:ed)? your wounds and heal(?:ed)? "
+    r"(?P<actual>\d+)(?: \((?P<full>\d+)\))? (?:hit points|points? of damage)\.?$"
+)
+_LOH_NUMERIC = re.compile(
+    r"^(?:You lay(?:s)? hands on|You lay on hands(?: on)?) (?P<target>.+?) "
+    r"(?:and heal(?:s|ed)? |for )(?P<actual>\d+)(?: \((?P<full>\d+)\))? "
+    r"(?:hit points|points? of damage)\.?$"
+)
+_LOH_OTHER_NUMERIC = re.compile(
+    r"^(?P<source>.+?) lays hands on (?P<target>.+?) "
+    r"(?:and heal(?:s|ed)? |for )(?P<actual>\d+)(?: \((?P<full>\d+)\))? "
+    r"(?:hit points|points? of damage)\.?$"
+)
+_LOH_SPELL_HEAL = re.compile(
+    r"^(?P<source>.+?)'s Lay on Hands heals (?P<target>.+?) for "
+    r"(?P<actual>\d+)(?: \((?P<full>\d+)\))? (?:hit points|points? of damage)\.?$"
+)
+_EXCEPTIONAL_HEAL = re.compile(
+    r"^You perform an exceptional heal! \((?P<actual>\d+)\)$"
+)
+_MEND_SOME = re.compile(
+    r"^You (?:magically )?mend your wounds and heal (?:some|considerable) damage\.$"
+)
+_MEND_CONSIDERABLE = re.compile(
+    r"^You magically mend your wounds and heal considerable damage\.$"
+)
+_LOH_YOU = re.compile(r"^You feel a healing touch\.$")
+_LOH_SOMEONE = re.compile(r"^Someone feels a healing touch\.$")
+_LOH_TARGET = re.compile(r"^(?P<target>.+?) feels a healing touch\.$")
+_HEAL_SPELL_MODS = {
+    "mend", "lay on hands", "lay hands", "critical", "lucky", "twincast",
+    "riposte", "flurry", "crippling blow", "deadly", "finish", "slay",
+}
 _SELF_HURT = re.compile(
     r"^You hurt yourself for (?P<amt>\d+) points? of damage\.?$"
 )
@@ -108,8 +166,17 @@ _MERGE = re.compile(
 _OFFER = re.compile(r"^You offered (?P<qty>[\d,]+) (?P<item>.+) to (?P<npc>.+)\.?$")
 _MOTE_WEAK = "The item you are trying to add will not work, this mote is not sufficiently powerful to upgrade this item."
 _XP_RE = re.compile(
-    r"^You gain (?P<party>party )?experience(?: \(with a bonus\))?!?"
+    r"^You gain (?P<party>party )?(?P<raid>raid )?experience(?: \(with a bonus\))?!{0,2}"
     r"(?: \((?P<pct>\d+(?:\.\d+)?)%\))?$"
+)
+_LOGIN_RE = re.compile(r"^Welcome to EverQuest Legends!$")
+_AA_SPEND = re.compile(
+    r"^You have (?:spent|improved|trained) .+?(?:ability|abilities).*$",
+    re.IGNORECASE,
+)
+_AA_LEFT = re.compile(
+    r"^You have (?P<now>\d+) ability points? (?:left|remaining)\.$",
+    re.IGNORECASE,
 )
 _LEVEL_RE = re.compile(r"^You have gained a level! Welcome to level (?P<level>\d+)!$")
 _WELCOME_RE = re.compile(r"^Welcome to level (?P<level>\d+)!$")
@@ -167,7 +234,8 @@ _CHARM_BREAK = re.compile(r"^Your Charm spell has worn off(?: of (?P<mob>.+))?\.
 _SPELL_FADE = re.compile(r"^Your (?P<spell>.+?) spell has worn off of (?P<mob>.+)\.$")
 _SLOW = re.compile(r"^(?P<mob>.+)'s limbs move slower!$")
 _WHO = re.compile(
-    r"^\[(?P<level>\d+) (?P<classes>[A-Z]{3}(?:/[A-Z]{3}){0,5})\] "
+    r"^(?:AFK |LD |L\.D\. )?"
+    r"\[(?P<level>\d+) (?P<classes>[A-Z]{3}(?:/[A-Z]{3}){0,5})\] "
     r"(?P<name>\S+) \((?P<race>[^)]+)\)"
 )
 _PROTECTED = re.compile(
@@ -491,10 +559,65 @@ def _miss(msg: str, mods: tuple[str, ...]) -> ParsedEvent | None:
     )
 
 
+def _spell_from_mods(spell: str | None, mods: tuple[str, ...]) -> str | None:
+    if spell:
+        return spell.strip()
+    joined = " ".join(part.strip() for part in mods if part and part.strip())
+    if joined:
+        lowered = joined.casefold()
+        if lowered in {"lay on hands", "lay hands"}:
+            return "Lay on Hands"
+        if lowered == "mend":
+            return "Mend"
+        if lowered not in _HEAL_SPELL_MODS and "critical" not in lowered:
+            return joined
+    for part in mods:
+        key = part.strip()
+        if not key:
+            continue
+        lowered = key.casefold()
+        if lowered in _HEAL_SPELL_MODS or lowered.startswith("critical"):
+            continue
+        if any(token in lowered for token in ("critical", "riposte", "flurry")):
+            continue
+        return key
+    return None
+
+
+def _heal_event(
+    *,
+    source: str | None,
+    target: str | None,
+    amount: int | None,
+    full: int | None,
+    spell: str | None,
+    hot: bool,
+    mods: tuple[str, ...],
+    extra: dict | None = None,
+) -> ParsedEvent:
+    payload = dict(extra or {})
+    if amount is None:
+        payload["amount_unknown"] = True
+    return _event(
+        "heal",
+        source=source,
+        target=target,
+        amount=amount,
+        amount_full=full,
+        spell=spell,
+        over_time=hot,
+        verb="heal",
+        modifiers=mods,
+        extra=payload,
+    )
+
+
 def _heal(msg: str, mods: tuple[str, ...]) -> ParsedEvent | None:
     # Flavour lines carry no amount. They are classified so they are not
     # reported as unknown combat text, and they do not enter healing totals.
     # "The heal within you effloresces." has no "healed", so this runs first.
+    # Mend and Lay on Hands success lines often omit the hit-point amount.
+    # Those stay heals with amount unknown. A later numeric line is the amount.
     lowered = msg.lower()
     if (
         "healed from within" in lowered
@@ -502,26 +625,182 @@ def _heal(msg: str, mods: tuple[str, ...]) -> ParsedEvent | None:
         or lowered.startswith("you being to feel healed")
         or "effloresces" in lowered
         or "the heal within" in lowered
-        or "mend your wounds" in lowered
     ):
         return _event("flavour", text=msg)
-    if "healed" not in msg:
-        return None
-    match = _HEAL_RE.match(msg)
+
+    match = _MEND_SOME.match(msg)
+    if match:
+        crit = bool(_MEND_CONSIDERABLE.match(msg))
+        extra = {"ability": "Mend", "trigger": True}
+        if crit:
+            extra["critical"] = True
+            mods = tuple(mods) + ("Critical",)
+        return _heal_event(
+            source="You",
+            target="You",
+            amount=None,
+            full=None,
+            spell="Mend",
+            hot=False,
+            mods=mods,
+            extra=extra,
+        )
+    if _LOH_YOU.match(msg):
+        return _heal_event(
+            source="You",
+            target="You",
+            amount=None,
+            full=None,
+            spell="Lay on Hands",
+            hot=False,
+            mods=mods,
+            extra={"ability": "Lay on Hands", "trigger": True},
+        )
+    if _LOH_SOMEONE.match(msg):
+        return _heal_event(
+            source="You",
+            target=None,
+            amount=None,
+            full=None,
+            spell="Lay on Hands",
+            hot=False,
+            mods=mods,
+            extra={"ability": "Lay on Hands", "trigger": True},
+        )
+    match = _LOH_TARGET.match(msg)
+    if match:
+        target = match.group("target")
+        if target.lower() not in {"you", "someone"}:
+            return _heal_event(
+                source="You",
+                target=target,
+                amount=None,
+                full=None,
+                spell="Lay on Hands",
+                hot=False,
+                mods=mods,
+                extra={"ability": "Lay on Hands", "trigger": True},
+            )
+
+    match = _EXCEPTIONAL_HEAL.match(msg)
+    if match:
+        return _heal_event(
+            source="You",
+            target="You",
+            amount=int(match.group("actual")),
+            full=None,
+            spell=None,
+            hot=False,
+            mods=tuple(mods) + ("Critical",),
+            extra={"critical": True},
+        )
+
+    match = _MEND_NUMERIC.match(msg)
+    if match:
+        full = match.group("full")
+        return _heal_event(
+            source="You",
+            target="You",
+            amount=int(match.group("actual")),
+            full=int(full) if full is not None else None,
+            spell="Mend",
+            hot=False,
+            mods=mods,
+        )
+    match = _LOH_SPELL_HEAL.match(msg)
+    if match:
+        full = match.group("full")
+        return _heal_event(
+            source=match.group("source"),
+            target=match.group("target"),
+            amount=int(match.group("actual")),
+            full=int(full) if full is not None else None,
+            spell="Lay on Hands",
+            hot=False,
+            mods=mods,
+        )
+    match = _LOH_NUMERIC.match(msg)
+    if match:
+        full = match.group("full")
+        target = match.group("target")
+        if target.lower() in {"yourself", "you"}:
+            target = "You"
+        return _heal_event(
+            source="You",
+            target=target,
+            amount=int(match.group("actual")),
+            full=int(full) if full is not None else None,
+            spell="Lay on Hands",
+            hot=False,
+            mods=mods,
+        )
+    match = _LOH_OTHER_NUMERIC.match(msg)
+    if match:
+        full = match.group("full")
+        return _heal_event(
+            source=match.group("source"),
+            target=match.group("target"),
+            amount=int(match.group("actual")),
+            full=int(full) if full is not None else None,
+            spell="Lay on Hands",
+            hot=False,
+            mods=mods,
+        )
+
+    match = _HEAL_SELF_CLASSIC.match(msg)
+    if match:
+        full = match.group("full")
+        return _heal_event(
+            source="You",
+            target="You",
+            amount=int(match.group("actual")),
+            full=int(full) if full is not None else None,
+            spell=_spell_from_mods(match.group("spell"), mods),
+            hot=False,
+            mods=mods,
+        )
+    match = _HEAL_BEEN.match(msg)
+    if match:
+        full = match.group("full")
+        return _heal_event(
+            source=None,
+            target="You",
+            amount=int(match.group("actual")),
+            full=int(full) if full is not None else None,
+            spell=_spell_from_mods(match.group("spell"), mods),
+            hot="over time" in msg,
+            mods=mods,
+        )
+    match = _HEAL_HAS_BEEN.match(msg)
+    if match:
+        full = match.group("full")
+        return _heal_event(
+            source=None,
+            target=match.group("target"),
+            amount=int(match.group("actual")),
+            full=int(full) if full is not None else None,
+            spell=_spell_from_mods(match.group("spell"), mods),
+            hot=bool(match.group("hot")),
+            mods=mods,
+        )
+
+    match = _HEAL_RE.match(msg) or _HEAL_POINTS.match(msg) or _HEALS_VERB.match(msg)
     if not match:
         return None
     full = match.group("full")
-    spell = match.group("spell")
-    return _event(
-        "heal",
-        source=match.group("source"),
-        target=match.group("target"),
+    spell = _spell_from_mods(match.group("spell"), mods)
+    target = match.group("target")
+    source = match.group("source")
+    if target and target.lower() in {"yourself", "himself", "herself", "itself"} and source == "You":
+        target = "You"
+    return _heal_event(
+        source=source,
+        target=target,
         amount=int(match.group("actual")),
-        amount_full=int(full) if full is not None else None,
-        spell=spell.strip() if spell else None,
-        over_time=bool(match.group("hot")),
-        verb="heal",
-        modifiers=mods,
+        full=int(full) if full is not None else None,
+        spell=spell,
+        hot=bool(match.groupdict().get("hot")),
+        mods=mods,
     )
 
 
@@ -717,15 +996,28 @@ def _parse_zone(zone: str) -> tuple[str, dict]:
 
 
 def _progress(msg: str) -> ParsedEvent | None:
+    if _LOGIN_RE.match(msg):
+        return _event("login", source="You", text=msg)
     match = _XP_RE.match(msg)
     if match:
         pct = match.group("pct")
+        party = bool(match.group("party"))
+        raid = bool(match.group("raid"))
         return _event(
             "xp",
             source="You",
             xp_pct=float(pct) if pct else None,
-            party_xp=bool(match.group("party")) or "(with a bonus)" in msg and "party" in msg,
-            extra={"bonus": "(with a bonus)" in msg, "party": bool(match.group("party"))},
+            party_xp=party,
+            extra={"bonus": "(with a bonus)" in msg, "party": party, "raid": raid},
+        )
+    match = _AA_LEFT.match(msg)
+    if match:
+        return _event(
+            "level",
+            source="You",
+            ability_points=0,
+            ability_total=int(match.group("now")),
+            extra={"spend": True},
         )
     # party_xp above double-counts. Set it only from the party group.
     match = _LEVEL_RE.match(msg) or _WELCOME_RE.match(msg)
@@ -964,7 +1256,15 @@ def classify_message(message: str) -> ParsedEvent | None:
         event = _miss(msg, mods)
         if event:
             return event
-    if "heal" in msg.lower():
+    lowered = msg.lower()
+    if (
+        "heal" in lowered
+        or "mend" in lowered
+        or "lay hands" in lowered
+        or "lay on hands" in lowered
+        or "healing touch" in lowered
+        or "exceptional heal" in lowered
+    ):
         event = _heal(msg, mods)
         if event:
             return event
@@ -990,7 +1290,14 @@ def classify_message(message: str) -> ParsedEvent | None:
         event = _loot(msg)
         if event:
             return event
-    if msg.startswith("You gain ") or msg.startswith("You have gained") or msg.startswith("Welcome to level") or msg.startswith("You have entered "):
+    if (
+        msg.startswith("You gain ")
+        or msg.startswith("You have gained")
+        or msg.startswith("Welcome to level")
+        or msg.startswith("Welcome to EverQuest Legends")
+        or msg.startswith("You have entered ")
+        or msg.startswith("You have ") and "ability point" in msg
+    ):
         event = _progress(msg)
         if event:
             return _fix_xp_party(event, msg)

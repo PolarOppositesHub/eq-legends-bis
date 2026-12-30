@@ -418,24 +418,29 @@ class ParserService:
         path = Path(path).resolve()
         _check_log(path)
         tail = LogTail(path, poll_interval=0.25)
-        if backfill_seconds:
-            tail.offset = backfill_offset(path, backfill_seconds)
-            tail.partial = b""
-        elif from_end:
-            tail.start_at_end()
-        else:
-            tail.offset = 0
-        self._tail = tail
-        self._live_path = str(path)
-        self._stop.clear()
-        # Remember the start offset so a later shrink is treated as truncation.
         character, server = parse_log_name(path.name) or ("You", "")
         st = path.stat()
         with self.db.lock:
             row = self.db.upsert_file(str(path), character, server, st.st_size, st.st_mtime)
-            if tail.offset > int(row["last_offset"] or 0):
-                self.db.mark_offset(row["id"], tail.offset, st.st_size)
-                self.db.commit()
+            last_offset = int(row["last_offset"] or 0)
+            if st.st_size < last_offset:
+                self.db.bump_generation(int(row["id"]))
+                last_offset = 0
+                row = self.db.file_row(int(row["id"]))
+        # Live always catches up from the last stored byte. Jumping to EOF
+        # skipped experience and dings written while Live was off.
+        if backfill_seconds and last_offset <= 0:
+            tail.offset = backfill_offset(path, backfill_seconds)
+            tail.partial = b""
+        else:
+            tail.offset = last_offset
+            tail.partial = b""
+        self._live_path = str(path)
+        self._stop.clear()
+        batch = tail.poll()
+        if batch.truncated or batch.lines:
+            self._ingest_batch(path, batch)
+        self._tail = tail
         self._thread = threading.Thread(target=self._live_loop, name="eq-log-tail", daemon=True)
         self._thread.start()
         self._live_lines = 0
@@ -642,6 +647,8 @@ class ParserService:
             return False
         if event.kind == "consider":
             event.zone = seg.zone
+        if event.kind == "zone" and event.zone and not event.target:
+            event.target = event.zone
         inserted = self.db.insert_event(file_id, generation, offset, event)
         if not inserted:
             if event.kind == "zone":
@@ -1146,6 +1153,8 @@ class ParserService:
                 max_hit=src["max_hit"],
                 heals=src["heals"],
                 heals_full=src["heals_full"],
+                heal_hits=int(src["heal_hits"] or 0) if "heal_hits" in src.keys() else 0,
+                unknown_heals=int(src["unknown_heals"] or 0) if "unknown_heals" in src.keys() else 0,
                 melee=src["melee"],
                 spell_dmg=src["spell_dmg"],
                 dot=src["dot"],
@@ -1498,6 +1507,8 @@ class ParserService:
                             "sdps": row.get("sdps"),
                             "hps": row.get("hps"),
                             "heals": row.get("heals") or 0,
+                            "heal_hits": row.get("heal_hits") or 0,
+                            "unknown_heals": row.get("unknown_heals") or 0,
                         })
                 return {
                     "scope": "fight",
@@ -1518,9 +1529,13 @@ class ParserService:
                         "kind": src["source_kind"],
                         "damage": 0,
                         "heals": 0,
+                        "heal_hits": 0,
+                        "unknown_heals": 0,
                     })
                     bucket["damage"] += int(src["damage"] or 0)
                     bucket["heals"] += int(src["heals"] or 0)
+                    bucket["heal_hits"] += int(src["heal_hits"] or 0) if "heal_hits" in src.keys() else 0
+                    bucket["unknown_heals"] += int(src["unknown_heals"] or 0) if "unknown_heals" in src.keys() else 0
             rows = sorted(totals.values(), key=lambda row: (-row["damage"], row["source"] or ""))
             return {
                 "scope": "zone",
@@ -1658,17 +1673,62 @@ class ParserService:
             "favourites": favourites,
         }
 
+    def _leveling_scope(self, character: str) -> dict:
+        files = self.db.scoped_log_files(character)
+        server = files[0]["server"] if files else None
+        return {"files": files, "server": server}
+
+    def _checkpoint_key(self, character: str, server: str | None, trio: str | None) -> str:
+        return "xp_checkpoint:" + "|".join([
+            character.strip().casefold(),
+            str(server or "").casefold(),
+            str(trio or "unknown").casefold(),
+        ])
+
+    def _session_key(self, character: str, server: str | None, trio: str | None) -> str:
+        return "xp_session_reset:" + "|".join([
+            character.strip().casefold(),
+            str(server or "").casefold(),
+            str(trio or "unknown").casefold(),
+        ])
+
+    def _load_json_setting(self, key: str) -> dict | None:
+        raw = self.db.get_setting(key)
+        if not raw:
+            return None
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            return None
+        return data if isinstance(data, dict) else None
+
     def dashboard_leveling(self, character: str) -> dict:
         from ..spell_buffs import load_spell_buffs
         from .dashboards import leveling_summary, zone_level_requirement
 
         character = character.strip()
         with self.read_guard():
-            xp_rows = self.db.list_xp_events(character)
-            level_rows = self.db.list_level_events(character)
+            scope = self._leveling_scope(character)
+            server = scope["server"]
+            xp_rows = self.db.list_xp_events(character, server)
+            level_rows = self.db.list_level_events(character, server)
             current = self._current_locked(character) or {}
-            fights = self.db.list_fights(character=character, limit=1)
-        zone = fights[0]["zone"] if fights else None
+            zones = self.db.list_kind_events(character, ["zone"], server)
+            deaths = [
+                row for row in self.db.list_kind_events(character, ["death"], server)
+                if str(row.get("target") or "").casefold() in {"you", character.casefold()}
+            ]
+            logins = self.db.list_kind_events(character, ["login"], server)
+            kills = self.db.list_kind_events(character, ["slain"], server)
+            kills = [row for row in kills if str(row.get("source") or "") == "You"]
+            trio = current.get("classes")
+            checkpoint = self._load_json_setting(self._checkpoint_key(character, server, trio))
+            session_reset = self._load_json_setting(self._session_key(character, server, trio))
+        zone = zones[-1].get("target") if zones else None
+        if not zone:
+            with self.read_guard():
+                fights = self.db.list_fights(character=character, limit=1)
+            zone = fights[0]["zone"] if fights else None
         classes = current.get("classes")
         level = current.get("level")
         summary = leveling_summary(
@@ -1679,9 +1739,54 @@ class ParserService:
             spells=load_spell_buffs().get("buffs") or [],
             zone=zone,
             zone_level=zone_level_requirement(zone),
+            deaths=deaths,
+            logins=logins,
+            kills=kills,
+            checkpoint=checkpoint,
+            session_reset=session_reset,
         )
         summary["character"] = character
+        summary["server"] = server
+        summary["baseline_source"] = summary.get("baseline_source") or "Session"
         return summary
+
+    def set_xp_checkpoint(self, character: str, pct: float, *, trio: str | None = None, level: int | None = None) -> dict:
+        character = character.strip()
+        if pct < 0 or pct > 100:
+            raise ValueError("percent must be from 0 to 100")
+        with self.db.lock:
+            scope = self._leveling_scope(character)
+            server = scope["server"]
+            files = scope["files"]
+            current = self._current_locked(character) or {}
+            trio = trio or current.get("classes")
+            level = level if level is not None else current.get("level")
+            file_row = files[0] if files else None
+            payload = {
+                "pct": float(pct),
+                "trio": trio,
+                "level": level,
+                "server": server,
+                "file_id": int(file_row["id"]) if file_row else 0,
+                "generation": int(file_row["generation"]) if file_row else 0,
+                "offset": int(file_row["last_offset"]) if file_row else 0,
+                "ts": self._stamp(),
+            }
+            self.db.set_setting(self._checkpoint_key(character, server, trio), json.dumps(payload))
+            self.db.commit()
+        return self.dashboard_leveling(character)
+
+    def reset_xp_session(self, character: str) -> dict:
+        character = character.strip()
+        with self.db.lock:
+            scope = self._leveling_scope(character)
+            server = scope["server"]
+            current = self._current_locked(character) or {}
+            trio = current.get("classes")
+            payload = {"ts": self._stamp()}
+            self.db.set_setting(self._session_key(character, server, trio), json.dumps(payload))
+            self.db.commit()
+        return self.dashboard_leveling(character)
 
     def dashboard_raids(self, character: str, now: datetime | None = None) -> dict:
         from datetime import timezone
@@ -1816,11 +1921,12 @@ class ParserService:
                     "consider": latest,
                     "note": None if latest else "No consider line yet. Consider a mob in game.",
                 }
-            xp_rows = self.db.list_xp_events(character)
-        from .dashboards import leveling_summary
-
-        summary = leveling_summary(xp_rows, [])
+        summary = self.dashboard_leveling(character)
+        xp_rows = []
         latest = None
+        with self.read_guard():
+            scope = self._leveling_scope(character)
+            xp_rows = self.db.list_xp_events(character, scope["server"])
         for row in reversed(xp_rows):
             latest = row
             break
@@ -1829,11 +1935,19 @@ class ParserService:
             "character": character,
             "latest": latest,
             "levels_per_hour": summary.get("levels_per_hour"),
+            "pct_per_hour": summary.get("pct_per_hour"),
+            "rolling_pct_per_hour": summary.get("rolling_pct_per_hour"),
             "progress_pct": summary.get("progress_pct"),
             "bar_known": summary.get("bar_known"),
             "hours_to_level": summary.get("hours_to_level"),
             "honesty": summary.get("honesty"),
             "xp_lines_without_percent": summary.get("xp_lines_without_percent"),
+            "level": summary.get("level"),
+            "trio": summary.get("trio"),
+            "baseline_source": summary.get("baseline_source"),
+            "bar_note": summary.get("bar_note"),
+            "needs_recalibration": summary.get("needs_recalibration"),
+            "kills_to_level": summary.get("kills_to_level"),
         }
 
     def _companion_key(self, character: str) -> str:

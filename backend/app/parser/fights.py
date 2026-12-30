@@ -49,6 +49,8 @@ class SourceAgg:
     max_hit: int = 0
     heals: int = 0
     heals_full: int = 0
+    heal_hits: int = 0
+    unknown_heals: int = 0
     melee: int = 0
     spell_dmg: int = 0
     dot: int = 0
@@ -94,6 +96,8 @@ class SourceAgg:
             "max_hit": self.max_hit,
             "heals": self.heals,
             "heals_full": self.heals_full,
+            "heal_hits": self.heal_hits,
+            "unknown_heals": self.unknown_heals,
             "overheal": max(0, self.heals_full - self.heals) if self.heals_full else 0,
             "melee": self.melee,
             "spell": self.spell_dmg,
@@ -231,6 +235,7 @@ class Segmenter:
         self.instance: dict | None = None
         self.pending_charm_until: datetime | None = None
         self._charm_spell_at: datetime | None = None
+        self._pending_unknown_heal: dict[str, dict] = {}
         self.on_roster = on_roster
         self.on_close = on_close
 
@@ -536,12 +541,29 @@ class Segmenter:
         source, source_kind, owner, target, _target_kind = self._sides(event)
         if not source or source_kind not in {"self", "group", "pet", "other"}:
             return
+        extra = event.extra or {}
+        spell = event.spell.strip() if event.spell else "(unknown spell)"
+        unknown = event.amount is None or bool(extra.get("amount_unknown"))
+        trigger = bool(extra.get("trigger"))
+        pending = self._pending_unknown_heal.get(spell)
+        if (
+            pending
+            and not unknown
+            and pending.get("source") == source
+            and event.ts is not None
+            and pending.get("ts") is not None
+            and abs((event.ts - pending["ts"]).total_seconds()) <= 3
+        ):
+            self._undo_unknown_heal(pending)
+            self._pending_unknown_heal.pop(spell, None)
         row = self.fight.agg(source, source_kind, owner)
-        actual = int(event.amount or 0)
-        full = int(event.amount_full) if event.amount_full is not None else actual
+        actual = 0 if unknown else int(event.amount or 0)
+        full = 0 if unknown else (int(event.amount_full) if event.amount_full is not None else actual)
         row.heals += actual
         row.heals_full += full
-        spell = event.spell.strip() if event.spell else "(unknown spell)"
+        row.heal_hits += 1
+        if unknown:
+            row.unknown_heals += 1
         self.fight.breakdown.add_heal(
             source,
             target or source,
@@ -550,8 +572,34 @@ class Segmenter:
             actual,
             full,
             _crit(event),
+            amount_unknown=unknown,
         )
+        if unknown:
+            self._pending_unknown_heal[spell] = {
+                "source": source,
+                "target": target or source,
+                "spell": spell,
+                "over_time": bool(event.over_time),
+                "ts": event.ts,
+                "crit": _crit(event),
+            }
         self.fight.touch(event.ts, offset)
+
+    def _undo_unknown_heal(self, pending: dict) -> None:
+        if self.fight is None:
+            return
+        source = pending.get("source")
+        row = self.fight.sources.get(source) if source else None
+        if row is not None:
+            row.heal_hits = max(0, row.heal_hits - 1)
+            row.unknown_heals = max(0, row.unknown_heals - 1)
+        self.fight.breakdown.remove_heal(
+            source,
+            pending.get("target") or source,
+            pending.get("spell") or "(unknown spell)",
+            bool(pending.get("over_time")),
+            amount_unknown=True,
+        )
 
     def _death(self, event: ParsedEvent, offset: int | None) -> FightState | None:
         if self.fight is None or not self.fight.open:
@@ -664,6 +712,8 @@ def merge_pet_rows(rows: list[dict]) -> list[dict]:
                     "max_hit": 0,
                     "heals": 0,
                     "heals_full": 0,
+                    "heal_hits": 0,
+                    "unknown_heals": 0,
                     "overheal": 0,
                     "melee": 0,
                     "spell": 0,
@@ -677,7 +727,7 @@ def merge_pet_rows(rows: list[dict]) -> list[dict]:
                     "crit_pct": 0.0,
                 }
                 by_name[owner] = host
-            for key in ("damage", "damage_taken", "hits", "misses", "crits", "heals", "heals_full", "overheal", "melee", "spell", "dot", "ds"):
+            for key in ("damage", "damage_taken", "hits", "misses", "crits", "heals", "heals_full", "heal_hits", "unknown_heals", "overheal", "melee", "spell", "dot", "ds"):
                 host[key] = int(host.get(key) or 0) + int(row.get(key) or 0)
             host["max_hit"] = max(int(host.get("max_hit") or 0), int(row.get("max_hit") or 0))
             host["first_ts"] = _earlier(host.get("first_ts"), row.get("first_ts"))

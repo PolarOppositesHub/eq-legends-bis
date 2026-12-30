@@ -228,7 +228,10 @@ class LineShapeTests(unittest.TestCase):
         self.assertEqual(ev.kind, "flavour")
 
         ev = classify_message("You mend your wounds and heal some damage.")
-        self.assertEqual(ev.kind, "flavour")
+        self.assertEqual(ev.kind, "heal")
+        self.assertEqual(ev.spell, "Mend")
+        self.assertIsNone(ev.amount)
+        self.assertTrue(ev.extra.get("amount_unknown"))
 
     def test_deaths_casts_and_resists(self):
         ev = classify_message("You have slain Soldier of V`Zher!")

@@ -283,9 +283,9 @@ export function HealingPanel({ healing, names, duration, onOpenSpell }) {
                   </button>
                 </td>
                 <td>{row.over_time ? 'Over time' : 'Direct'}</td>
-                <td>{formatDamage(row.actual)}</td>
-                <td>{formatDamage(row.full)}</td>
-                <td>{formatDamage(row.overheal)}</td>
+                <td>{row.amount_unknown ? 'unknown' : formatDamage(row.actual)}</td>
+                <td>{row.amount_unknown ? 'unknown' : formatDamage(row.full)}</td>
+                <td>{row.amount_unknown ? 'unknown' : formatDamage(row.overheal)}</td>
                 <td>{formatDamage(row.hits)}</td>
                 <td>{formatDamage(row.crits)}</td>
               </tr>

@@ -26,7 +26,7 @@ from .models import ParsedEvent
 
 # 1 is a 1.1.0 database: fights exist, fight breakdowns do not. Bump this when
 # derived aggregates change so the next launch rebuilds them from the logs.
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 SCHEMA_VERSION_KEY = "schema_version"
 # 0 keeps every closed fight. A positive value is a maximum age in days.
 RETENTION_DAYS_KEY = "fight_retention_days"
@@ -112,6 +112,8 @@ CREATE TABLE IF NOT EXISTS fight_sources (
     max_hit INTEGER NOT NULL DEFAULT 0,
     heals INTEGER NOT NULL DEFAULT 0,
     heals_full INTEGER NOT NULL DEFAULT 0,
+    heal_hits INTEGER NOT NULL DEFAULT 0,
+    unknown_heals INTEGER NOT NULL DEFAULT 0,
     melee INTEGER NOT NULL DEFAULT 0,
     spell_dmg INTEGER NOT NULL DEFAULT 0,
     dot INTEGER NOT NULL DEFAULT 0,
@@ -328,6 +330,11 @@ class ParserDB:
             self.conn.execute("ALTER TABLE level_events ADD COLUMN classes TEXT")
         if "evidence" not in cols:
             self.conn.execute("ALTER TABLE level_events ADD COLUMN evidence TEXT")
+        source_cols = {row[1] for row in self.conn.execute("PRAGMA table_info(fight_sources)")}
+        if "heal_hits" not in source_cols:
+            self.conn.execute("ALTER TABLE fight_sources ADD COLUMN heal_hits INTEGER NOT NULL DEFAULT 0")
+        if "unknown_heals" not in source_cols:
+            self.conn.execute("ALTER TABLE fight_sources ADD COLUMN unknown_heals INTEGER NOT NULL DEFAULT 0")
         self.conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_fights_retention ON fights(open, end_ts, start_ts)"
         )
@@ -727,12 +734,13 @@ class ParserDB:
                 """
                 INSERT INTO fight_sources(
                     fight_id, source, source_kind, owner, damage, damage_taken, hits, misses,
-                    crits, max_hit, heals, heals_full, melee, spell_dmg, dot, ds, first_ts, last_ts
-                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    crits, max_hit, heals, heals_full, heal_hits, unknown_heals, melee, spell_dmg, dot, ds, first_ts, last_ts
+                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     fight_id, agg.source, agg.source_kind, agg.owner, agg.damage, agg.damage_taken,
                     agg.hits, agg.misses, agg.crits, agg.max_hit, agg.heals, agg.heals_full,
+                    agg.heal_hits, agg.unknown_heals,
                     agg.melee, agg.spell_dmg, agg.dot, agg.ds, _iso(agg.first_ts), _iso(agg.last_ts),
                 ),
             )
@@ -783,6 +791,8 @@ class ParserDB:
                 max_hit=src["max_hit"],
                 heals=src["heals"],
                 heals_full=src["heals_full"],
+                heal_hits=int(src["heal_hits"] or 0) if "heal_hits" in src.keys() else 0,
+                unknown_heals=int(src["unknown_heals"] or 0) if "unknown_heals" in src.keys() else 0,
                 melee=src["melee"],
                 spell_dmg=src["spell_dmg"],
                 dot=src["dot"],
@@ -1155,18 +1165,60 @@ class ParserDB:
             row = self.conn.execute(f"SELECT COUNT(*) AS n FROM {table} WHERE file_id=?", (file_id,)).fetchone()
         return int(row["n"])
 
-    def list_level_events(self, character: str | None = None) -> list[dict]:
-        """Level observations in log order. ``classes`` is set only from /who evidence."""
-        sql = """
-            SELECT ts, character, level, classes, evidence, ability_points, ability_total, offset
-            FROM level_events
+    def scoped_log_files(self, character: str, server: str | None = None) -> list[dict]:
+        """Current-generation files for one character, optionally one server.
+
+        Duplicate copies of the same character+server log keep the newest file
+        so experience is not counted twice. Older generations after truncation
+        stay out of the result.
         """
-        args: list = []
+        sql = "SELECT id, path, character, server, generation, last_offset, mtime FROM log_files WHERE character=? COLLATE NOCASE"
+        args: list = [character]
+        if server:
+            sql += " AND server=? COLLATE NOCASE"
+            args.append(server)
+        rows = [dict(row) for row in self.conn.execute(sql, args)]
+        best: dict[tuple[str, str], dict] = {}
+        for row in rows:
+            key = (str(row.get("character") or "").casefold(), str(row.get("server") or "").casefold())
+            current = best.get(key)
+            if current is None or float(row.get("mtime") or 0) >= float(current.get("mtime") or 0):
+                best[key] = row
+        if server:
+            return list(best.values())
+        if not best:
+            return []
+        newest = max(best.values(), key=lambda row: float(row.get("mtime") or 0))
+        server_key = str(newest.get("server") or "").casefold()
+        return [row for row in best.values() if str(row.get("server") or "").casefold() == server_key]
+
+    def list_level_events(self, character: str | None = None, server: str | None = None) -> list[dict]:
+        """Level observations in log order. ``classes`` is set only from /who evidence."""
         if character:
-            sql += " WHERE character=?"
-            args.append(character)
-        sql += " ORDER BY COALESCE(ts, ''), offset"
-        return [dict(row) for row in self.conn.execute(sql, args)]
+            files = self.scoped_log_files(character, server)
+            if not files:
+                return []
+            clauses = []
+            args: list = []
+            for row in files:
+                clauses.append("(file_id=? AND generation=?)")
+                args.extend([int(row["id"]), int(row["generation"])])
+            sql = f"""
+                SELECT ts, character, level, classes, evidence, ability_points, ability_total,
+                       offset, file_id, generation
+                FROM level_events
+                WHERE character=? COLLATE NOCASE AND ({" OR ".join(clauses)})
+                ORDER BY file_id, generation, offset
+            """
+            args = [character, *args]
+            return [dict(row) for row in self.conn.execute(sql, args)]
+        sql = """
+            SELECT ts, character, level, classes, evidence, ability_points, ability_total, offset,
+                   file_id, generation
+            FROM level_events
+            ORDER BY COALESCE(ts, ''), offset
+        """
+        return [dict(row) for row in self.conn.execute(sql)]
 
     def list_fights(self, character: str | None = None, limit: int = 200, offset: int = 0) -> list[dict]:
         sql = "SELECT * FROM fights"
@@ -1347,13 +1399,27 @@ class ParserDB:
             })
         return events
 
-    def list_xp_events(self, character: str | None = None) -> list[dict]:
-        sql = "SELECT ts, character, pct, party, bonus, offset FROM xp_events"
-        args: list = []
+    def list_xp_events(self, character: str | None = None, server: str | None = None) -> list[dict]:
         if character:
-            sql += " WHERE character=? COLLATE NOCASE"
-            args.append(character)
-        sql += " ORDER BY COALESCE(ts, ''), offset"
+            files = self.scoped_log_files(character, server)
+            if not files:
+                return []
+            clauses = []
+            args: list = [character]
+            for row in files:
+                clauses.append("(file_id=? AND generation=?)")
+                args.extend([int(row["id"]), int(row["generation"])])
+            sql = f"""
+                SELECT ts, character, pct, party, bonus, offset, file_id, generation
+                FROM xp_events
+                WHERE character=? COLLATE NOCASE AND ({" OR ".join(clauses)})
+                ORDER BY file_id, generation, offset
+            """
+            rows = self.conn.execute(sql, args)
+        else:
+            rows = self.conn.execute(
+                "SELECT ts, character, pct, party, bonus, offset, file_id, generation FROM xp_events ORDER BY COALESCE(ts, ''), offset"
+            )
         return [
             {
                 "ts": row["ts"],
@@ -1362,9 +1428,54 @@ class ParserDB:
                 "party": bool(row["party"]),
                 "bonus": bool(row["bonus"]),
                 "offset": row["offset"],
+                "file_id": row["file_id"],
+                "generation": row["generation"],
             }
-            for row in self.conn.execute(sql, args)
+            for row in rows
         ]
+
+    def list_kind_events(
+        self,
+        character: str,
+        kinds: list[str],
+        server: str | None = None,
+    ) -> list[dict]:
+        files = self.scoped_log_files(character, server)
+        if not files or not kinds:
+            return []
+        file_clauses = []
+        args: list = []
+        for row in files:
+            file_clauses.append("(e.file_id=? AND e.generation=?)")
+            args.extend([int(row["id"]), int(row["generation"])])
+        kind_marks = ",".join("?" for _ in kinds)
+        args.extend(kinds)
+        sql = f"""
+            SELECT e.ts, e.kind, e.source, e.target, e.spell, e.offset, e.file_id, e.generation, e.extra
+            FROM events e
+            WHERE ({" OR ".join(file_clauses)}) AND e.kind IN ({kind_marks})
+            ORDER BY e.file_id, e.generation, e.offset
+        """
+        out = []
+        for row in self.conn.execute(sql, args):
+            extra = {}
+            if row["extra"]:
+                try:
+                    extra = json.loads(row["extra"])
+                except json.JSONDecodeError:
+                    extra = {}
+            out.append({
+                "ts": row["ts"],
+                "kind": row["kind"],
+                "source": row["source"],
+                "target": row["target"],
+                "spell": row["spell"],
+                "offset": row["offset"],
+                "file_id": row["file_id"],
+                "generation": row["generation"],
+                "extra": extra if isinstance(extra, dict) else {},
+            })
+        return out
 
     def list_consider(self, character: str | None = None, limit: int = 200) -> list[dict]:
         sql = "SELECT ts, character, mob, regard, con_text, mob_level, zone, offset FROM consider_events"

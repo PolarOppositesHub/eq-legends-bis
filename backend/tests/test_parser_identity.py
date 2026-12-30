@@ -71,7 +71,7 @@ class ResolveCurrentTests(unittest.TestCase):
         current = resolved["current"]
         self.assertEqual(current["source"], "manual")
         self.assertEqual(current["classes"], "WAR/BER/ROG")
-        self.assertEqual(current["level"], 20)
+        self.assertEqual(current["level"], 37)
 
 
 class ParserIdentityServiceTests(unittest.TestCase):

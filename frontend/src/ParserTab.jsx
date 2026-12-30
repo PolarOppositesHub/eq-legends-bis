@@ -1502,7 +1502,7 @@ export default function ParserTab({
     if (live) {
       const next = logs.find((log) => log.path === path)
       if (next) {
-        postParserLive({ path: next.path, on: true, from_end: true }).catch((err) => {
+        postParserLive({ path: next.path, on: true, from_end: false }).catch((err) => {
           setLive(false)
           setNotice(String(err?.message || err))
         })
@@ -1519,7 +1519,7 @@ export default function ParserTab({
         await postParserLive({ on: false })
         setLive(false)
       } else {
-        await postParserLive({ path: selected.path, on: true, from_end: true })
+        await postParserLive({ path: selected.path, on: true, from_end: false })
         setLive(true)
         setFollowLive(true)
       }

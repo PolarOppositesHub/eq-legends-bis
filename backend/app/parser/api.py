@@ -472,6 +472,30 @@ def get_dashboard_leveling(character: str = "") -> dict[str, Any]:
     return get_service().dashboard_leveling(character)
 
 
+class XpCheckpointBody(BaseModel):
+    character: str
+    pct: float
+    trio: str | None = None
+    level: int | None = None
+
+
+class XpSessionBody(BaseModel):
+    character: str
+
+
+@router.post("/dashboards/leveling/checkpoint")
+def post_dashboard_checkpoint(body: XpCheckpointBody) -> dict[str, Any]:
+    try:
+        return get_service().set_xp_checkpoint(body.character, body.pct, trio=body.trio, level=body.level)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@router.post("/dashboards/leveling/reset-session")
+def post_dashboard_reset_session(body: XpSessionBody) -> dict[str, Any]:
+    return get_service().reset_xp_session(body.character)
+
+
 @router.get("/dashboards/raids")
 def get_dashboard_raids(character: str = "") -> dict[str, Any]:
     return get_service().dashboard_raids(character)

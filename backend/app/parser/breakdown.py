@@ -119,6 +119,7 @@ class HealSpell:
     full: int = 0
     hits: int = 0
     crits: int = 0
+    unknown_hits: int = 0
 
     @property
     def overheal(self) -> int:
@@ -135,6 +136,8 @@ class HealSpell:
             "overheal": self.overheal,
             "hits": self.hits,
             "crits": self.crits,
+            "unknown_hits": self.unknown_hits,
+            "amount_unknown": self.unknown_hits > 0 and self.actual == 0,
         }
 
 
@@ -249,6 +252,7 @@ class Breakdown:
         actual: int,
         full: int,
         crit: bool,
+        amount_unknown: bool = False,
     ) -> None:
         row = self.heals.setdefault(
             (source, target, spell, over_time),
@@ -257,8 +261,31 @@ class Breakdown:
         row.actual += actual
         row.full += full
         row.hits += 1
+        if amount_unknown:
+            row.unknown_hits += 1
         if crit:
             row.crits += 1
+
+    def remove_heal(
+        self,
+        source: str | None,
+        target: str | None,
+        spell: str,
+        over_time: bool,
+        *,
+        amount_unknown: bool = False,
+    ) -> None:
+        if not source or not target:
+            return
+        key = (source, target, spell, over_time)
+        row = self.heals.get(key)
+        if row is None:
+            return
+        row.hits = max(0, row.hits - 1)
+        if amount_unknown:
+            row.unknown_hits = max(0, row.unknown_hits - 1)
+        if row.hits <= 0:
+            self.heals.pop(key, None)
 
     def add_resist(self, source: str | None, target: str | None, spell: str) -> None:
         key = (source, target, spell)
@@ -503,6 +530,7 @@ class Breakdown:
                 full=int(row.get("full") or 0),
                 hits=int(row.get("hits") or 0),
                 crits=int(row.get("crits") or 0),
+                unknown_hits=int(row.get("unknown_hits") or 0),
             )
             parsed.heals[(heal.source, heal.target, heal.spell, heal.over_time)] = heal
         for row in data.get("incoming") or []:
