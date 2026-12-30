@@ -3,6 +3,8 @@ import { openParserStream } from './parserApi.js'
 import {
   getDashboardConsidered,
   getDashboardLeveling,
+  postDashboardCheckpoint,
+  postDashboardResetSession,
   getDashboardLoot,
   getDashboardMob,
   getDashboardOverlay,
@@ -24,6 +26,7 @@ import {
   dropRateLabel,
   formatHours,
   formatLevelsPerHour,
+  formatPctPerHour,
   homeDpsText,
   homeFightStatus,
   homeLoadout,
@@ -43,8 +46,11 @@ function useDashboard(loader, character, wishes, deps) {
   wishesRef.current = wishes
   characterRef.current = character
 
+  const requestId = useRef(0)
+
   const reload = useCallback(async () => {
     const name = (characterRef.current || '').trim()
+    const ticket = ++requestId.current
     if (!name) {
       setBody(null)
       setError('')
@@ -55,21 +61,24 @@ function useDashboard(loader, character, wishes, deps) {
       const wishList = wishesRef.current
       if (Array.isArray(wishList)) await postDashboardWishes(name, wishList)
       const next = await loaderRef.current(name)
+      if (ticket !== requestId.current || (characterRef.current || '').trim() !== name) return
       setBody(next)
       setError('')
     } catch (err) {
+      if (ticket !== requestId.current) return
       setError(String(err.message || err))
     } finally {
-      setLoading(false)
+      if (ticket === requestId.current) setLoading(false)
     }
   }, [])
 
   useEffect(() => {
     let cancelled = false
     const name = (character || '').trim()
+    const ticket = ++requestId.current
+    setBody(null)
+    setError('')
     if (!name) {
-      setBody(null)
-      setError('')
       return undefined
     }
     setLoading(true)
@@ -77,14 +86,14 @@ function useDashboard(loader, character, wishes, deps) {
       try {
         if (Array.isArray(wishes)) await postDashboardWishes(name, wishes)
         const next = await loader(name)
-        if (!cancelled) {
+        if (!cancelled && ticket === requestId.current) {
           setBody(next)
           setError('')
         }
       } catch (err) {
-        if (!cancelled) setError(String(err.message || err))
+        if (!cancelled && ticket === requestId.current) setError(String(err.message || err))
       } finally {
-        if (!cancelled) setLoading(false)
+        if (!cancelled && ticket === requestId.current) setLoading(false)
       }
     }
     run()
@@ -217,8 +226,9 @@ export function HomeOverview({ character, body, loading, error, onOpenTab }) {
             </section>
             <section className="dashboard-card" data-testid="card-leveling">
               <h3>Leveling</h3>
-              <p className="home-card-value">{formatLevelsPerHour(body?.leveling?.levels_per_hour)}</p>
+              <p className="home-card-value">{formatPctPerHour(body?.leveling?.pct_per_hour) !== 'unknown' ? formatPctPerHour(body?.leveling?.pct_per_hour) : formatLevelsPerHour(body?.leveling?.levels_per_hour)}</p>
               <p className="muted">Time to level {formatHours(body?.leveling?.hours_to_level)}</p>
+              <p className="muted">{body?.leveling?.progress_pct == null ? 'Progress unknown' : `Bar ${Number(body.leveling.progress_pct).toFixed(1)}%`}</p>
             </section>
           </div>
           <h3 className="home-group">Recent</h3>
@@ -403,25 +413,67 @@ export function LevelingPanel({ character, payload }) {
   const body = payload || remote.body
   const error = payload ? '' : remote.error
   const loading = payload ? false : remote.loading
+  const [checkpointPct, setCheckpointPct] = useState('')
   if (!payload && !(character || '').trim()) {
     return <div className="panel"><h2>Leveling & AA</h2><EmptyCharacter /></div>
   }
   const band = body?.zone_band || {}
+  const pace = body?.pct_per_hour != null ? formatPctPerHour(body.pct_per_hour) : formatLevelsPerHour(body?.levels_per_hour)
+  const barText = body?.bar_note
+    || (body?.progress_unknown ? 'Progress unknown' : (body?.bar_known ? `Bar ${body.progress_pct == null ? 'unknown' : `${Number(body.progress_pct).toFixed(1)}%`}` : (body?.progress_pct == null ? 'Progress unknown' : `at least ${Number(body.progress_pct).toFixed(1)}%`)))
+  const saveCheckpoint = async () => {
+    const pct = Number(checkpointPct)
+    if (!Number.isFinite(pct)) return
+    await postDashboardCheckpoint({ character, pct, trio: body?.trio, level: body?.level })
+    if (remote.reload) remote.reload()
+  }
+  const resetSession = async () => {
+    await postDashboardResetSession(character)
+    if (remote.reload) remote.reload()
+  }
   return (
     <div className="panel dashboard-panel" data-testid="leveling-panel">
       <h2>Leveling & AA</h2>
       <p className="note" data-testid="leveling-caveat">{body?.caveat || MULTI_CLASS_CAVEAT}</p>
       <p className="muted">{body?.honesty || XP_HONESTY}</p>
+      <p data-testid="leveling-identity">
+        Level {body?.level ?? 'unknown'}
+        {' · '}
+        {body?.trio || (body?.classes || []).join('/') || 'trio unknown'}
+        {' · '}
+        {body?.baseline_source || 'Session'}
+      </p>
       {loading ? <p className="muted">Loading experience…</p> : null}
       {error ? <p className="error">{error}</p> : null}
       <div className="dashboard-grid">
         <section className="dashboard-card">
           <h3>Pace</h3>
-          <p data-testid="xp-pace">{formatLevelsPerHour(body?.levels_per_hour)}</p>
+          <p data-testid="xp-pace">{pace}</p>
+          <p className="muted" data-testid="xp-rolling">Last 30 min {formatPctPerHour(body?.rolling_pct_per_hour)}</p>
+          <p className="muted" data-testid="xp-all-time">All time {formatPctPerHour(body?.all_time_pct_per_hour)}</p>
           <p className="muted" data-testid="time-to-level">Time to level {formatHours(body?.hours_to_level)}</p>
-          <p className="muted">
-            {body?.bar_known ? `Bar ${body.progress_pct == null ? 'unknown' : `${Number(body.progress_pct).toFixed(1)}%`}` : 'Bar unknown. A percent-less experience line is in this level.'}
+          <p className="muted" data-testid="xp-bar">{barText}</p>
+          <p className="muted" data-testid="kills-to-level">
+            Kills to level {body?.kills_to_level == null ? 'unknown' : Number(body.kills_to_level).toFixed(1)}
+            {body?.kill_stats ? ` · solo ${body.kill_stats.solo_kills || 0} · party ${body.kill_stats.party_kills || 0}` : ''}
           </p>
+          {body?.needs_recalibration ? <p className="note" data-testid="needs-recalibration">{body.bar_note || 'Needs recalibration'}</p> : null}
+          <div className="leveling-actions">
+            <label>
+              Set current %
+              <input
+                data-testid="set-current-pct"
+                type="number"
+                min="0"
+                max="100"
+                step="0.1"
+                value={checkpointPct}
+                onChange={(event) => setCheckpointPct(event.target.value)}
+              />
+            </label>
+            <button type="button" data-testid="save-checkpoint" onClick={saveCheckpoint}>Save checkpoint</button>
+            <button type="button" data-testid="reset-session" onClick={resetSession}>Reset session</button>
+          </div>
           {body?.xp_lines_without_percent ? (
             <p className="muted">{body.xp_lines_without_percent} experience line(s) had no percent and were not counted as 0.</p>
           ) : null}
@@ -595,8 +647,9 @@ export function DashboardToasts() {
 export function overlayCardText(payload) {
   if (!payload) return 'Loading…'
   if (payload.kind === 'con') return conLine(payload.consider)
-  const pct = payload.latest && payload.latest.pct != null ? `${payload.latest.pct}%` : 'no percent'
-  return `${formatLevelsPerHour(payload.levels_per_hour)} · last ${pct}`
+  const pct = payload.progress_pct != null ? `${Number(payload.progress_pct).toFixed(1)}%` : (payload.latest && payload.latest.pct != null ? `${payload.latest.pct}%` : 'no percent')
+  const pace = payload.pct_per_hour != null ? formatPctPerHour(payload.pct_per_hour) : formatLevelsPerHour(payload.levels_per_hour)
+  return `${pace} · ${pct}`
 }
 
 export { getDashboardOverlay }

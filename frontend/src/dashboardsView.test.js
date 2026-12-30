@@ -75,15 +75,19 @@ test('the home screen groups the overview and leaves missing numbers unknown', (
 })
 
 test('leveling shows the multi-class caveat and levels of progress', () => {
-  assert.match(formatLevelsPerHour(0.3), /levels of progress/)
+  assert.match(formatLevelsPerHour(0.3), /30\.0%\/hr/)
   assert.equal(formatLevelsPerHour(null), 'unknown')
   const html = renderToStaticMarkup(React.createElement(LevelingPanel, {
     payload: {
       caveat: MULTI_CLASS_CAVEAT,
       levels_per_hour: 0.3,
+      pct_per_hour: 30,
       hours_to_level: 0.7 / 0.3,
       progress_pct: 30,
       bar_known: true,
+      level: 20,
+      trio: 'WIZ/ENC/MAG',
+      baseline_source: 'Since ding',
       aa_per_hour: 2,
       aa_total: 11,
       history: [
@@ -96,7 +100,10 @@ test('leveling shows the multi-class caveat and levels of progress', () => {
   }))
   assert.match(html, /data-testid="leveling-caveat"/)
   assert.match(html, /50 then 10/)
-  assert.match(html, /0\.30 levels of progress/)
+  assert.match(html, /30\.0%\/hr/)
+  assert.match(html, /Set current %/)
+  assert.match(html, /Reset session/)
+  assert.match(html, /Since ding/)
   assert.match(html, /Resolution/)
   assert.match(html, /unknown/)
 })

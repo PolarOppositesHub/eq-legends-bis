@@ -197,8 +197,8 @@ class NotableTests(unittest.TestCase):
 class LevelingTests(unittest.TestCase):
     def test_pace_matches_a_hand_calculation(self):
         t0 = datetime(2026, 10, 1, 12, 0, 0)
-        t1 = datetime(2026, 10, 1, 12, 30, 0)
-        t2 = datetime(2026, 10, 1, 13, 0, 0)
+        t1 = datetime(2026, 10, 1, 12, 5, 0)
+        t2 = datetime(2026, 10, 1, 12, 10, 0)
         levels = [
             {"ts": datetime(2026, 10, 1, 11, 0, 0), "level": 20, "evidence": "level_line", "offset": 1},
             {"ts": t0, "ability_points": 1, "ability_total": 10, "evidence": "ability", "offset": 2},
@@ -221,13 +221,14 @@ class LevelingTests(unittest.TestCase):
             zone="Not A Real Zone",
             zone_level=None,
         )
-        # 30% across one hour is 0.30 levels of progress per hour.
-        # 70% of the bar remains, so time to level is 0.70 / 0.30 hours.
-        self.assertAlmostEqual(known["levels_per_hour"], 0.30)
+        # First gain starts the clock and is left out of the numerator.
+        # 20% across 10 minutes is 120%/hr. 70% of the bar remains after 30% progress.
+        self.assertAlmostEqual(known["pct_per_hour"], 120.0)
+        self.assertAlmostEqual(known["levels_per_hour"], 1.20)
         self.assertEqual(known["progress_pct"], 30)
         self.assertTrue(known["bar_known"])
-        self.assertAlmostEqual(known["hours_to_level"], 0.70 / 0.30)
-        self.assertAlmostEqual(known["aa_per_hour"], 2.0)
+        self.assertAlmostEqual(known["hours_to_level"], 70.0 / 120.0)
+        self.assertAlmostEqual(known["aa_per_hour"], 6.0)
         self.assertEqual(known["aa_total"], 11)
         self.assertEqual(known["new_at_level"], [])
         self.assertEqual(known["zone_band"]["status"], "unknown")
@@ -241,10 +242,10 @@ class LevelingTests(unittest.TestCase):
             levels,
         )
         self.assertFalse(partial["bar_known"])
-        self.assertIsNone(partial["progress_pct"])
-        self.assertIsNone(partial["hours_to_level"])
+        self.assertEqual(partial["progress_pct"], 20)
+        self.assertIn("gains without %", partial["bar_note"])
         self.assertEqual(partial["xp_lines_without_percent"], 1)
-        self.assertAlmostEqual(partial["levels_per_hour"], 0.20)
+        self.assertAlmostEqual(partial["pct_per_hour"], 60.0)
 
     def test_a_level_drop_is_a_second_loadout(self):
         summary = leveling_summary(

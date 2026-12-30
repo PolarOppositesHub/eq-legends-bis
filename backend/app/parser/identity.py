@@ -2,7 +2,9 @@
 
 Newest timestamp wins. At the same timestamp, manual override beats an
 own-character /who, which beats ``You have gained a level! Welcome to level N!``.
-A level line does not name a class. There is no class-change log line.
+A manual override is a checkpoint: a later real ding still advances the level
+and keeps the override classes. A level line does not name a class. There is
+no class-change log line.
 """
 
 from __future__ import annotations
@@ -83,9 +85,7 @@ def resolve_current(
                 replaced=replaced,
             )
             continue
-        # Level line. A manual override that is still current ignores it.
-        if current and current["source"] == "manual" and row["ts"] >= (current["ts"] or ""):
-            continue
+        # A later real ding advances a manual checkpoint. Classes stay until /who.
         if current is None:
             current = _snap(row, note=None, replaced=False)
             continue
@@ -94,10 +94,11 @@ def resolve_current(
             park()
             current = _snap(row, note=SWAP_NOTE, replaced=False)
             continue
+        kept_manual = current.get("source") == "manual"
         current = {
             "classes": current.get("classes"),
             "level": row["level"],
-            "source": "level",
+            "source": "manual" if kept_manual else "level",
             "ts": row["ts"],
             "note": current.get("note") if current.get("note") == REPLACED_NOTE else None,
             "replaced_manual": bool(current.get("replaced_manual")),

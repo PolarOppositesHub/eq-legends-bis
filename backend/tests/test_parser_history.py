@@ -299,7 +299,7 @@ class FightHistoryTests(unittest.TestCase):
         self.assertFalse(upgraded.config()["upgrading"])
         self.assertIsNone(upgraded.config()["upgrade_error"])
         self.assertEqual(upgraded.db.stored_schema_version(), SCHEMA_VERSION)
-        self.assertEqual(SCHEMA_VERSION, 2)
+        self.assertEqual(SCHEMA_VERSION, 3)
         self.assertEqual(upgraded.db.get_setting(RETENTION_DAYS_KEY), "30")
         self.assertEqual(upgraded.config()["fight_retention_days"], 30)
         self.assertEqual(upgraded.idle, 45.0)

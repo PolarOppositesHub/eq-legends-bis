@@ -22,7 +22,14 @@ export function formatLevelsPerHour(value) {
   if (value == null || value === '') return 'unknown'
   const n = Number(value)
   if (!Number.isFinite(n)) return 'unknown'
-  return `${n.toFixed(2)} levels of progress / hour`
+  return `${(n * 100).toFixed(1)}%/hr`
+}
+
+export function formatPctPerHour(value) {
+  if (value == null || value === '') return 'unknown'
+  const n = Number(value)
+  if (!Number.isFinite(n)) return 'unknown'
+  return `${n.toFixed(1)}%/hr`
 }
 
 export function formatHours(hours) {

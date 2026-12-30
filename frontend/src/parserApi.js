@@ -130,6 +130,10 @@ const characterQuery = (character) => {
 export const getDashboardOverview = (character) => req(`/api/parser/dashboards/overview?${characterQuery(character)}`)
 export const getDashboardLoot = (character) => req(`/api/parser/dashboards/loot?${characterQuery(character)}`)
 export const getDashboardLeveling = (character) => req(`/api/parser/dashboards/leveling?${characterQuery(character)}`)
+export const postDashboardCheckpoint = (body) =>
+  req('/api/parser/dashboards/leveling/checkpoint', { method: 'POST', body: JSON.stringify(body) })
+export const postDashboardResetSession = (character) =>
+  req('/api/parser/dashboards/leveling/reset-session', { method: 'POST', body: JSON.stringify({ character }) })
 export const getDashboardRaids = (character) => req(`/api/parser/dashboards/raids?${characterQuery(character)}`)
 export const getDashboardConsidered = (character) => req(`/api/parser/dashboards/considered?${characterQuery(character)}`)
 export const getDashboardMob = (character, name) => {
