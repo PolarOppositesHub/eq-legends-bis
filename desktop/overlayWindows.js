@@ -121,7 +121,7 @@ function keepOnScreen(bounds, displays) {
       next.y = area.y
     } else {
       if (next.y < area.y) next.y = area.y
-      if (next.y + 28 > area.y + area.height) next.y = area.y + area.height - 28
+      if (next.y + next.height > area.y + area.height) next.y = area.y + area.height - next.height
     }
     return next
   }
@@ -153,6 +153,8 @@ function overlayBrowserOptions(id, saved = {}, displays) {
     movable: !locked,
     hasShadow: false,
     backgroundColor: '#00000000',
+    // Show later with showInactive so opening a meter does not steal the game.
+    show: false,
   }
   const hasX = saved.x != null && Number.isFinite(Number(saved.x))
   const hasY = saved.y != null && Number.isFinite(Number(saved.y))
@@ -219,14 +221,50 @@ function snapBounds(bounds, area) {
   return next
 }
 
-function overlayRoute(id, character, scope, loadout) {
+function overlayRoute(id, character, scope, loadout, locked) {
   const params = new URLSearchParams()
   params.set('overlay', OVERLAY_IDS.includes(id) ? id : 'dps')
   if (character) params.set('character', String(character))
   if (scope === 'zone' || scope === 'fight') params.set('scope', scope)
   if (loadout) params.set('loadout', String(loadout))
+  if (locked) params.set('locked', '1')
   return `/?${params.toString()}`
 }
+
+/** Saved drag/resize values that are safe to write. Minimized or empty boxes are dropped. */
+function persistableBounds(bounds, flags = {}) {
+  if (!bounds || flags.minimized) return null
+  const x = Number(bounds.x)
+  const y = Number(bounds.y)
+  const width = Number(bounds.width)
+  const height = Number(bounds.height)
+  if (![x, y, width, height].every(Number.isFinite)) return null
+  if (width < 80 || height < 80) return null
+  return {
+    x: Math.round(x),
+    y: Math.round(y),
+    width: Math.round(width),
+    height: Math.round(height),
+  }
+}
+
+function overlayWindowAlive(win) {
+  return !!(win && !(typeof win.isDestroyed === 'function' && win.isDestroyed()))
+}
+
+/**
+ * A close that finishes after a reopen must not forget the new window.
+ * Rapid Open/Close/Open used to leave an orphan overlay on screen.
+ */
+function overlayClosedForgetsWindow(current, closed) {
+  return !!(closed && current === closed)
+}
+
+function overlayShowPlan() {
+  return { show: false, showInactive: true, focus: false }
+}
+
+const PERSIST_BOUNDS_MS = 200
 
 function readOverlayMap(settings) {
   const raw = settings && settings.overlays
@@ -246,6 +284,7 @@ function readOverlayMap(settings) {
       opacity: appearance.backgroundOpacity,
       scope: row.scope === 'zone' ? 'zone' : 'fight',
       character: typeof row.character === 'string' ? row.character.slice(0, 80) : '',
+      loadout: typeof row.loadout === 'string' ? row.loadout.slice(0, 80) : '',
       ...appearance,
     }
   }
@@ -280,12 +319,12 @@ function overlayRaisePlan(reason, locked) {
     skipTaskbar: true,
     focusable: !locked,
     // The 2s timer keeps z-order. It must not focus, show, or flip focusable.
-    // setFocusable(true) on that timer blurs a text box in the main window.
+    // setFocusable on that timer blurs Keep Advisor search and the main window.
     focus: false,
     show: false,
     moveTop: false,
     setFocusable: !onTimer,
-    unfocusableDuringRaise: onTimer,
+    unfocusableDuringRaise: false,
     intervalMs: RAISE_INTERVAL_MS,
     injection: false,
   }
@@ -345,4 +384,9 @@ module.exports = {
   appearanceFromRow,
   defaultSize,
   clampOpacity,
+  persistableBounds,
+  overlayWindowAlive,
+  overlayClosedForgetsWindow,
+  overlayShowPlan,
+  PERSIST_BOUNDS_MS,
 }

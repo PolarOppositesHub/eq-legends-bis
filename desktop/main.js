@@ -688,6 +688,11 @@ function overlayConfig(id, saved) {
 
 function broadcastOverlayState() {
   if (!mainWindow || mainWindow.isDestroyed()) return;
+  try {
+    if (!mainWindow.webContents || mainWindow.webContents.isDestroyed()) return;
+  } catch (_) {
+    return;
+  }
   const map = overlayLib.readOverlayMap(readSettings());
   const state = {};
   for (const id of overlayLib.OVERLAY_IDS) {
@@ -695,15 +700,46 @@ function broadcastOverlayState() {
     const win = overlayWindows.get(id);
     state[id] = {
       ...overlayConfig(id, row),
-      open: !!(win && !win.isDestroyed()),
+      open: overlayAlive(win),
     };
   }
   try { mainWindow.webContents.send('eq:overlay-state', state); } catch (_) { /* ignore */ }
 }
 
+function overlayAlive(win) {
+  return overlayLib.overlayWindowAlive(win);
+}
+
+function overlayContentsAlive(win) {
+  if (!overlayAlive(win)) return false;
+  try {
+    return !!(win.webContents && !win.webContents.isDestroyed());
+  } catch (_) {
+    return false;
+  }
+}
+
 function sendOverlayConfig(win, id, saved) {
-  if (!win || win.isDestroyed()) return;
+  if (!overlayContentsAlive(win)) return;
   try { win.webContents.send('eq:overlay-config', overlayConfig(id, saved)); } catch (_) { /* ignore */ }
+}
+
+function showOverlayInactive(win) {
+  if (!overlayAlive(win)) return;
+  try {
+    win.showInactive();
+  } catch (_) { /* ignore */ }
+}
+
+function clampOverlayWindow(win, id) {
+  if (!overlayAlive(win)) return;
+  let bounds = null;
+  try { bounds = win.getBounds(); } catch (_) { return; }
+  const placed = overlayLib.keepOnScreen(bounds, overlayDisplays());
+  if (!placed) return;
+  if (placed.x === bounds.x && placed.y === bounds.y && placed.width === bounds.width && placed.height === bounds.height) return;
+  try { win.setBounds(placed); } catch (_) { return; }
+  saveOverlay(id, { x: placed.x, y: placed.y, width: placed.width, height: placed.height });
 }
 
 function lockedFor(id) {
@@ -732,7 +768,7 @@ function windowById(id) {
 let restoringOverlayFocus = false;
 
 function raiseOverlay(win, locked, reason) {
-  if (!win || win.isDestroyed() || restoringOverlayFocus) return;
+  if (!overlayAlive(win) || restoringOverlayFocus) return;
   const plan = overlayLib.overlayRaisePlan(reason || 'raise', !!locked);
   if (plan.hide || plan.close) return;
   const beforeId = focusedWindowId();
@@ -757,7 +793,7 @@ function raiseOverlay(win, locked, reason) {
     try { win.focus(); } catch (_) { /* ignore */ }
   }
   if (plan.show) {
-    try { win.show(); } catch (_) { /* ignore */ }
+    try { win.showInactive(); } catch (_) { /* ignore */ }
   }
   const decision = overlayLib.focusAfterRaise({
     beforeId,
@@ -773,7 +809,17 @@ function raiseOverlay(win, locked, reason) {
 }
 
 function raiseAllOverlays() {
-  for (const [id, win] of overlayWindows) raiseOverlay(win, lockedFor(id), 'interval');
+  for (const [id, win] of overlayWindows) {
+    if (!overlayAlive(win)) continue;
+    raiseOverlay(win, lockedFor(id), 'interval');
+  }
+}
+
+function reclampAllOverlays() {
+  for (const [id, win] of overlayWindows) {
+    clampOverlayWindow(win, id);
+    if (overlayAlive(win)) raiseOverlay(win, lockedFor(id), 'display');
+  }
 }
 
 function ensureOverlayRaiseLoop() {
@@ -785,13 +831,14 @@ function watchOverlayDisplays() {
   if (watchOverlayDisplays.done) return;
   watchOverlayDisplays.done = true;
   try {
-    screen.on('display-added', raiseAllOverlays);
-    screen.on('display-removed', raiseAllOverlays);
-    screen.on('display-metrics-changed', raiseAllOverlays);
+    screen.on('display-added', reclampAllOverlays);
+    screen.on('display-removed', reclampAllOverlays);
+    screen.on('display-metrics-changed', reclampAllOverlays);
   } catch (_) { /* ignore */ }
 }
 
 function applyOverlayLock(win, locked) {
+  if (!overlayAlive(win)) return;
   const call = overlayLib.lockWindowCalls(locked);
   try {
     if (call.ignoreMouse.forward) win.setIgnoreMouseEvents(true, { forward: true });
@@ -806,7 +853,7 @@ function setOverlayLocked(id, locked) {
   const saved = { ...(overlayLib.readOverlayMap(readSettings())[id] || {}), locked: !!locked };
   saveOverlay(id, { locked: !!locked });
   const win = overlayWindows.get(id);
-  if (win && !win.isDestroyed()) {
+  if (overlayAlive(win)) {
     applyOverlayLock(win, !!locked);
     sendOverlayConfig(win, id, saved);
   }
@@ -841,9 +888,9 @@ function openOverlayWindow(id, patch = {}) {
   saveOverlay(id, record);
   const stored = { ...saved, ...record };
   let win = overlayWindows.get(id);
-  if (win && !win.isDestroyed()) {
+  if (overlayAlive(win)) {
     applyOverlayLock(win, !!stored.locked);
-    win.show();
+    showOverlayInactive(win);
     raiseOverlay(win, !!stored.locked);
     sendOverlayConfig(win, id, stored);
     broadcastOverlayState();
@@ -862,45 +909,75 @@ function openOverlayWindow(id, patch = {}) {
   overlayWindows.set(id, win);
   applyOverlayLock(win, !!stored.locked);
   const keepUp = (reason) => {
-    if (restoringOverlayFocus || !win || win.isDestroyed()) return;
+    if (restoringOverlayFocus || !overlayAlive(win)) return;
     const plan = overlayLib.overlayRaisePlan(reason, lockedFor(id));
     if (plan.hide || plan.close || plan.focus || plan.show) return;
     raiseOverlay(win, lockedFor(id), reason);
   };
+  const reveal = () => {
+    if (!overlayAlive(win)) return;
+    try {
+      if (win.isVisible()) return;
+    } catch (_) { /* ignore */ }
+    showOverlayInactive(win);
+    raiseOverlay(win, lockedFor(id), 'show');
+  };
   win.on('blur', () => keepUp('blur'));
   win.on('show', () => keepUp('show'));
+  win.once('ready-to-show', reveal);
   if (stored.x != null && stored.y != null && (options.x !== stored.x || options.y !== stored.y || options.width !== stored.width || options.height !== stored.height)) {
     saveOverlay(id, { x: options.x, y: options.y, width: options.width, height: options.height });
   }
-  const route = overlayLib.overlayRoute(id, stored.character, stored.scope, stored.loadout);
+  const route = overlayLib.overlayRoute(id, stored.character, stored.scope, stored.loadout, !!stored.locked);
   win.loadURL(`http://127.0.0.1:${apiPort}${route}`).catch(() => {});
   win.webContents.on('did-finish-load', () => {
+    reveal();
     const latest = overlayLib.readOverlayMap(readSettings())[id] || stored;
     sendOverlayConfig(win, id, latest);
   });
+  let persistTimer = null;
   const persist = () => {
-    if (!win || win.isDestroyed()) return;
+    persistTimer = null;
+    if (!overlayAlive(win)) return;
     const current = overlayLib.readOverlayMap(readSettings())[id] || {};
     if (current.locked) return;
-    const bounds = win.getBounds();
+    let minimized = false;
+    try { minimized = !!win.isMinimized(); } catch (_) { /* ignore */ }
+    let bounds = null;
+    try { bounds = win.getBounds(); } catch (_) { return; }
+    const safe = overlayLib.persistableBounds(bounds, { minimized });
+    if (!safe) return;
     let area = null;
-    try { area = screen.getDisplayMatching(bounds).workArea; } catch (_) { /* ignore */ }
-    const snapped = overlayLib.snapBounds(bounds, area);
-    if (snapped && (snapped.x !== bounds.x || snapped.y !== bounds.y)) win.setBounds(snapped);
+    try { area = screen.getDisplayMatching(safe).workArea; } catch (_) { /* ignore */ }
+    const snapped = overlayLib.snapBounds(safe, area);
+    const placed = overlayLib.persistableBounds(snapped) || safe;
+    if (placed.x !== bounds.x || placed.y !== bounds.y) {
+      try { win.setBounds(placed); } catch (_) { /* ignore */ }
+    }
     saveOverlay(id, {
-      x: snapped.x,
-      y: snapped.y,
-      width: snapped.width,
-      height: snapped.height,
+      x: placed.x,
+      y: placed.y,
+      width: placed.width,
+      height: placed.height,
       open: true,
     });
     broadcastOverlayState();
   };
-  win.on('moved', persist);
-  win.on('resized', persist);
+  const persistSoon = () => {
+    if (persistTimer) clearTimeout(persistTimer);
+    persistTimer = setTimeout(persist, overlayLib.PERSIST_BOUNDS_MS);
+  };
+  win.on('moved', persistSoon);
+  win.on('resized', persistSoon);
   win.on('closed', () => {
-    overlayWindows.delete(id);
-    if (!quitting) saveOverlay(id, overlayLib.closedOverlayPatch());
+    if (persistTimer) {
+      clearTimeout(persistTimer);
+      persistTimer = null;
+    }
+    if (overlayLib.overlayClosedForgetsWindow(overlayWindows.get(id), win)) {
+      overlayWindows.delete(id);
+      if (!quitting) saveOverlay(id, overlayLib.closedOverlayPatch());
+    }
     broadcastOverlayState();
   });
   broadcastOverlayState();
@@ -909,10 +986,11 @@ function openOverlayWindow(id, patch = {}) {
 
 function closeOverlayWindow(id) {
   const win = overlayWindows.get(id);
-  if (win && !win.isDestroyed()) {
-    win.close();
+  if (overlayAlive(win)) {
+    try { win.close(); } catch (_) { /* already gone */ }
     return;
   }
+  overlayWindows.delete(id);
   saveOverlay(id, overlayLib.closedOverlayPatch());
   broadcastOverlayState();
 }
@@ -996,12 +1074,12 @@ function destroyTray() {
 
 function closeAuxiliaryWindows() {
   for (const win of [...overlayWindows.values()]) {
-    if (win && !win.isDestroyed()) {
+    if (overlayAlive(win)) {
       try { win.destroy(); } catch (_) { /* already gone */ }
     }
   }
   overlayWindows.clear();
-  if (alertHost && !alertHost.isDestroyed()) {
+  if (overlayAlive(alertHost)) {
     try { alertHost.destroy(); } catch (_) { /* already gone */ }
   }
   alertHost = null;
@@ -1088,7 +1166,7 @@ ipcMain.handle('eq:overlay-opacity', async (_evt, args) => {
     const appearance = overlayLib.appearanceFromRow({ ...saved, backgroundOpacity: opacity, opacity });
     saveOverlay(id, { ...appearance, opacity: appearance.backgroundOpacity });
     const win = overlayWindows.get(id);
-    sendOverlayConfig(win, id, { ...saved, ...appearance });
+    if (overlayAlive(win)) sendOverlayConfig(win, id, { ...saved, ...appearance });
   }
   broadcastOverlayState();
   return { ok: true };
@@ -1103,7 +1181,7 @@ ipcMain.handle('eq:overlay-appearance', async (_evt, args) => {
     : overlayLib.appearanceFromRow({ ...saved, ...args });
   saveOverlay(id, { ...appearance, opacity: appearance.backgroundOpacity });
   const win = overlayWindows.get(id);
-  sendOverlayConfig(win, id, { ...saved, ...appearance });
+  if (overlayAlive(win)) sendOverlayConfig(win, id, { ...saved, ...appearance });
   broadcastOverlayState();
   return { ok: true, appearance };
 });
@@ -1122,7 +1200,7 @@ ipcMain.handle('eq:overlay-state', async () => {
     const win = overlayWindows.get(id);
     state[id] = {
       ...overlayConfig(id, row),
-      open: !!(win && !win.isDestroyed()),
+      open: overlayAlive(win),
     };
   }
   return state;

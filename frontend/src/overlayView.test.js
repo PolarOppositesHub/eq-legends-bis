@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -95,6 +96,18 @@ test('the unlocked drag bar closes with an X and Close all targets open meters',
     alert: { open: true },
   }, OVERLAY_CHOICES)
   assert.deepEqual(ids, ['dps', 'alert'])
+})
+
+test('keep advisor overlay renders a no-drag search box', () => {
+  const overlay = readFileSync(new URL('./OverlayApp.jsx', import.meta.url), 'utf8')
+  assert.match(overlay, /getOverlayState/)
+  assert.match(overlay, /params.get\('locked'\) === '1'/)
+  const panel = readFileSync(new URL('./KeepAdvisorPanel.jsx', import.meta.url), 'utf8')
+  assert.match(panel, /keep-search overlay-no-drag/)
+  const css = readFileSync(new URL('./styles.css', import.meta.url), 'utf8')
+  assert.match(css, /\.overlay-body input[\s\S]*-webkit-app-region:\s*no-drag/)
+  const html = renderToStaticMarkup(React.createElement(OverlayApp))
+  assert.match(html, /overlay-shell/)
 })
 
 test('overlay route ids include the meters and the tracking cards', () => {

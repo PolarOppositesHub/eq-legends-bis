@@ -47,6 +47,7 @@ test('keep advisor panel renders lookup, loot filters, and class browse', () => 
   assert.match(html, /Open Keep Advisor window/)
   const compact = renderToStaticMarkup(React.createElement(KeepAdvisorPanel, { compact: true }))
   assert.match(compact, /keep-advisor-compact/)
+  assert.match(compact, /keep-search overlay-no-drag/)
   assert.equal(compact.includes('Browse by class'), false)
 })
 

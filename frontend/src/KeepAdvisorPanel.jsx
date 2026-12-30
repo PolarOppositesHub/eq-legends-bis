@@ -185,6 +185,7 @@ export function KeepAdvisorPanel({
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Paste or type an item name"
           autoComplete="off"
+          spellCheck={false}
         />
       </label>
       <VerdictCard advice={lookup?.advice || null} />

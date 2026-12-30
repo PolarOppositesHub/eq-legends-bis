@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -335,17 +336,24 @@ test('pets scope with merge pets totals the pet rows on screen', () => {
   assert.equal(visibleRate(sourcesForScope(detail, 'pets'), 30), 20 / 30)
 })
 
-test("what's new dialog shows the 1.1.22 notes", () => {
+test("what's new dialog shows the 1.1.23 notes", () => {
   const html = markup(React.createElement(WhatsNewDialog, { onClose: noop }))
   assert.match(html, /data-testid="whats-new-dialog"/)
-  assert.equal(WHATS_NEW_TITLE, "What's new in 1.1.22")
-  assert.match(html, /<h2>What&#x27;s new in 1\.1\.22<\/h2>/)
+  assert.equal(WHATS_NEW_TITLE, "What's new in 1.1.23")
+  assert.match(html, /<h2>What&#x27;s new in 1\.1\.23<\/h2>/)
   assert.match(html, /Keep Advisor/)
   assert.match(html, /EQ log/)
-  assert.match(html, /16 class Epics/)
-  assert.match(html, /g then h/)
-  assert.equal(/<h2>What&#x27;s new in 1\.1\.21<\/h2>/.test(html), false)
+  assert.match(html, /click-through/)
+  assert.match(html, /without taking focus/)
+  assert.equal(/<h2>What&#x27;s new in 1\.1\.22<\/h2>/.test(html), false)
   assert.equal(html.includes('Nektropos Castle'), false)
+})
+
+test('overlays panel re-sends character and loadout to windows that are already open', () => {
+  const src = readFileSync(new URL('./OverlaysPanel.jsx', import.meta.url), 'utf8')
+  assert.match(src, /character, loadout/)
+  assert.match(src, /desk.openOverlay/)
+  assert.match(src, /row\?\.open/)
 })
 
 test('overlays panel shows the borderless note and an exclusive-fullscreen warning', () => {

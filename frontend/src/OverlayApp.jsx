@@ -58,23 +58,40 @@ export default function OverlayApp() {
   const [character, setCharacter] = useState(params.get('character') || '')
   const [loadout, setLoadout] = useState(params.get('loadout') || '')
   const [scope, setScope] = useState(params.get('scope') === 'zone' ? 'zone' : 'fight')
-  const [locked, setLocked] = useState(false)
+  const [locked, setLocked] = useState(params.get('locked') === '1')
   const [look, setLook] = useState(() => overlayAppearance({}))
+
+  const applyConfig = (config) => {
+    if (!config || (config.id && config.id !== id)) return
+    if (typeof config.character === 'string') setCharacter(config.character)
+    if (typeof config.loadout === 'string') setLoadout(config.loadout)
+    if (config.scope === 'zone' || config.scope === 'fight') setScope(config.scope)
+    if (typeof config.locked === 'boolean') setLocked(config.locked)
+    setLook(overlayAppearance(config))
+  }
   const [meter, setMeter] = useState(null)
   const [banner, setBanner] = useState(null)
   const [card, setCard] = useState(null)
 
   useEffect(() => {
     const desk = desktop()
-    if (!desk?.onOverlayConfig) return undefined
-    return desk.onOverlayConfig((config) => {
+    if (!desk) return undefined
+    let cancel = false
+    if (desk.getOverlayState) {
+      desk.getOverlayState().then((state) => {
+        if (cancel || !state) return
+        applyConfig(state[id] || null)
+      }).catch(() => {})
+    }
+    if (!desk.onOverlayConfig) return () => { cancel = true }
+    const stop = desk.onOverlayConfig((config) => {
       if (!config || config.id !== id) return
-      if (typeof config.character === 'string') setCharacter(config.character)
-      if (typeof config.loadout === 'string') setLoadout(config.loadout)
-      if (config.scope === 'zone' || config.scope === 'fight') setScope(config.scope)
-      if (typeof config.locked === 'boolean') setLocked(config.locked)
-      setLook(overlayAppearance(config))
+      applyConfig(config)
     })
+    return () => {
+      cancel = true
+      if (typeof stop === 'function') stop()
+    }
   }, [id])
 
   useEffect(() => {
