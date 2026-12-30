@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.24'
+export const WHATS_NEW_ID = '1.1.25'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,14 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.24"
+export const WHATS_NEW_TITLE = "What's new in 1.1.25"
 
 export const WHATS_NEW_POINTS = [
-  'A live status bar stays at the top of every page: Live, Waiting, or Paused, the watched log, the character, and how long ago the last event arrived.',
-  'Live on and off from that bar stays in sync with the Parser. Diagnose checks the log file, Log=TRUE, the shared event stream, and an isolated test event.',
-  'Overlays & Alerts is one page for every overlay toggle, lock, reset position, and appearance. Alert rules stay on the second tab.',
-  'The Parser tab keeps the DPS table, fight list, and combat breakdown in front. Overlay sliders moved off that page.',
-  'Keep Advisor still pops out its overlay. Full overlay styling lives on Overlays & Alerts.',
+  'The left menu is five workspaces: Live Play, Overlays & Alerts, Build & BiS, Character, and World & Reference. Every previous page is a pill at the top of its workspace.',
+  'Overview stays the landing page. Quick jumps, Parser Manage Overlays, keyboard shortcuts, and a saved session still open the same page.',
+  'The Con / Target card and overlay show faction from the consider line. Scowls and Threateningly are red and say Will attack. The other standings are white and say Won\'t attack.',
+  'Desktop packaging keeps the full item-name list, including the Kunark names.',
 ]
 
 export function newestFightId(fights) {

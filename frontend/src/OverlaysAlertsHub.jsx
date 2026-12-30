@@ -6,14 +6,23 @@ export function OverlaysAlertsHub({
   character = '',
   folder = '',
   loadout = '',
+  pane: paneProp,
+  onPane,
+  hideTabs = false,
 }) {
-  const [pane, setPane] = useState('overlays')
+  const [paneState, setPaneState] = useState('overlays')
+  const pane = paneProp === 'rules' || paneProp === 'overlays' ? paneProp : paneState
+  const setPane = (next) => {
+    setPaneState(next)
+    if (typeof onPane === 'function') onPane(next)
+  }
   return (
     <div className="panel overlays-alerts-hub" data-testid="overlays-alerts-hub">
       <h2 style={{ marginTop: 0, fontSize: '1.1rem' }}>Overlays & Alerts</h2>
       <p className="muted" style={{ marginTop: 0 }}>
         Open, lock, and place every overlay from this page. Alert rules stay on the second tab.
       </p>
+      {hideTabs ? null : (
       <div className="hub-tabs" role="tablist" aria-label="Overlays and alerts">
         <button
           type="button"
@@ -36,6 +45,7 @@ export function OverlaysAlertsHub({
           Alert Rules
         </button>
       </div>
+      )}
       {pane === 'overlays' ? (
         <OverlaysPanel character={character} folder={folder} loadout={loadout} />
       ) : (

@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from datetime import datetime
 
+from .consider import faction_from_regard
 from .models import ParsedEvent
 from .sources import coin_to_copper, is_mote, is_wind_rune, item_tier, parse_item_qty
 
@@ -189,12 +190,14 @@ _AA_N = re.compile(
 _ZONE_RE = re.compile(r"^You have entered (?P<zone>.+)\.$")
 # SPEC §5.1. Example: Key Master regards you indifferently -- looks like he
 # would wipe the floor with you! (Lvl: 55). The regard verbs are that line's
-# family (the spec's "…" after regards you / glowers at you).
+# family (the spec's "…" after regards you / glowers at you). Difficulty text
+# after -- is kept even when the level suffix is missing.
 _CONSIDER_RE = re.compile(
     r"^(?P<mob>.+?) "
     r"(?P<regard>(?:regards you|looks upon you|kindly considers you|judges you|"
     r"looks your way|glowers at you|scowls at you|glares at you).*?) "
-    r"-- (?P<con>.+?) \(Lvl: (?P<level>\d+)\)$"
+    r"(?:--|—|–) (?P<con>.+?)"
+    r"(?: \(Lvl: (?P<level>\d+)\))?$"
 )
 _ZONE_TIER = re.compile(
     r"^(?P<name>.+?)(?: - (?P<scope>Solo|Group))?(?: (?P<num>\d+))? "
@@ -1193,17 +1196,25 @@ def _consider(msg: str) -> ParsedEvent | None:
     match = _CONSIDER_RE.match(msg)
     if not match:
         return None
-    level = int(match.group("level"))
+    raw_level = match.group("level")
+    level = int(raw_level) if raw_level else None
+    regard = match.group("regard")
+    faction = faction_from_regard(regard)
+    extra = {
+        "regard": regard,
+        "con": match.group("con"),
+        "mob_level": level,
+        "faction": faction["faction"],
+        "faction_label": faction["faction_label"],
+        "will_attack": faction["will_attack"],
+        "aggro": faction["aggro"],
+    }
     return _event(
         "consider",
         source="You",
         target=match.group("mob"),
         text=match.group("con"),
-        extra={
-            "regard": match.group("regard"),
-            "con": match.group("con"),
-            "mob_level": level,
-        },
+        extra=extra,
     )
 
 

@@ -8,10 +8,11 @@
 import { canonicalItemName } from './itemNames.js'
 import { SECTION_ORDER, migrateSnapshot, sectionStatusFromEvents } from './inventorySections.js'
 import { DEFAULT_UI_SETTINGS, THEME_OPTIONS } from './uiSettings.js'
+import { LEAF_TABS, resolveTab } from './workspaces.js'
 
 export const WORKSPACE_VERSION = 1
 
-export const WORKSPACE_TABS = ['overview', 'loot', 'leveling', 'raids', 'companion', 'maps', 'bis', 'sim', 'upgrades', 'requirements', 'wishlist', 'character', 'currencies', 'quests', 'mobs', 'search', 'parser', 'alerts', 'keep']
+export const WORKSPACE_TABS = LEAF_TABS.map((row) => row.id)
 export const MOB_KINDS = ['all', 'raid', 'mini_boss', 'named', 'standard']
 export const MOB_ERAS = ['all', 'classic', 'kunark', 'velious', 'planes', 'untagged']
 export const CAST_BUFF_MODES = ['off', 'quick']
@@ -272,8 +273,7 @@ function pickNameMap(value, slots, itemExists) {
 }
 
 function pickTab(value) {
-  if (value === 'bags') return 'character'
-  return pickEnum(value, WORKSPACE_TABS, 'overview')
+  return resolveTab(value)
 }
 
 function pickEnum(value, allowed, fallback) {

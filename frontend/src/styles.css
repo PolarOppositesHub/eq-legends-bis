@@ -285,15 +285,16 @@ html, body, #root { border: 0; outline: none; }
 .side-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.28rem;
   position: sticky;
   top: 0.75rem;
   min-width: 210px;
   background: var(--panel);
   border: 2px solid var(--gold-dark);
   border-radius: 12px;
-  padding: 0.75rem;
+  padding: 0.55rem;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  overflow: visible;
 }
 .side-nav-heading {
   font-size: 0.78rem;
@@ -308,9 +309,26 @@ html, body, #root { border: 0; outline: none; }
 .side-nav button {
   width: 100%;
   text-align: left;
-  padding: 0.7rem 0.85rem;
-  font-size: 0.95rem;
+  padding: 0.48rem 0.7rem;
+  font-size: 0.92rem;
   border: 1px solid var(--border);
+}
+.workspace-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+.workspace-subtabs button {
+  border-radius: 999px;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.86rem;
+}
+.workspace-subtabs button.active {
+  background: var(--gold);
+  color: var(--gold-text);
+  border-color: var(--gold-dark);
+  font-weight: 800;
 }
 .side-nav button.active {
   background: var(--gold);
@@ -409,7 +427,13 @@ input[type="range"] { min-width: 120px; accent-color: var(--gold); }
   background: #1c1c1c; border: 2px solid var(--gold);
   border-radius: 10px; padding: 0.55rem 0.85rem;
   min-width: 200px; flex: 0 1 auto;
+  margin-bottom: 0.7rem;
 }
+.trio-banner-compact {
+  padding: 0.28rem 0.65rem;
+  border-width: 1px;
+}
+.trio-banner-compact .trio-value { font-size: 0.92rem; margin-top: 0; }
 .trio-banner .label { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; }
 .trio-banner .value,
 .trio-banner .trio-value { font-size: 1.05rem; font-weight: 700; color: var(--heading); margin-top: 0.15rem; display: block; }
@@ -1968,3 +1992,41 @@ button.linkish {
 .overlay-quick-card h3 { margin: 0 0 0.25rem; font-size: 0.95rem; }
 .overlay-appearance-panel { margin-top: 0.4rem; }
 .overlay-compact .overlay-body, .overlay-compact .overlay-grip { padding: 0.25rem 0.4rem; }
+.con-target-card.con-hostile,
+.overlay-shell.con-hostile .overlay-body,
+.overlay-shell.con-hostile .overlay-grip {
+  border-color: #e23b3b;
+  box-shadow: 0 0 0 1px #e23b3b;
+  background: color-mix(in srgb, #e23b3b 16%, var(--panel));
+}
+.con-target-card.con-hostile .con-faction-status,
+.con-target-card.con-hostile .con-target-name,
+.overlay-shell.con-hostile .con-faction-status,
+.overlay-shell.con-hostile .con-target-name {
+  color: #ff6b6b;
+  font-weight: 800;
+}
+.con-target-card.con-peaceful,
+.overlay-shell.con-peaceful .overlay-body,
+.overlay-shell.con-peaceful .overlay-grip {
+  border-color: #f4f4f4;
+  box-shadow: 0 0 0 1px #f4f4f4;
+  background: color-mix(in srgb, #ffffff 10%, var(--panel));
+}
+.con-target-card.con-peaceful .con-faction-status,
+.con-target-card.con-peaceful .con-target-name,
+.overlay-shell.con-peaceful .con-faction-status,
+.overlay-shell.con-peaceful .con-target-name {
+  color: #ffffff;
+  font-weight: 800;
+}
+.con-target-card.con-neutral {
+  border-color: var(--border);
+}
+.overlay-shell.con-hostile .con-target-card,
+.overlay-shell.con-peaceful .con-target-card {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}

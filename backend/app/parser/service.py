@@ -1860,6 +1860,7 @@ class ParserService:
             fights = self.db.list_fights(character=character, limit=30)
             loots = self.db.list_loot(character, limit=8)
             slain = self.db.list_your_slain(character, limit=8)
+            considers = self.db.list_consider(character, limit=1)
             if wishes is not None:
                 self.remember_wishes(character, wishes)
             alive = []
@@ -1906,6 +1907,7 @@ class ParserService:
         cards["dps"]["curve"] = curve
         cards["character"] = character
         cards["caveat"] = leveling.get("caveat")
+        cards["consider"] = considers[0] if considers else None
         return cards
 
     def dashboard_overlay(self, character: str, kind: str) -> dict:

@@ -336,15 +336,15 @@ test('pets scope with merge pets totals the pet rows on screen', () => {
   assert.equal(visibleRate(sourcesForScope(detail, 'pets'), 30), 20 / 30)
 })
 
-test("what's new dialog shows the 1.1.24 notes", () => {
+test("what's new dialog shows the 1.1.25 notes", () => {
   const html = markup(React.createElement(WhatsNewDialog, { onClose: noop }))
   assert.match(html, /data-testid="whats-new-dialog"/)
-  assert.equal(WHATS_NEW_TITLE, "What's new in 1.1.24")
-  assert.match(html, /<h2>What&#x27;s new in 1\.1\.24<\/h2>/)
-  assert.match(html, /live status bar/)
-  assert.match(html, /Overlays &amp; Alerts/)
-  assert.match(html, /Parser tab/)
-  assert.equal(/<h2>What&#x27;s new in 1\.1\.23<\/h2>/.test(html), false)
+  assert.equal(WHATS_NEW_TITLE, "What's new in 1.1.25")
+  assert.match(html, /<h2>What&#x27;s new in 1\.1\.25<\/h2>/)
+  assert.match(html, /five workspaces/)
+  assert.match(html, /Con \/ Target/)
+  assert.match(html, /Will attack/)
+  assert.equal(/<h2>What&#x27;s new in 1\.1\.24<\/h2>/.test(html), false)
   assert.equal(html.includes('Nektropos Castle'), false)
 })
 

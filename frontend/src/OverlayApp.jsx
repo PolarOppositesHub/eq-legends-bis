@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { KeepAdvisorPanel } from './KeepAdvisorPanel.jsx'
 import { getCompanionBuffs, getDashboardOverlay, getParserMeters, openParserStream } from './parserApi.js'
 import { buffOverlayText } from './companionView.js'
-import { overlayCardText } from './dashboardsView.jsx'
+import { ConTargetCard, overlayCardText } from './dashboardsView.jsx'
+import { conAggroClass, considerFaction } from './dashboardsView.js'
 import { formatAlertRates, formatDamage, formatPerSecond } from './parserView.js'
 import {
   FULLSCREEN_NOTE,
@@ -171,6 +172,8 @@ export default function OverlayApp() {
               ? 'Keep Advisor'
               : 'DPS meter'
   const chrome = overlayChromeStyle(look)
+  const conFaction = id === 'con' ? considerFaction(card?.consider) : null
+  const conTone = id === 'con' ? conAggroClass(card?.consider) : ''
   const showTitle = locked && look.showTitleWhenLocked
   const closeControl = overlayCloseControl(locked)
   const gripStyle = {
@@ -188,10 +191,11 @@ export default function OverlayApp() {
 
   return (
     <div
-      className={look.compact ? 'overlay-shell overlay-compact' : 'overlay-shell'}
+      className={`${look.compact ? 'overlay-shell overlay-compact' : 'overlay-shell'}${conTone ? ` ${conTone}` : ''}`}
       data-overlay-id={id || 'dps'}
       data-locked={locked ? '1' : '0'}
       data-compact={look.compact ? '1' : '0'}
+      data-aggro={id === 'con' ? (conFaction?.will_attack === true ? 'hostile' : conFaction?.will_attack === false ? 'peaceful' : 'unknown') : undefined}
     >
       {locked ? null : (
         <header className="overlay-grip" style={gripStyle} data-testid="overlay-grip">
@@ -224,10 +228,14 @@ export default function OverlayApp() {
           <p className="overlay-banner" data-testid="overlay-alert-banner">
             {formatAlertRates(banner?.message) || 'Waiting for an alert.'}
           </p>
-        ) : id === 'xp' || id === 'con' ? (
-          <p className="overlay-banner" data-testid={id === 'xp' ? 'overlay-xp' : 'overlay-con'}>
+        ) : id === 'xp' ? (
+          <p className="overlay-banner" data-testid="overlay-xp">
             {character ? overlayCardText(card) : 'Choose a character log in the Parser.'}
           </p>
+        ) : id === 'con' ? (
+          <div className="overlay-banner" data-testid="overlay-con">
+            {character ? <ConTargetCard consider={card?.consider} compact /> : 'Choose a character log in the Parser.'}
+          </div>
         ) : id === 'buffs' ? (
           <p className="overlay-banner" data-testid="overlay-buffs">
             {character && loadout ? buffOverlayText(card) : 'Open buff timers from the overlays panel so this class loadout is included.'}
