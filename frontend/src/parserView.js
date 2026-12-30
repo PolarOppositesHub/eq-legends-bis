@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.26'
+export const WHATS_NEW_ID = '1.1.27'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.26"
+export const WHATS_NEW_TITLE = "What's new in 1.1.27"
 
 export const WHATS_NEW_POINTS = [
-  'Keep Advisor, the Loot tab, and Overview Recent drops show the newest live loot first, even after a long log.',
-  'Keep Advisor keeps the last loot list if a refresh fails, and a slower earlier poll cannot replace a newer one.',
-  'Switching characters updates overlay windows that are already open, including Keep Advisor, DPS, Heal, Con / Target, XP, and Buffs.',
-  'Loot character matching ignores letter case, so zasariz and Zasariz read the same drops.',
+  'The Con / Target overlay and Overview Con card update as soon as you consider a mob.',
+  'Overlay and dashboard refreshes no longer fail with a temporary "rebuilding" error while the live log is being read.',
+  'The XP overlay shows your level, XP percent with a progress bar, and trio, plus session %/hr, time to level, the last 30 minutes %/hr, kills to level, and your last XP gain.',
+  'New XP overlay windows open a little larger. Consider lines with unusual spacing around the dashes are read correctly.',
 ]
 
 export function newestFightId(fights) {

@@ -144,7 +144,10 @@ class RebuildResponsivenessTest(unittest.TestCase):
         self.assertEqual(after.status_code, 200)
         self.assertGreaterEqual(after.json()["count"], 5)
 
-    def test_reads_give_up_on_a_long_lock_hold_even_outside_a_replay(self):
+    def test_reads_answer_at_once_during_a_long_lock_hold_outside_a_replay(self):
+        """1.1.27: outside a rebuild a UI read uses its own read-only snapshot
+        connection, so a long db.lock hold (live writes, another query) no
+        longer makes it answer 503 "rebuilding"."""
         root = self._legacy_database()
         service = self._service(root)
         self.assertTrue(service.wait_for_upgrade(30))
@@ -163,9 +166,16 @@ class RebuildResponsivenessTest(unittest.TestCase):
         self.addCleanup(release.set)
         self.assertTrue(held.wait(5))
         began = time.perf_counter()
-        res = TestClient(app).get("/api/parser/fights?character=Zasariz")
+        client = TestClient(app)
+        for url in (
+            "/api/parser/fights?character=Zasariz",
+            "/api/parser/dashboards/overview?character=Zasariz",
+            "/api/parser/dashboards/overlay?character=Zasariz&kind=con",
+            "/api/parser/meters?character=Zasariz",
+        ):
+            res = client.get(url)
+            self.assertEqual(res.status_code, 200, url)
         waited = time.perf_counter() - began
-        self.assertEqual(res.status_code, 503)
         self.assertLess(waited, 3.0)
         release.set()
         worker.join(5)

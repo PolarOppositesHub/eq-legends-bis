@@ -2030,3 +2030,58 @@ button.linkish {
   padding: 0;
   box-shadow: none;
 }
+
+/* XP overlay card (1.1.27). Sized in em so it follows the overlay text size,
+   and kept short enough for the saved 320x120 XP window, locked or not. */
+.overlay-xp { margin: 0; }
+.xp-overlay-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  line-height: 1.2;
+  min-width: 0;
+}
+.xp-overlay-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  min-width: 0;
+  white-space: nowrap;
+}
+.xp-overlay-level { font-weight: 800; }
+.xp-overlay-pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+.xp-overlay-trio {
+  margin-left: auto;
+  opacity: 0.8;
+  font-size: 0.85em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xp-overlay-bar {
+  height: 0.42em;
+  min-height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.xp-overlay-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9a13b, #f1d27a);
+}
+.xp-overlay-bar[data-known="0"] .xp-overlay-bar-fill { opacity: 0.35; }
+.xp-overlay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.1em 0.5em;
+  font-variant-numeric: tabular-nums;
+}
+.xp-overlay-stat {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.92em;
+}
+.xp-overlay-label { opacity: 0.7; font-size: 0.85em; margin-right: 0.15em; }
+.xp-overlay-eta { font-weight: 700; }
+.overlay-shell[data-overlay-id="xp"] .overlay-body { overflow: hidden; }

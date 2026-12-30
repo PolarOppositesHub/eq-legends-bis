@@ -26,7 +26,8 @@ function defaultBounds(id, displays) {
 
 function defaultSize(id) {
   if (id === 'alert') return { width: 460, height: 140 }
-  if (id === 'xp' || id === 'con') return { width: 320, height: 120 }
+  if (id === 'xp') return { width: 340, height: 145 }
+  if (id === 'con') return { width: 320, height: 120 }
   if (id === 'buffs') return { width: 360, height: 220 }
   if (id === 'heal') return { width: 300, height: 280 }
   if (id === 'keep') return { width: 380, height: 520 }

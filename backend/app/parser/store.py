@@ -18,6 +18,7 @@ import json
 import sqlite3
 import threading
 from datetime import datetime, timedelta
+from contextlib import contextmanager
 from pathlib import Path
 
 from .breakdown import Breakdown
@@ -319,13 +320,20 @@ class ParserDB:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.lock = threading.RLock()
-        self.conn = sqlite3.connect(str(self.path), check_same_thread=False)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA journal_mode=WAL")
-        self.conn.execute("PRAGMA synchronous=NORMAL")
-        self.conn.executescript(_SCHEMA)
+        # One writer connection, guarded by ``self.lock``. UI reads use their
+        # own thread-local read-only connections (see ``read_snapshot``), so a
+        # slow dashboard query or a live write no longer blocks other readers.
+        self._writer = sqlite3.connect(str(self.path), check_same_thread=False)
+        self._writer.row_factory = sqlite3.Row
+        self._writer.execute("PRAGMA journal_mode=WAL")
+        self._writer.execute("PRAGMA synchronous=NORMAL")
+        self._readers = threading.local()
+        self._reader_conns: list[sqlite3.Connection] = []
+        self._reader_conns_lock = threading.Lock()
+        self._closed = False
+        self._writer.executescript(_SCHEMA)
         self._migrate()
-        self.conn.commit()
+        self._writer.commit()
 
     def _migrate(self) -> None:
         """Add loadout columns when a database was created before them."""
@@ -350,34 +358,109 @@ class ParserDB:
             "CREATE INDEX IF NOT EXISTS idx_fights_retention ON fights(open, end_ts, start_ts)"
         )
 
+    @property
+    def conn(self) -> sqlite3.Connection | None:
+        """Connection for the current thread.
+
+        Inside ``read_snapshot`` on this thread it is that thread's read-only
+        connection; everywhere else it is the shared writer connection.
+        """
+        reader = getattr(self._readers, "conn", None)
+        if reader is not None:
+            return reader
+        return self._writer
+
+    @conn.setter
+    def conn(self, value: sqlite3.Connection | None) -> None:
+        self._writer = value
+
+    def in_read_snapshot(self) -> bool:
+        """True while this thread is inside read_snapshot."""
+        return getattr(self._readers, "conn", None) is not None
+
+    def _reader_connection(self) -> sqlite3.Connection:
+        conn = getattr(self._readers, "cached", None)
+        if conn is None:
+            conn = sqlite3.connect(str(self.path), check_same_thread=False, timeout=5.0)
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA query_only=ON")
+            conn.execute("PRAGMA busy_timeout=5000")
+            self._readers.cached = conn
+            with self._reader_conns_lock:
+                self._reader_conns.append(conn)
+        return conn
+
+    @contextmanager
+    def read_snapshot(self):
+        """Route this thread's reads to a private read-only WAL connection.
+
+        The snapshot starts at the first read and stays consistent until the
+        block ends, so a multi-query dashboard sees one committed state even
+        while the live tail commits new lines. Readers never wait on
+        ``self.lock`` and never block the writer. Re-entrant on one thread.
+        """
+        depth = getattr(self._readers, "depth", 0)
+        if depth:
+            self._readers.depth = depth + 1
+            try:
+                yield
+            finally:
+                self._readers.depth -= 1
+            return
+        conn = self._reader_connection()
+        self._readers.conn = conn
+        self._readers.depth = 1
+        try:
+            conn.execute("BEGIN")
+            yield
+        finally:
+            self._readers.depth = 0
+            self._readers.conn = None
+            try:
+                conn.rollback()
+            except sqlite3.Error:
+                pass
+
     def close(self) -> None:
         with self.lock:
-            conn = self.conn
-            if conn is None:
-                return
-            conn.close()
-            self.conn = None
+            self._closed = True
+            conn = self._writer
+            if conn is not None:
+                conn.close()
+            self._writer = None
+        with self._reader_conns_lock:
+            readers = list(self._reader_conns)
+            self._reader_conns.clear()
+        for reader in readers:
+            try:
+                reader.close()
+            except sqlite3.Error:
+                pass
 
     def begin(self) -> None:
-        self.conn.execute("BEGIN IMMEDIATE")
+        self._writer.execute("BEGIN IMMEDIATE")
 
     def commit(self) -> None:
-        self.conn.commit()
+        self._writer.commit()
 
     def get_setting(self, key: str, default: str | None = None) -> str | None:
-        with self.lock:
+        if getattr(self._readers, "conn", None) is not None:
+            # UI read on its own snapshot connection: never queue behind a writer.
             row = self.conn.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        else:
+            with self.lock:
+                row = self.conn.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
         if row is None:
             return default
         return row["value"]
 
     def set_setting(self, key: str, value: str) -> None:
         with self.lock:
-            self.conn.execute(
+            self._writer.execute(
                 "INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                 (key, value),
             )
-            self.conn.commit()
+            self._writer.commit()
 
     def stored_schema_version(self) -> int | None:
         """Aggregate version stored with this database.
@@ -426,7 +509,7 @@ class ParserDB:
             return 0
         cutoff = (now - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
         with self.lock:
-            rows = list(self.conn.execute(
+            rows = list(self._writer.execute(
                 """
                 SELECT id, file_id, generation, start_offset, end_offset
                 FROM fights
@@ -438,30 +521,30 @@ class ParserDB:
             ))
             if not rows:
                 return 0
-            own_tx = not self.conn.in_transaction
+            own_tx = not self._writer.in_transaction
             if own_tx:
-                self.conn.execute("BEGIN IMMEDIATE")
+                self._writer.execute("BEGIN IMMEDIATE")
             try:
                 for row in rows:
                     fight_id = int(row["id"])
-                    self.conn.execute("DELETE FROM fight_sources WHERE fight_id=?", (fight_id,))
-                    self.conn.execute("DELETE FROM fight_breakdown WHERE fight_id=?", (fight_id,))
+                    self._writer.execute("DELETE FROM fight_sources WHERE fight_id=?", (fight_id,))
+                    self._writer.execute("DELETE FROM fight_breakdown WHERE fight_id=?", (fight_id,))
                     start = row["start_offset"]
                     end = row["end_offset"]
                     if start is not None and end is not None:
-                        self.conn.execute(
+                        self._writer.execute(
                             """
                             DELETE FROM events
                             WHERE file_id=? AND generation=? AND offset>=? AND offset<=?
                             """,
                             (int(row["file_id"]), int(row["generation"]), int(start), int(end)),
                         )
-                    self.conn.execute("DELETE FROM fights WHERE id=?", (fight_id,))
+                    self._writer.execute("DELETE FROM fights WHERE id=?", (fight_id,))
                 if own_tx:
-                    self.conn.commit()
+                    self._writer.commit()
             except Exception:
                 if own_tx:
-                    self.conn.rollback()
+                    self._writer.rollback()
                 raise
         return len(rows)
 
@@ -477,31 +560,31 @@ class ParserDB:
         """
         character = character.strip()
         with self.lock:
-            fights = list(self.conn.execute(
+            fights = list(self._writer.execute(
                 "SELECT id, file_id FROM fights WHERE character=?",
                 (character,),
             ))
             file_ids = {int(row["file_id"]) for row in fights}
-            for row in self.conn.execute("SELECT id FROM log_files WHERE character=?", (character,)):
+            for row in self._writer.execute("SELECT id FROM log_files WHERE character=?", (character,)):
                 file_ids.add(int(row["id"]))
-            own_tx = not self.conn.in_transaction
+            own_tx = not self._writer.in_transaction
             if own_tx:
-                self.conn.execute("BEGIN IMMEDIATE")
+                self._writer.execute("BEGIN IMMEDIATE")
             try:
                 for fight in fights:
                     fight_id = int(fight["id"])
-                    self.conn.execute("DELETE FROM fight_sources WHERE fight_id=?", (fight_id,))
-                    self.conn.execute("DELETE FROM fight_breakdown WHERE fight_id=?", (fight_id,))
-                self.conn.execute("DELETE FROM fights WHERE character=?", (character,))
+                    self._writer.execute("DELETE FROM fight_sources WHERE fight_id=?", (fight_id,))
+                    self._writer.execute("DELETE FROM fight_breakdown WHERE fight_id=?", (fight_id,))
+                self._writer.execute("DELETE FROM fights WHERE character=?", (character,))
                 events_removed = 0
                 for file_id in file_ids:
-                    cur = self.conn.execute("DELETE FROM events WHERE file_id=?", (file_id,))
+                    cur = self._writer.execute("DELETE FROM events WHERE file_id=?", (file_id,))
                     events_removed += int(cur.rowcount or 0)
                 if own_tx:
-                    self.conn.commit()
+                    self._writer.commit()
             except Exception:
                 if own_tx:
-                    self.conn.rollback()
+                    self._writer.rollback()
                 raise
         return {
             "character": character,
@@ -510,8 +593,11 @@ class ParserDB:
         }
 
     def list_log_paths(self) -> list[str]:
-        with self.lock:
+        if getattr(self._readers, "conn", None) is not None:
             rows = self.conn.execute("SELECT path FROM log_files ORDER BY id").fetchall()
+        else:
+            with self.lock:
+                rows = self.conn.execute("SELECT path FROM log_files ORDER BY id").fetchall()
         return [str(row["path"]) for row in rows]
 
     def clear_derived(self) -> None:
@@ -525,20 +611,20 @@ class ParserDB:
         prompt.
         """
         with self.lock:
-            self.conn.execute("BEGIN IMMEDIATE")
+            self._writer.execute("BEGIN IMMEDIATE")
             try:
                 for table in _DERIVED_TABLES:
-                    self.conn.execute(f"DELETE FROM {table}")
-                self.conn.execute("UPDATE log_files SET last_offset=0")
-                self.conn.execute("DELETE FROM pet_bindings WHERE manual=0")
-                self.conn.commit()
+                    self._writer.execute(f"DELETE FROM {table}")
+                self._writer.execute("UPDATE log_files SET last_offset=0")
+                self._writer.execute("DELETE FROM pet_bindings WHERE manual=0")
+                self._writer.commit()
             except Exception:
-                self.conn.rollback()
+                self._writer.rollback()
                 raise
 
     def upsert_file(self, path: str, character: str, server: str, size: int, mtime: float) -> sqlite3.Row:
         with self.lock:
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT INTO log_files(path, character, server, last_size, mtime)
                 VALUES(?, ?, ?, ?, ?)
@@ -550,31 +636,31 @@ class ParserDB:
                 """,
                 (path, character, server, size, mtime),
             )
-            self.conn.commit()
-            row = self.conn.execute("SELECT * FROM log_files WHERE path=?", (path,)).fetchone()
+            self._writer.commit()
+            row = self._writer.execute("SELECT * FROM log_files WHERE path=?", (path,)).fetchone()
         return row
 
     def mark_offset(self, file_id: int, offset: int, size: int) -> None:
-        self.conn.execute(
+        self._writer.execute(
             "UPDATE log_files SET last_offset=?, last_size=? WHERE id=?",
             (offset, size, file_id),
         )
 
     def bump_generation(self, file_id: int) -> int:
         with self.lock:
-            self.conn.execute(
+            self._writer.execute(
                 "UPDATE log_files SET generation=generation+1, last_offset=0 WHERE id=?",
                 (file_id,),
             )
-            self.conn.commit()
-            row = self.conn.execute("SELECT generation FROM log_files WHERE id=?", (file_id,)).fetchone()
+            self._writer.commit()
+            row = self._writer.execute("SELECT generation FROM log_files WHERE id=?", (file_id,)).fetchone()
         return int(row["generation"])
 
     def file_row(self, file_id: int) -> sqlite3.Row:
         return self.conn.execute("SELECT * FROM log_files WHERE id=?", (file_id,)).fetchone()
 
     def insert_event(self, file_id: int, generation: int, offset: int, event: ParsedEvent) -> bool:
-        cur = self.conn.execute(
+        cur = self._writer.execute(
             """
             INSERT OR IGNORE INTO events(
                 file_id, generation, offset, ts, kind, source, target, amount, amount_full,
@@ -598,13 +684,13 @@ class ParserDB:
                 json.dumps(event.extra) if event.extra else None,
             ),
         )
-        changed = self.conn.execute("SELECT changes()").fetchone()[0]
+        changed = self._writer.execute("SELECT changes()").fetchone()[0]
         return int(changed) == 1
 
     def insert_specialized(self, file_id: int, generation: int, offset: int, character: str, event: ParsedEvent) -> None:
         extra = event.extra or {}
         if event.kind == "loot":
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT OR IGNORE INTO loot_events(
                     file_id, generation, offset, ts, character, item, qty, from_name, mode,
@@ -620,7 +706,7 @@ class ParserDB:
                 ),
             )
         elif event.kind == "give":
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT OR IGNORE INTO give_events(
                     file_id, generation, offset, ts, character, item, qty, npc, is_mote, is_wind_rune
@@ -632,7 +718,7 @@ class ParserDB:
                 ),
             )
         elif event.kind == "merge":
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT OR IGNORE INTO merge_events(
                     file_id, generation, offset, ts, character, result_item, result_tier
@@ -641,7 +727,7 @@ class ParserDB:
                 (file_id, generation, offset, _iso(event.ts), character, event.result_item, event.result_tier),
             )
         elif event.kind == "xp":
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT OR IGNORE INTO xp_events(
                     file_id, generation, offset, ts, character, pct, party, bonus
@@ -656,7 +742,7 @@ class ParserDB:
             # A drop from 50 to 29 is a class-loadout swap, not a bad parse.
             # Welcome lines name no trio, so classes stays null.
             evidence = "ability" if event.level is None and event.ability_points is not None else "level_line"
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT OR IGNORE INTO level_events(
                     file_id, generation, offset, ts, character, level, classes, evidence,
@@ -675,7 +761,7 @@ class ParserDB:
             and event.player_classes
         ):
             # /who is the log's evidence of which trio is on, and at what level.
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT OR IGNORE INTO level_events(
                     file_id, generation, offset, ts, character, level, classes, evidence,
@@ -694,7 +780,7 @@ class ParserDB:
             if will_attack is None:
                 will_attack = faction["will_attack"]
             stored_attack = None if will_attack is None else (1 if will_attack else 0)
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT OR IGNORE INTO consider_events(
                     file_id, generation, offset, ts, character, mob, regard, con_text, mob_level, zone,
@@ -725,7 +811,7 @@ class ParserDB:
             1 if fight.player_died else 0,
         )
         if fight.db_id:
-            self.conn.execute(
+            self._writer.execute(
                 """
                 UPDATE fights SET zone=?, instance_json=?, start_ts=?, end_ts=?, start_offset=?,
                     end_offset=?, last_combat_ts=?, targets_json=?, open=?, player_died=?
@@ -735,7 +821,7 @@ class ParserDB:
             )
             fight_id = fight.db_id
         else:
-            cur = self.conn.execute(
+            cur = self._writer.execute(
                 """
                 INSERT INTO fights(
                     file_id, generation, character, zone, instance_json, start_ts, end_ts,
@@ -748,9 +834,9 @@ class ParserDB:
             )
             fight_id = int(cur.lastrowid)
             fight.db_id = fight_id
-        self.conn.execute("DELETE FROM fight_sources WHERE fight_id=?", (fight_id,))
+        self._writer.execute("DELETE FROM fight_sources WHERE fight_id=?", (fight_id,))
         for agg in fight.sources.values():
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT INTO fight_sources(
                     fight_id, source, source_kind, owner, damage, damage_taken, hits, misses,
@@ -764,7 +850,7 @@ class ParserDB:
                     agg.melee, agg.spell_dmg, agg.dot, agg.ds, _iso(agg.first_ts), _iso(agg.last_ts),
                 ),
             )
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO fight_breakdown(fight_id, payload) VALUES(?, ?)
             ON CONFLICT(fight_id) DO UPDATE SET payload=excluded.payload
@@ -877,22 +963,22 @@ class ParserDB:
         }
 
     def add_group(self, character: str, member: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             "INSERT OR IGNORE INTO group_members(character, member) VALUES(?, ?)",
             (character, member),
         )
 
     def clear_group(self, character: str) -> None:
-        self.conn.execute("DELETE FROM group_members WHERE character=?", (character,))
+        self._writer.execute("DELETE FROM group_members WHERE character=?", (character,))
 
     def remove_group(self, character: str, member: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             "DELETE FROM group_members WHERE character=? AND lower(member)=lower(?)",
             (character, member),
         )
 
     def note_player(self, character: str, name: str, classes: str | None = None, level: int | None = None) -> None:
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO known_players(character, name, class_line, level) VALUES(?, ?, ?, ?)
             ON CONFLICT(character, name) DO UPDATE SET
@@ -903,13 +989,13 @@ class ParserDB:
         )
 
     def bind_pet(self, character: str, pet: str, owner: str | None, evidence: str, manual: bool) -> bool:
-        row = self.conn.execute(
+        row = self._writer.execute(
             "SELECT manual FROM pet_bindings WHERE character=? AND pet=?",
             (character, pet),
         ).fetchone()
         if row is not None and row["manual"] and not manual:
             return False
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO pet_bindings(character, pet, owner, evidence, manual)
             VALUES(?, ?, ?, ?, ?)
@@ -923,23 +1009,23 @@ class ParserDB:
         return True
 
     def clear_pet(self, character: str, pet: str) -> None:
-        row = self.conn.execute(
+        row = self._writer.execute(
             "SELECT manual FROM pet_bindings WHERE character=? AND pet=?",
             (character, pet),
         ).fetchone()
         if row is not None and row["manual"]:
             return
-        self.conn.execute("DELETE FROM pet_bindings WHERE character=? AND pet=?", (character, pet))
+        self._writer.execute("DELETE FROM pet_bindings WHERE character=? AND pet=?", (character, pet))
 
     def note_candidate(self, character: str, pet: str, evidence: str, seen_ts: str | None = None) -> bool:
         """Insert an open prompt. A dismissed or confirmed row stays as the user left it."""
-        row = self.conn.execute(
+        row = self._writer.execute(
             "SELECT status FROM pet_candidates WHERE character=? AND pet=?",
             (character, pet),
         ).fetchone()
         if row is not None and row["status"] != "open":
             return False
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO pet_candidates(character, pet, evidence, status, seen_ts)
             VALUES(?, ?, ?, 'open', ?)
@@ -953,7 +1039,7 @@ class ParserDB:
         return row is None
 
     def dismiss_candidate(self, character: str, pet: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO pet_candidates(character, pet, evidence, status)
             VALUES(?, ?, 'nominate', 'dismissed')
@@ -963,7 +1049,7 @@ class ParserDB:
         )
 
     def confirm_candidate(self, character: str, pet: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO pet_candidates(character, pet, evidence, status)
             VALUES(?, ?, 'manual', 'confirmed')
@@ -974,7 +1060,7 @@ class ParserDB:
 
     def close_open_candidate(self, character: str, pet: str) -> None:
         """A stronger rule bound this name, so the prompt is no longer open."""
-        self.conn.execute(
+        self._writer.execute(
             """
             UPDATE pet_candidates SET status='bound'
             WHERE character=? AND pet=? AND status='open'
@@ -1002,13 +1088,13 @@ class ParserDB:
         ]
 
     def add_allowlist(self, character: str, member: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             "INSERT OR IGNORE INTO group_allowlist(character, member) VALUES(?, ?)",
             (character, member),
         )
 
     def remove_allowlist(self, character: str, member: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             "DELETE FROM group_allowlist WHERE character=? AND lower(member)=lower(?)",
             (character, member),
         )
@@ -1036,7 +1122,7 @@ class ParserDB:
         seen_ts: str | None = None,
     ) -> None:
         """One row per 3-class trio. A different trio is not a higher level of the first."""
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO class_loadouts(character, name, classes, level, seen_ts)
             VALUES(?, ?, ?, ?, ?)
@@ -1057,7 +1143,7 @@ class ParserDB:
         return {"classes": row["classes"], "level": row["level"], "ts": row["ts"]}
 
     def set_override(self, character: str, classes: str | None, level: int | None, ts: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO class_overrides(character, classes, level, ts)
             VALUES(?, ?, ?, ?)
@@ -1070,7 +1156,7 @@ class ParserDB:
         )
 
     def clear_override(self, character: str) -> None:
-        self.conn.execute("DELETE FROM class_overrides WHERE character=?", (character,))
+        self._writer.execute("DELETE FROM class_overrides WHERE character=?", (character,))
 
     def list_loadouts(self, character: str) -> list[dict]:
         rows = self.conn.execute(
@@ -1093,7 +1179,7 @@ class ParserDB:
 
     def relabel_source(self, character: str, source: str, kind: str, owner: str | None) -> None:
         """Point stored fight rows at a manual pet owner without rewriting the log."""
-        self.conn.execute(
+        self._writer.execute(
             """
             UPDATE fight_sources
             SET source_kind=?, owner=?
@@ -1105,7 +1191,7 @@ class ParserDB:
 
     def relabel_kind(self, character: str, source: str, kind: str, skip: tuple[str, ...] = ("self", "pet")) -> None:
         marks = ",".join("?" for _ in skip) or "''"
-        self.conn.execute(
+        self._writer.execute(
             f"""
             UPDATE fight_sources
             SET source_kind=?
@@ -1131,7 +1217,7 @@ class ParserDB:
         return out
 
     def save_alert_rule(self, rule: dict) -> None:
-        self.conn.execute(
+        self._writer.execute(
             "INSERT INTO alert_rules(id, payload) VALUES(?, ?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload",
             (rule["id"], json.dumps(rule)),
         )
@@ -1144,7 +1230,7 @@ class ParserDB:
         return row is not None
 
     def record_alert_fire(self, rule_id: str, file_id: int, offset: int, ts: str | None, message: str) -> None:
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT OR IGNORE INTO alert_fires(rule_id, file_id, line_offset, ts, message)
             VALUES(?, ?, ?, ?, ?)
@@ -1588,7 +1674,7 @@ class ParserDB:
 
     def set_favourite(self, character: str, kind: str, name: str, starred: bool, ts: str) -> None:
         if starred:
-            self.conn.execute(
+            self._writer.execute(
                 """
                 INSERT INTO favourites(character, kind, name, ts) VALUES(?, ?, ?, ?)
                 ON CONFLICT(character, kind, name) DO UPDATE SET ts=excluded.ts
@@ -1596,7 +1682,7 @@ class ParserDB:
                 (character, kind, name, ts),
             )
         else:
-            self.conn.execute(
+            self._writer.execute(
                 "DELETE FROM favourites WHERE character=? COLLATE NOCASE AND kind=? AND name=? COLLATE NOCASE",
                 (character, kind, name),
             )
@@ -1613,12 +1699,12 @@ class ParserDB:
 
     def set_user_lockout(self, character: str, mob: str, note: str | None, ts: str, clear: bool = False) -> None:
         if clear:
-            self.conn.execute(
+            self._writer.execute(
                 "DELETE FROM user_lockouts WHERE character=? COLLATE NOCASE AND mob=? COLLATE NOCASE",
                 (character, mob),
             )
             return
-        self.conn.execute(
+        self._writer.execute(
             """
             INSERT INTO user_lockouts(character, mob, note, ts) VALUES(?, ?, ?, ?)
             ON CONFLICT(character, mob) DO UPDATE SET note=excluded.note, ts=excluded.ts

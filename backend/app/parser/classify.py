@@ -195,9 +195,9 @@ _ZONE_RE = re.compile(r"^You have entered (?P<zone>.+)\.$")
 _CONSIDER_RE = re.compile(
     r"^(?P<mob>.+?) "
     r"(?P<regard>(?:regards you|looks upon you|kindly considers you|judges you|"
-    r"looks your way|glowers at you|scowls at you|glares at you).*?) "
-    r"(?:--|—|–) (?P<con>.+?)"
-    r"(?: \(Lvl: (?P<level>\d+)\))?$"
+    r"looks your way|glowers at you|scowls at you|glares at you).*?)\s*"
+    r"(?:--|—|–)\s*(?P<con>.+?)"
+    r"(?:\s*\(Lvl:\s*(?P<level>\d+)\))?\s*$"
 )
 _ZONE_TIER = re.compile(
     r"^(?P<name>.+?)(?: - (?P<scope>Solo|Group))?(?: (?P<num>\d+))? "
