@@ -19,6 +19,10 @@ const {
   readOverlayMap,
   appearanceFromRow,
   APPEARANCE_DEFAULTS,
+  persistableBounds,
+  overlayWindowAlive,
+  overlayClosedForgetsWindow,
+  overlayShowPlan,
 } = require('./overlayWindows')
 
 test('closing an overlay keeps it closed', () => {
@@ -90,7 +94,7 @@ test('the raise timer does not focus or show the overlay', () => {
   assert.equal(unlocked.show, false)
   assert.equal(unlocked.moveTop, false)
   assert.equal(unlocked.setFocusable, false)
-  assert.equal(unlocked.unfocusableDuringRaise, true)
+  assert.equal(unlocked.unfocusableDuringRaise, false)
   assert.equal(unlocked.raise, true)
   assert.equal(unlocked.alwaysOnTop, true)
   assert.equal(unlocked.focusable, true)
@@ -115,7 +119,7 @@ test('the raise timer does not focus or show the overlay', () => {
   assert.match(main, /raiseOverlay\(win, lockedFor\(id\), 'interval'\)/)
   assert.match(main, /plan\.focus/)
   assert.match(main, /plan\.show/)
-  assert.match(main, /unfocusableDuringRaise/)
+  assert.match(main, /showInactive/)
   assert.equal(main.includes('win.moveTop'), false)
   for (const reason of ['blur', 'show', 'lock', 'unlock', 'display', 'raise']) {
     const plan = overlayRaisePlan(reason, false)
@@ -150,6 +154,7 @@ test('keep advisor overlay is wired like the other overlay windows', () => {
   assert.equal(options.width, 380)
   assert.equal(options.height, 520)
   assert.equal(overlayRoute('keep', 'Zasariz'), '/?overlay=keep&character=Zasariz')
+  assert.equal(overlayRoute('keep', 'Zasariz', 'fight', '', true), '/?overlay=keep&character=Zasariz&scope=fight&locked=1')
   const map = readOverlayMap({
     overlays: { keep: { open: true, locked: false, x: 11, y: 22, width: 380, height: 520 } },
   })
@@ -212,4 +217,69 @@ test('a saved position stays put and an off-screen one returns to a monitor', ()
   const restored = overlayBrowserOptions('dps', { x: 9000, y: 40, width: 320, height: 200 }, displays)
   assert.ok(restored.x >= 0 && restored.x < 1920)
   assert.equal(appearanceFromRow({}).showTitleWhenLocked, APPEARANCE_DEFAULTS.showTitleWhenLocked)
+})
+
+test('a restored overlay stays fully on the work area', () => {
+  const displays = [{ workArea: { x: 0, y: 0, width: 1920, height: 1080 } }]
+  const hanging = keepOnScreen({ x: 100, y: 1000, width: 320, height: 360 }, displays)
+  assert.equal(hanging.y + hanging.height <= 1080, true)
+  assert.equal(hanging.x >= 0, true)
+  const options = overlayBrowserOptions('keep', { x: 1800, y: 900, width: 380, height: 520 }, displays)
+  assert.equal(options.show, false)
+  assert.ok(options.x + options.width <= 1920)
+  assert.ok(options.y + options.height <= 1080)
+})
+
+test('bounds persist skips minimized, zero, and NaN boxes', () => {
+  assert.deepEqual(persistableBounds({ x: 10, y: 10, width: 320, height: 200 }), {
+    x: 10, y: 10, width: 320, height: 200,
+  })
+  assert.deepEqual(persistableBounds({ x: 10.4, y: 20.6, width: 320, height: 200 }), {
+    x: 10, y: 21, width: 320, height: 200,
+  })
+  assert.equal(persistableBounds({ x: 10, y: 10, width: 320, height: 200 }, { minimized: true }), null)
+  assert.equal(persistableBounds({ x: 10, y: 10, width: 0, height: 200 }), null)
+  assert.equal(persistableBounds({ x: NaN, y: 10, width: 320, height: 200 }), null)
+  assert.equal(persistableBounds({ x: 10, y: 10, width: Infinity, height: 200 }), null)
+})
+
+test('overlay show plan never focuses the game', () => {
+  assert.deepEqual(overlayShowPlan(), { show: false, showInactive: true, focus: false })
+  const options = overlayBrowserOptions('dps', { locked: false })
+  assert.equal(options.show, false)
+})
+
+test('a destroyed overlay is not treated as alive', () => {
+  assert.equal(overlayWindowAlive(null), false)
+  assert.equal(overlayWindowAlive({ isDestroyed: () => true }), false)
+  assert.equal(overlayWindowAlive({ isDestroyed: () => false }), true)
+})
+
+test('closing an old overlay does not forget a reopened one', () => {
+  const first = { id: 1 }
+  const second = { id: 2 }
+  assert.equal(overlayClosedForgetsWindow(first, first), true)
+  assert.equal(overlayClosedForgetsWindow(second, first), false)
+  assert.equal(overlayClosedForgetsWindow(undefined, first), false)
+})
+
+test('unlock clears click-through so the overlay can be dragged again', () => {
+  assert.deepEqual(lockWindowCalls(true).ignoreMouse, { ignore: true, forward: true })
+  assert.deepEqual(lockWindowCalls(false).ignoreMouse, { ignore: false })
+  const main = fs.readFileSync(path.join(__dirname, 'main.js'), 'utf8')
+  assert.match(main, /setIgnoreMouseEvents\(false\)/)
+  assert.match(main, /overlayClosedForgetsWindow/)
+  assert.match(main, /persistableBounds/)
+  assert.match(main, /reclampAllOverlays/)
+  assert.match(main, /PERSIST_BOUNDS_MS/)
+  assert.match(main, /overlayAlive\(win\)/)
+  assert.match(main, /closeAuxiliaryWindows/)
+})
+
+test('saved overlay rows keep the buff loadout for the next config push', () => {
+  const map = readOverlayMap({
+    overlays: { buffs: { open: true, character: 'Zasariz', loadout: 'SHD/NEC/SHM' } },
+  })
+  assert.equal(map.buffs.loadout, 'SHD/NEC/SHM')
+  assert.equal(overlayRoute('buffs', 'Zasariz', 'fight', 'SHD/NEC/SHM'), '/?overlay=buffs&character=Zasariz&scope=fight&loadout=SHD%2FNEC%2FSHM')
 })

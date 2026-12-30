@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.22'
+export const WHATS_NEW_ID = '1.1.23'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.22"
+export const WHATS_NEW_TITLE = "What's new in 1.1.23"
 
 export const WHATS_NEW_POINTS = [
-  'Keep Advisor tells you whether a No Trade drop is used in a class Epic. Search a name, or leave the pop-out window open while you loot.',
-  'The live loot list comes from the EQ log. Imported inventory files are checked the same way. Cataloged gear is marked keep, with its slots and classes.',
-  'All 16 class Epics are bundled, including the EQ Legends Beastlord and Berserker quests documented on eqlwiki.',
-  'Press g then h to open Keep Advisor. The pop-out uses the same overlay title bar, lock, and saved position as the meters.',
+  'Overlay windows open without taking focus from the game, and Keep Advisor search stays focused while you type.',
+  'A meter restored after a monitor change is placed fully on a connected screen. Rapid open and close no longer leaves a second copy.',
+  'Open overlays follow the Parser character and class loadout. Locked overlays stay click-through until you unlock them.',
+  'Keep Advisor still reads the EQ log and the imported inventory file. Long item names and Epic notes wrap inside the compact window.',
 ]
 
 export function currentClassText(current) {

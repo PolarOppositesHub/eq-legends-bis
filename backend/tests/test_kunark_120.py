@@ -20,7 +20,7 @@ ZONES = ROOT / "desktop" / "resources" / "data" / "zone-research" / "zones_index
 
 class Kunark120Tests(unittest.TestCase):
     def test_version_and_level_cap(self):
-        self.assertEqual(__version__, "1.1.22")
+        self.assertEqual(__version__, "1.1.23")
         self.assertEqual(MAX_CHARACTER_LEVEL, 55)
 
     def test_rank11_cloak_haste_and_tunic_resources(self):

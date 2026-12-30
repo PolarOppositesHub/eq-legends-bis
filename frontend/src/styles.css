@@ -1691,8 +1691,8 @@ html[data-overlay], html[data-overlay] body, html[data-overlay] #root {
 .keep-badge-epic { background: #1f6b3a; color: #f4e4a6; }
 .keep-badge-gear { background: #3d4f1f; color: #e7f0c8; }
 .keep-badge-none { background: #3a3a3a; color: #f5f0e6; }
-.keep-item-name { margin: 0.35rem 0 0; font-weight: 700; }
-.keep-epic-line, .keep-note, .keep-flags, .keep-catalog { margin: 0.2rem 0 0; }
+.keep-item-name { margin: 0.35rem 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.keep-epic-line, .keep-note, .keep-flags, .keep-catalog { margin: 0.2rem 0 0; overflow-wrap: anywhere; }
 .keep-match-list, .keep-loot-list, .keep-class-list, .keep-class-summary {
   list-style: none;
   margin: 0;
@@ -1705,7 +1705,14 @@ html[data-overlay], html[data-overlay] body, html[data-overlay] #root {
   align-items: baseline;
   padding: 0.2rem 0;
   border-bottom: 1px solid rgba(184, 150, 46, 0.18);
+  min-width: 0;
 }
+.keep-match-list button, .keep-loot-list button, .keep-class-list button, .keep-class-summary button {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.keep-advisor-compact { min-width: 0; }
 .keep-loot-epic { background: rgba(31, 107, 58, 0.22); }
 .keep-loot-head, .keep-class-bar, .keep-filter { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; justify-content: space-between; }
 .keep-filter button.active { outline: 2px solid #b8962e; }

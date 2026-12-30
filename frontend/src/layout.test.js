@@ -35,3 +35,11 @@ test('long item names and badges wrap instead of clipping', () => {
   assert.match(alt, /max-width:\s*100%/)
   assert.match(rule('.badge {'), /white-space:\s*normal/)
 })
+
+test('keep advisor overlay names and epic notes wrap in the compact window', () => {
+  assert.match(rule('.keep-item-name {'), /overflow-wrap:\s*anywhere/)
+  const notes = css.slice(css.indexOf('.keep-epic-line'), css.indexOf('}', css.indexOf('.keep-epic-line')))
+  assert.match(notes, /overflow-wrap:\s*anywhere/)
+  const buttons = css.slice(css.indexOf('.keep-match-list button'), css.indexOf('}', css.indexOf('.keep-match-list button')))
+  assert.match(buttons, /overflow-wrap:\s*anywhere/)
+})
