@@ -1,0 +1,43 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
+const test = require('node:test')
+const { parseLogFlag, readEqClientLogFlag } = require('./eqclientIni')
+const { defaultBounds, defaultSize, keepOnScreen } = require('./overlayWindows')
+
+test('eqclient.ini Log=TRUE and Log=FALSE are read without writing the file', () => {
+  assert.equal(parseLogFlag('Log=TRUE').enabled, true)
+  assert.equal(parseLogFlag('Log=FALSE').enabled, false)
+  assert.equal(parseLogFlag('[VideoMode]\nFullscreen=0\n').found, false)
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eq-logflag-'))
+  const dest = path.join(dir, 'eqclient.ini')
+  fs.writeFileSync(dest, '[Defaults]\nLog=FALSE\n')
+  const before = fs.readFileSync(dest)
+  const result = readEqClientLogFlag(dir)
+  assert.equal(result.enabled, false)
+  assert.deepEqual(fs.readFileSync(dest), before)
+})
+
+test('reset bounds uses the default overlay size and stays on screen', () => {
+  const displays = [{ workArea: { x: 0, y: 0, width: 1440, height: 900 } }]
+  const size = defaultSize('dps')
+  const placed = defaultBounds('dps', displays)
+  assert.equal(placed.width, size.width)
+  assert.equal(placed.height, size.height)
+  const kept = keepOnScreen({ x: -100000, y: -100000, width: size.width, height: size.height }, displays)
+  assert.ok(kept.x >= 0)
+  assert.ok(kept.y >= 0)
+})
+
+test('desktop live status uses the shared stream and reset-bounds IPC', () => {
+  const preload = fs.readFileSync(path.join(__dirname, 'preload.js'), 'utf8')
+  const main = fs.readFileSync(path.join(__dirname, 'main.js'), 'utf8')
+  const bar = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'src', 'LiveStatusBar.jsx'), 'utf8')
+  assert.match(preload, /resetOverlayBounds/)
+  assert.match(preload, /pickEqLogFile/)
+  assert.match(main, /eq:overlay-reset-bounds/)
+  assert.match(main, /eq:log-flag/)
+  assert.match(bar, /openParserStream/)
+  assert.equal(bar.includes('new EventSource'), false)
+})

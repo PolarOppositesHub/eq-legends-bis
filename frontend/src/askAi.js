@@ -54,7 +54,7 @@ const VIEW_LABELS = {
   mobs: 'Mobs',
   search: 'Item Search',
   parser: 'Parser',
-  alerts: 'Alerts',
+  alerts: 'Overlays & Alerts',
 }
 
 export const CLI_STATE_TEXT = {

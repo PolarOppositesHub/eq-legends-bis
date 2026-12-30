@@ -25,7 +25,7 @@ export const SHORTCUTS = [
   { key: 'k', tab: 'mobs', label: 'Mobs' },
   { key: 'i', tab: 'search', label: 'Item Search' },
   { key: 'p', tab: 'parser', label: 'Parser' },
-  { key: 'a', tab: 'alerts', label: 'Alerts' },
+  { key: 'a', tab: 'alerts', label: 'Overlays & Alerts' },
   { key: 'h', tab: 'keep', label: 'Keep Advisor' },
 ]
 

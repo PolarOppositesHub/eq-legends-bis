@@ -61,7 +61,8 @@ import {
 } from './itemUpgradeStats.js'
 import ParserTab from './ParserTab.jsx'
 import { openParserStream } from './parserApi.js'
-import { AlertsPanel } from './AlertsTab.jsx'
+import { LiveStatusBar } from './LiveStatusBar.jsx'
+import { OverlaysAlertsHub } from './OverlaysAlertsHub.jsx'
 import { CreditsDialog, WhatsNewDialog } from './parserChrome.jsx'
 import { WHATS_NEW_ID } from './parserView.js'
 import { AskAiControl } from './askAi.jsx'
@@ -3304,7 +3305,7 @@ export default function App() {
     { id: 'mobs', label: 'Mobs' },
     { id: 'search', label: 'Item Search' },
     { id: 'parser', label: 'Parser' },
-    { id: 'alerts', label: 'Alerts' },
+    { id: 'alerts', label: 'Overlays & Alerts' },
     { id: 'keep', label: 'Keep Advisor' },
   ]
   const simClassDecision = simulatorRecalcDecision(classes, characterLevel)
@@ -3475,6 +3476,11 @@ export default function App() {
         </div>
       )}
       {isDesktopApp ? <TitleBar /> : null}
+      <LiveStatusBar
+        logPath={parserLogPath}
+        onLogPath={setParserLogPath}
+        onOpenParser={() => setTab('parser')}
+      />
       <header className="app-header">
         <div>
           <h1>EQ Legends — BiS + Build Simulator</h1>
@@ -3578,7 +3584,7 @@ export default function App() {
             <span className="trio-value">{trioLabel}</span>
           </div>
 
-          <div className="panel" hidden={dashboardTab}>
+          <div className="panel" hidden={dashboardTab || tab === 'parser' || tab === 'alerts' || tab === 'keep'}>
             <div className="row">
               <div className="field" style={{ minWidth: '100%' }}>
                 <label>Classes (pick up to 3)</label>
@@ -4625,6 +4631,7 @@ export default function App() {
               onToggleGroup={() => setParserGroupCollapsed((open) => !open)}
               loadout={loadoutKey(classes, characterLevel)}
               onFightSummary={setParserSummary}
+              onManageOverlays={() => setTab('alerts')}
             />
           )}
 
@@ -4706,7 +4713,11 @@ export default function App() {
           )}
 
           {tab === 'alerts' && (
-            <AlertsPanel character={wishCharacter} />
+            <OverlaysAlertsHub
+              character={wishCharacter}
+              folder={eqInstallFolder}
+              loadout={loadoutKey(classes, characterLevel)}
+            />
           )}
 
           {tab === 'search' && (

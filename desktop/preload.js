@@ -30,6 +30,9 @@ contextBridge.exposeInMainWorld('eqDesktop', {
   setOverlayAppearance: (args) => ipcRenderer.invoke('eq:overlay-appearance', args),
   getOverlayState: () => ipcRenderer.invoke('eq:overlay-state'),
   getVideoMode: (args) => ipcRenderer.invoke('eq:video-mode', args),
+  getLogFlag: (args) => ipcRenderer.invoke('eq:log-flag', args),
+  resetOverlayBounds: (args) => ipcRenderer.invoke('eq:overlay-reset-bounds', args),
+  pickEqLogFile: () => ipcRenderer.invoke('eq:pick-eq-log-file'),
   onOverlayState: (cb) => {
     const listener = (_event, state) => {
       try { cb(state); } catch (_) { /* ignore */ }

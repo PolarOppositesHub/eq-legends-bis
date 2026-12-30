@@ -33,6 +33,26 @@ export const postParserLoad = (path) =>
 export const postParserLive = (body) =>
   req('/api/parser/live', { method: 'POST', body: JSON.stringify(body) })
 
+export const getParserLiveStatus = (path) => {
+  const q = new URLSearchParams()
+  if (path) q.set('path', path)
+  const qs = q.toString()
+  return req(`/api/parser/live-status${qs ? `?${qs}` : ''}`)
+}
+
+export const getParserLiveDiagnose = (path) => {
+  const q = new URLSearchParams()
+  if (path) q.set('path', path)
+  const qs = q.toString()
+  return req(`/api/parser/live-diagnose${qs ? `?${qs}` : ''}`)
+}
+
+export const postParserLiveTest = (nonce) =>
+  req('/api/parser/live-test', { method: 'POST', body: JSON.stringify({ nonce: nonce || '' }) })
+
+export const postParserLiveVerify = () =>
+  req('/api/parser/live-verify', { method: 'POST', body: JSON.stringify({}) })
+
 export const getParserFights = (character, options = {}) => {
   const q = new URLSearchParams()
   if (character) q.set('character', character)
@@ -168,7 +188,7 @@ export function parserStreamPath(events) {
 
 const STREAM_TYPES = [
   'hello', 'progress', 'fight', 'live', 'reset', 'upgrade', 'roster', 'message',
-  'alert', 'toast', 'loot', 'activity',
+  'alert', 'toast', 'loot', 'activity', 'live_test',
 ]
 
 /** Chromium HTTP/1.1 allows 6 sockets per origin. The main window uses one SSE. */
@@ -218,6 +238,11 @@ function ensureSharedSource() {
       dispatchStreamEvent(type, data, ev)
     })
   }
+  sharedSource.onopen = () => {
+    for (const sub of sharedSubs) {
+      if (typeof sub.handlers.onOpen === 'function') sub.handlers.onOpen()
+    }
+  }
   sharedSource.onerror = () => {
     for (const sub of sharedSubs) {
       if (typeof sub.handlers.onError === 'function') sub.handlers.onError()
@@ -228,6 +253,15 @@ function ensureSharedSource() {
 /** How many EventSource sockets this renderer currently holds. */
 export function parserStreamSocketCount() {
   return sharedSource ? 1 : 0
+}
+
+/** Shared SSE readyState: connecting, open, closed, or missing. */
+export function parserStreamReadyState() {
+  if (typeof EventSource === 'undefined') return 'missing'
+  if (!sharedSource) return 'closed'
+  if (sharedSource.readyState === 1) return 'open'
+  if (sharedSource.readyState === 0) return 'connecting'
+  return 'closed'
 }
 
 /** Test hook. Production callers leave the shared socket in place. */

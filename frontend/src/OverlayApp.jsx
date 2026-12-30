@@ -176,9 +176,10 @@ export default function OverlayApp() {
 
   return (
     <div
-      className="overlay-shell"
+      className={look.compact ? 'overlay-shell overlay-compact' : 'overlay-shell'}
       data-overlay-id={id || 'dps'}
       data-locked={locked ? '1' : '0'}
+      data-compact={look.compact ? '1' : '0'}
     >
       {locked ? null : (
         <header className="overlay-grip" style={gripStyle} data-testid="overlay-grip">

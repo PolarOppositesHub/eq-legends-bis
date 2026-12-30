@@ -50,7 +50,10 @@ test('the shortcut dialog lists every page and the home jumps are real pages', (
   assert.match(html, /data-testid="shortcut-list"/)
   for (const row of SHORTCUTS) {
     assert.match(html, new RegExp(`<kbd>${row.key}</kbd>`))
-    assert.match(html, new RegExp(row.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+    const escaped = row.label
+      .replace(/&/g, '&amp;')
+      .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    assert.match(html, new RegExp(escaped))
   }
   const lines = shortcutHelpLines()
   assert.match(lines[0], /Press \?/)

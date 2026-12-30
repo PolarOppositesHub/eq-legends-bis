@@ -1912,3 +1912,59 @@ button.linkish {
   padding: 0;
   text-align: left;
 }
+.live-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.65rem;
+  margin: 0 0 0.85rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.live-status-green { background: #1f6b3a; color: #f4e4a6; border-color: #2f8a4d; }
+.live-status-amber { background: #6b5310; color: #f4e4a6; border-color: #b8962e; }
+.live-status-muted { background: var(--chip); color: var(--muted); }
+.live-status-badge, .live-status-file, .live-status-age { font-size: 0.85rem; }
+.live-status-file { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-diagnose {
+  flex: 1 1 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel2);
+}
+.live-diagnose-head, .live-diagnose-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.live-diagnose ul { margin: 0.4rem 0; padding-left: 1.1rem; }
+.parser-overlay-link { margin: 0 0 0.65rem; }
+.hub-tabs { display: flex; gap: 0.35rem; margin: 0 0 0.75rem; }
+.hub-tabs button.active { border-color: var(--gold); color: var(--heading); }
+.overlay-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.55rem;
+  margin: 0.55rem 0 0.8rem;
+}
+.overlay-quick-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  background: var(--panel2);
+}
+.overlay-quick-card h3 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+.overlay-appearance-panel { margin-top: 0.4rem; }
+.overlay-compact .overlay-body, .overlay-compact .overlay-grip { padding: 0.25rem 0.4rem; }

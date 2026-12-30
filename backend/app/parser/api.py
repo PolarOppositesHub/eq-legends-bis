@@ -77,6 +77,10 @@ class LiveBody(BaseModel):
     backfill_seconds: float | None = Field(default=None, ge=0)
 
 
+class LiveTestBody(BaseModel):
+    nonce: str | None = None
+
+
 class PetBody(BaseModel):
     character: str
     pet: str
@@ -229,6 +233,27 @@ def post_live(body: LiveBody) -> dict[str, Any]:
         return service.start_live(path, from_end=body.from_end, backfill_seconds=body.backfill_seconds)
     except (FileNotFoundError, LogRejected, OSError, ValueError) as exc:
         raise _http_error(exc) from exc
+
+
+@router.get("/live-status")
+def get_live_status(path: str | None = None) -> dict[str, Any]:
+    return get_service().live_status(path)
+
+
+@router.get("/live-diagnose")
+def get_live_diagnose(path: str | None = None) -> dict[str, Any]:
+    return get_service().live_diagnose(path)
+
+
+@router.post("/live-test")
+def post_live_test(body: LiveTestBody | None = None) -> dict[str, Any]:
+    nonce = body.nonce if body is not None else None
+    return get_service().live_test(nonce or "")
+
+
+@router.post("/live-verify")
+def post_live_verify() -> dict[str, Any]:
+    return get_service().verify_tail()
 
 
 @router.get("/fights")

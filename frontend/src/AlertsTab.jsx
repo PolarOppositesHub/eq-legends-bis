@@ -15,7 +15,7 @@ function desktop() {
   return typeof window !== 'undefined' ? window.eqDesktop : null
 }
 
-export function AlertsPanel({ character }) {
+export function AlertsPanel({ character, embedded = false }) {
   const [rules, setRules] = useState([])
   const [share, setShare] = useState('')
   const [recent, setRecent] = useState([])
@@ -72,8 +72,8 @@ export function AlertsPanel({ character }) {
   }
 
   return (
-    <div className="panel" data-testid="alerts-panel">
-      <h2 style={{ marginTop: 0, fontSize: '1.1rem' }}>Alerts</h2>
+    <div className={embedded ? 'alerts-embedded' : 'panel'} data-testid="alerts-panel">
+      {embedded ? null : <h2 style={{ marginTop: 0, fontSize: '1.1rem' }}>Alerts</h2>}
       <p className="muted" style={{ marginTop: 0 }}>
         Built-in alerts use log lines the parser already reads. Charm break stays off.
         A shared string only adds rules. It does not delete rules you already have.
@@ -83,31 +83,50 @@ export function AlertsPanel({ character }) {
       <p className="note">{AUTO_HIDE_NOTE}</p>
       {notice ? <p className="warn-box" role="alert">{notice}</p> : null}
 
-      <div className="parser-toolbar">
-        <button type="button" onClick={() => openOverlay('dps')}>Open DPS meter</button>
-        <button type="button" onClick={() => openOverlay('heal')}>Open heal meter</button>
-        <button type="button" onClick={() => openOverlay('alert')}>Open alert banner</button>
-        <label>
-          Scope
-          <select aria-label="Overlay scope" value={scope} onChange={(event) => setScope(event.target.value)}>
-            <option value="fight">Fight</option>
-            <option value="zone">Zone</option>
-          </select>
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={closeToTray}
-            onChange={(event) => {
-              const next = event.target.checked
-              setCloseToTray(next)
-              desktop()?.setSettings?.({ closeToTray: next })
-            }}
-          />
-          Close to tray
-        </label>
-      </div>
-      <p className="muted">Lock, unlock, and appearance are on the Parser page. The window X quits unless Close to tray is checked. Settings has the same choice. Snap pulls a meter to the screen edge when you move it.</p>
+      {embedded ? (
+        <div className="parser-toolbar">
+          <label>
+            <input
+              type="checkbox"
+              checked={closeToTray}
+              onChange={(event) => {
+                const next = event.target.checked
+                setCloseToTray(next)
+                desktop()?.setSettings?.({ closeToTray: next })
+              }}
+            />
+            Close to tray
+          </label>
+        </div>
+      ) : (
+        <>
+          <div className="parser-toolbar">
+            <button type="button" onClick={() => openOverlay('dps')}>Open DPS meter</button>
+            <button type="button" onClick={() => openOverlay('heal')}>Open heal meter</button>
+            <button type="button" onClick={() => openOverlay('alert')}>Open alert banner</button>
+            <label>
+              Scope
+              <select aria-label="Overlay scope" value={scope} onChange={(event) => setScope(event.target.value)}>
+                <option value="fight">Fight</option>
+                <option value="zone">Zone</option>
+              </select>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={closeToTray}
+                onChange={(event) => {
+                  const next = event.target.checked
+                  setCloseToTray(next)
+                  desktop()?.setSettings?.({ closeToTray: next })
+                }}
+              />
+              Close to tray
+            </label>
+          </div>
+          <p className="muted">Open, lock, and appearance live on Overlays & Alerts. The window X quits unless Close to tray is checked. Settings has the same choice. Snap pulls a meter to the screen edge when you move it.</p>
+        </>
+      )}
 
       <ul className="alert-rules" data-testid="alert-rules">
         {rules.map((rule) => (
