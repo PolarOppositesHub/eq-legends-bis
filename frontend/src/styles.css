@@ -1305,6 +1305,36 @@ html[data-reduce-motion="1"] .load-bar-fill.indeterminate { animation: none; wid
 }
 .parser-allow-list, .parser-loadouts { margin: 0.3rem 0; padding-left: 1.1rem; }
 .parser-allow-list li, .parser-loadouts li { margin: 0.2rem 0; }
+.alert-rules {
+  list-style: none;
+  margin: 0.4rem 0 0.8rem;
+  padding: 0;
+}
+.alert-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  margin: 0.45rem 0;
+  padding: 0.35rem 0;
+}
+.alert-rule label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.alert-rule input[type="number"] {
+  width: 4.75rem;
+}
+.alert-rule select,
+.alert-rule input[type="text"],
+.alert-rule input:not([type]) {
+  min-width: 8rem;
+}
 .parser-actions { white-space: normal; }
 .parser-actions button { margin: 0.1rem 0.25rem 0.1rem 0; font-size: 0.75rem; }
 .parser-classes {

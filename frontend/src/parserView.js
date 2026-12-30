@@ -30,7 +30,27 @@ export const WHATS_NEW_POINTS = [
   'A meter restored after a monitor change is placed fully on a connected screen. Rapid open and close no longer leaves a second copy.',
   'Open overlays follow the Parser character and class loadout. Locked overlays stay click-through until you unlock them.',
   'Keep Advisor still reads the EQ log and the imported inventory file. Long item names and Epic notes wrap inside the compact window.',
+  'Live loot, experience, kills, and economy refresh Overview, Loot, Leveling, Raids, and Keep Advisor as the EQ log grows.',
+  'The Parser tab follows the newest live fight until you pick an older one. Follow live snaps back.',
+  'Manual and group loot lines are stored. Overlay windows share one live event stream so extra meters do not stall the app.',
 ]
+
+export function newestFightId(fights) {
+  const rows = Array.isArray(fights) ? fights : []
+  const first = rows.find((row) => row && row.id != null)
+  return first ? first.id : null
+}
+
+/** Live follow stays on until the user picks an older saved fight. */
+export function followLiveAfterSelect(selectedFightId, newestId) {
+  if (selectedFightId == null || newestId == null) return true
+  return selectedFightId === newestId
+}
+
+export function liveFightToSelect({ live, followLive, fights, selectedFightId }) {
+  if (!live || !followLive) return selectedFightId ?? null
+  return newestFightId(fights) ?? selectedFightId ?? null
+}
 
 export function currentClassText(current) {
   if (!current || typeof current !== 'object') return ''

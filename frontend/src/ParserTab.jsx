@@ -69,6 +69,9 @@ import {
   formatTargets,
   formatZone,
   currentClassText,
+  followLiveAfterSelect,
+  liveFightToSelect,
+  newestFightId,
   loadoutText,
   loadoutsFor,
   logOptionLabel,
@@ -439,6 +442,8 @@ export function ParserPanel({
   fights,
   selectedFightId,
   onSelectFight,
+  followLive = true,
+  onFollowLive,
   detail,
   detailStatus,
   mergePets,
@@ -786,6 +791,15 @@ export function ParserPanel({
             <div className="parser-detail-head">
               <h3 className="parser-subhead">Saved fights</h3>
               <span className="muted" data-testid="parser-history-count">{fightRows.length} saved</span>
+              {live && !followLive ? (
+                <button
+                  type="button"
+                  data-testid="parser-follow-live"
+                  onClick={() => onFollowLive && onFollowLive()}
+                >
+                  Follow live
+                </button>
+              ) : null}
             </div>
             {fightRows.length ? (
               <div className="parser-toolbar">
@@ -1178,6 +1192,7 @@ export default function ParserTab({
   const [logsStatus, setLogsStatus] = useState('loading')
   const [logsError, setLogsError] = useState('')
   const [live, setLive] = useState(false)
+  const [followLive, setFollowLive] = useState(true)
   const [liveBusy, setLiveBusy] = useState(false)
   const [loadingLog, setLoadingLog] = useState(false)
   const [upgrading, setUpgrading] = useState(false)
@@ -1208,11 +1223,19 @@ export default function ParserTab({
   const loadingRef = useRef(false)
   const upgradingRef = useRef(false)
   const mergeRef = useRef(mergePets)
+  const liveRef = useRef(live)
+  const followLiveRef = useRef(followLive)
+  const fightsRef = useRef(fights)
+  const onFightIdRef = useRef(onFightId)
   fightIdRef.current = fightId
   detailRef.current = detail
   loadingRef.current = loadingLog
   upgradingRef.current = upgrading
   mergeRef.current = mergePets
+  liveRef.current = live
+  followLiveRef.current = followLive
+  fightsRef.current = fights
+  onFightIdRef.current = onFightId
 
   const selected = useMemo(
     () => logs.find((log) => log.path === logPath) || null,
@@ -1371,14 +1394,33 @@ export default function ParserTab({
         const character = characterRef.current
         if (!character) return
         getParserFights(character, { limit: 200 })
-          .then((body) => setFights((prev) => upsertFights(prev, body?.fights)))
+          .then((body) => {
+            setFights((prev) => {
+              const next = upsertFights(prev, body?.fights)
+              const chosen = liveFightToSelect({
+                live: liveRef.current,
+                followLive: followLiveRef.current,
+                fights: next,
+                selectedFightId: fightIdRef.current,
+              })
+              if (chosen && chosen !== fightIdRef.current) onFightIdRef.current(chosen)
+              return next
+            })
+          })
           .catch(() => {})
         getParserRoster(character)
           .then((body) => setRoster(body || emptyRoster))
           .catch(() => {})
         const currentFight = fightIdRef.current
-        if (currentFight && !mergeKeyRef.current) {
-          getParserFight(currentFight, mergeRef.current)
+        const followId = liveFightToSelect({
+          live: liveRef.current,
+          followLive: followLiveRef.current,
+          fights: fightsRef.current,
+          selectedFightId: currentFight,
+        })
+        const reloadId = followId || currentFight
+        if (reloadId && !mergeKeyRef.current) {
+          getParserFight(reloadId, mergeRef.current)
             .then((body) => {
               if (mergeKeyRef.current) return
               detailRef.current = body
@@ -1431,7 +1473,10 @@ export default function ParserTab({
       },
       fight: () => scheduleFights(),
       live: (data) => {
-        if (data && typeof data.on === 'boolean') setLive(data.on)
+        if (data && typeof data.on === 'boolean') {
+          setLive(data.on)
+          if (data.on) setFollowLive(true)
+        }
       },
       reset: () => scheduleFights(),
       roster: () => scheduleFights(),
@@ -1467,6 +1512,7 @@ export default function ParserTab({
       } else {
         await postParserLive({ path: selected.path, on: true, from_end: true })
         setLive(true)
+        setFollowLive(true)
       }
     } catch (err) {
       setNotice(String(err?.message || err))
@@ -1483,7 +1529,9 @@ export default function ParserTab({
     setProgress({ active: true, done: false, pct: sizeRef.current ? 0 : null, lines: 0 })
     try {
       if (live) {
+        await postParserLive({ on: false })
         setLive(false)
+        setFollowLive(true)
       }
       const result = await postParserLoad(selected.path)
       setProgress({
@@ -1583,10 +1631,17 @@ export default function ParserTab({
       progress={progress}
       fights={fights}
       selectedFightId={fightId}
+      followLive={followLive}
+      onFollowLive={() => {
+        setFollowLive(true)
+        const newest = newestFightId(fightsRef.current)
+        if (newest) onFightId(newest)
+      }}
       onSelectFight={(id) => {
         mergeKeyRef.current = ''
         setMergeNote('')
         setNotice('')
+        setFollowLive(followLiveAfterSelect(id, newestFightId(fightsRef.current)))
         onFightId(id)
       }}
       timeline={timeline}

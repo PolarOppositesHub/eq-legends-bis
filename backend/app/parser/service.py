@@ -555,10 +555,12 @@ class ParserService:
             generation = int(row["generation"])
             seg = self._ensure_segmenter(file_id, generation, character)
             self.db.begin()
+            saw_loot = False
+            activity_kinds: set[str] = set()
             try:
                 for line in batch.lines:
                     _ts, event = classify_log_line(line.text)
-                    self._accept_parsed(
+                    inserted = self._accept_parsed(
                         file_id=file_id,
                         generation=generation,
                         offset=line.offset,
@@ -567,6 +569,12 @@ class ParserService:
                         event=event,
                         message=_log_message(line.text),
                     )
+                    if inserted and event is not None:
+                        if event.kind in {"loot", "give", "merge"}:
+                            saw_loot = True
+                            activity_kinds.add(event.kind)
+                        elif event.kind in {"xp", "level", "slain", "death", "zone"}:
+                            activity_kinds.add(event.kind)
                 if seg.fight is not None and seg.fight.open:
                     self.db.save_fight(file_id, generation, seg.fight)
                     self._emit_fight(seg.fight.summary())
@@ -576,6 +584,15 @@ class ParserService:
             except Exception:
                 self.db.conn.rollback()
                 raise
+            if not self._replaying:
+                if saw_loot:
+                    self.hub.publish({"type": "loot", "character": character})
+                if activity_kinds:
+                    self.hub.publish({
+                        "type": "activity",
+                        "character": character,
+                        "kinds": sorted(activity_kinds),
+                    })
             self._close_if_idle(seg, file_id, generation)
 
     def _close_if_idle(self, seg: Segmenter, file_id: int, generation: int) -> None:

@@ -109,9 +109,9 @@ export function AlertsPanel({ character }) {
       </div>
       <p className="muted">Lock, unlock, and appearance are on the Parser page. The window X quits unless Close to tray is checked. Settings has the same choice. Snap pulls a meter to the screen edge when you move it.</p>
 
-      <ul className="parser-loadouts" data-testid="alert-rules">
+      <ul className="alert-rules" data-testid="alert-rules">
         {rules.map((rule) => (
-          <li key={rule.id}>
+          <li key={rule.id} className="alert-rule">
             <label>
               <input
                 type="checkbox"

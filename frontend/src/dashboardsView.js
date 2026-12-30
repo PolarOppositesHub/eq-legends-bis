@@ -37,6 +37,19 @@ export function formatHours(hours) {
   return `${h}h ${m}m`
 }
 
+/** SSE types that should refresh Overview, Loot, Leveling, and Raids. */
+export const DASHBOARD_LIVE_EVENTS = ['loot', 'activity', 'fight', 'roster', 'reset', 'live']
+
+export function dashboardEventRefreshes(type) {
+  return DASHBOARD_LIVE_EVENTS.includes(String(type || ''))
+}
+
+export function debounceMs(kind) {
+  if (kind === 'dashboard') return 300
+  if (kind === 'fight') return 300
+  return 250
+}
+
 /** Live toasts only. A replay, or a payload that is not marked live, yields nothing. */
 export function toastsFromStream(event, options = {}) {
   const live = options.live !== false && event && event.live === true
