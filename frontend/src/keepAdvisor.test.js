@@ -6,10 +6,12 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { KeepAdvisorPanel } from './KeepAdvisorPanel.jsx'
 import {
   KEEP_FILTERS,
+  KEEP_LOOT_REFRESH_WARNING,
   epicLine,
   filterLootRows,
   flagLine,
   inventoryNames,
+  keepLootRefreshResult,
   verdictClass,
 } from './keepAdvisor.js'
 import { OVERLAY_CHOICES, overlayIdFromSearch } from './overlayView.js'
@@ -61,4 +63,52 @@ test('keep advisor is an overlay choice, a shortcut, and an in-app page', () => 
   const overlay = readFileSync(new URL('./OverlayApp.jsx', import.meta.url), 'utf8')
   assert.match(overlay, /id === 'keep'/)
   assert.match(overlay, /KeepAdvisorPanel/)
+})
+
+test('KeepAdvisorPanel keeps the last loot list on a failed or stale refresh', () => {
+  const previous = [{ item: 'Bone Chips' }, { item: 'Rusty Dagger' }]
+  const failed = keepLootRefreshResult({
+    requestSeq: 2,
+    latestSeq: 2,
+    failed: true,
+    previousLoot: previous,
+  })
+  assert.equal(failed.apply, true)
+  assert.deepEqual(failed.loot, previous)
+  assert.equal(failed.warning, KEEP_LOOT_REFRESH_WARNING)
+
+  const bodyError = keepLootRefreshResult({
+    requestSeq: 3,
+    latestSeq: 3,
+    body: { error: 'database is locked', loot: [] },
+    previousLoot: previous,
+  })
+  assert.deepEqual(bodyError.loot, previous)
+  assert.equal(bodyError.warning, 'database is locked')
+
+  const stale = keepLootRefreshResult({
+    requestSeq: 1,
+    latestSeq: 2,
+    body: { loot: [{ item: 'Older Drop' }] },
+    previousLoot: previous,
+  })
+  assert.equal(stale.apply, false)
+  assert.deepEqual(stale.loot, previous)
+
+  const fresh = keepLootRefreshResult({
+    requestSeq: 4,
+    latestSeq: 4,
+    body: { loot: [{ item: 'Cloak of Flames' }] },
+    previousLoot: previous,
+  })
+  assert.equal(fresh.apply, true)
+  assert.deepEqual(fresh.loot, [{ item: 'Cloak of Flames' }])
+  assert.equal(fresh.warning, '')
+
+  const panel = readFileSync(new URL('./KeepAdvisorPanel.jsx', import.meta.url), 'utf8')
+  assert.match(panel, /keepLootRefreshResult/)
+  assert.match(panel, /lootSeqRef/)
+  assert.match(panel, /keep-loot-warning/)
+  assert.equal(panel.includes('setLoot([])'), true)
+  assert.equal(/catch\(\(\) => \{\s*if \(!cancel\) setLoot\(\[\]\)/.test(panel), false)
 })

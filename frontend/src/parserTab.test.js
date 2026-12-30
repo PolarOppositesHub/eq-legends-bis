@@ -336,23 +336,28 @@ test('pets scope with merge pets totals the pet rows on screen', () => {
   assert.equal(visibleRate(sourcesForScope(detail, 'pets'), 30), 20 / 30)
 })
 
-test("what's new dialog shows the 1.1.25 notes", () => {
+test("what's new dialog shows the 1.1.26 notes", () => {
   const html = markup(React.createElement(WhatsNewDialog, { onClose: noop }))
   assert.match(html, /data-testid="whats-new-dialog"/)
-  assert.equal(WHATS_NEW_TITLE, "What's new in 1.1.25")
-  assert.match(html, /<h2>What&#x27;s new in 1\.1\.25<\/h2>/)
-  assert.match(html, /five workspaces/)
-  assert.match(html, /Con \/ Target/)
-  assert.match(html, /Will attack/)
-  assert.equal(/<h2>What&#x27;s new in 1\.1\.24<\/h2>/.test(html), false)
+  assert.equal(WHATS_NEW_TITLE, "What's new in 1.1.26")
+  assert.match(html, /<h2>What&#x27;s new in 1\.1\.26<\/h2>/)
+  assert.match(html, /newest live loot first/)
+  assert.match(html, /Keep Advisor/)
+  assert.match(html, /overlay windows that are already open/)
+  assert.equal(/<h2>What&#x27;s new in 1\.1\.25<\/h2>/.test(html), false)
   assert.equal(html.includes('Nektropos Castle'), false)
 })
 
-test('overlays panel re-sends character and loadout to windows that are already open', () => {
-  const src = readFileSync(new URL('./OverlaysPanel.jsx', import.meta.url), 'utf8')
-  assert.match(src, /character, loadout/)
-  assert.match(src, /desk.openOverlay/)
-  assert.match(src, /row\?\.open/)
+test('App re-sends character and loadout to overlay windows that are already open', () => {
+  const app = readFileSync(new URL('./App.jsx', import.meta.url), 'utf8')
+  const overlays = readFileSync(new URL('./OverlaysPanel.jsx', import.meta.url), 'utf8')
+  assert.match(app, /overlayRetargetRequests/)
+  assert.match(app, /overlayTargetKey\(wishCharacter, loadout\)/)
+  assert.match(app, /desk\.openOverlay\(payload\)/)
+  assert.match(app, /wishCharacter, classes, characterLevel/)
+  assert.equal(overlays.includes('syncedTarget'), false)
+  assert.equal(overlays.includes('overlayRetargetRequests'), false)
+  assert.match(overlays, /character: character \|\| ''/)
 })
 
 test('overlays panel shows the borderless note and an exclusive-fullscreen warning', () => {

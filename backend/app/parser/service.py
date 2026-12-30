@@ -1649,7 +1649,7 @@ class ParserService:
 
         character = character.strip()
         with self.read_guard():
-            rows = self.db.list_loot(character, limit=limit, offset=0)
+            rows = self.db.list_loot(character, limit=limit, offset=0, newest=True)
             rates = drop_rates(self.db.loot_counts_by_mob(character), self.db.slain_counts_by_mob(character))
             bis_keys, wish_keys, pos_keys, favourite_keys = self._notable_sets(character, wishes)
             grade = self._mote_min_grade()
@@ -1858,7 +1858,7 @@ class ParserService:
         character = character.strip()
         with self.read_guard():
             fights = self.db.list_fights(character=character, limit=30)
-            loots = self.db.list_loot(character, limit=8)
+            loots = self.db.list_loot(character, limit=8, newest=True)
             slain = self.db.list_your_slain(character, limit=8)
             considers = self.db.list_consider(character, limit=1)
             if wishes is not None:

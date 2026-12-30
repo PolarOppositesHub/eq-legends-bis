@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.25'
+export const WHATS_NEW_ID = '1.1.26'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.25"
+export const WHATS_NEW_TITLE = "What's new in 1.1.26"
 
 export const WHATS_NEW_POINTS = [
-  'The left menu is five workspaces: Live Play, Overlays & Alerts, Build & BiS, Character, and World & Reference. Every previous page is a pill at the top of its workspace.',
-  'Overview stays the landing page. Quick jumps, Parser Manage Overlays, keyboard shortcuts, and a saved session still open the same page.',
-  'The Con / Target card and overlay show faction from the consider line. Scowls and Threateningly are red and say Will attack. The other standings are white and say Won\'t attack.',
-  'Desktop packaging keeps the full item-name list, including the Kunark names.',
+  'Keep Advisor, the Loot tab, and Overview Recent drops show the newest live loot first, even after a long log.',
+  'Keep Advisor keeps the last loot list if a refresh fails, and a slower earlier poll cannot replace a newer one.',
+  'Switching characters updates overlay windows that are already open, including Keep Advisor, DPS, Heal, Con / Target, XP, and Buffs.',
+  'Loot character matching ignores letter case, so zasariz and Zasariz read the same drops.',
 ]
 
 export function newestFightId(fights) {

@@ -1309,21 +1309,37 @@ class ParserDB:
             return None
         return data if isinstance(data, dict) else None
 
-    def _list_economy(self, table: str, character: str | None, limit: int, offset: int) -> list[sqlite3.Row]:
+    def _list_economy(
+        self,
+        table: str,
+        character: str | None,
+        limit: int,
+        offset: int,
+        newest: bool = False,
+    ) -> list[sqlite3.Row]:
         if table not in {"loot_events", "give_events", "merge_events"}:
             raise ValueError(table)
         sql = f"SELECT * FROM {table}"
         args: list = []
         if character:
-            sql += " WHERE character=?"
+            sql += " WHERE character=? COLLATE NOCASE"
             args.append(character)
-        sql += " ORDER BY COALESCE(ts, ''), offset LIMIT ? OFFSET ?"
+        if newest:
+            sql += " ORDER BY COALESCE(ts, '') DESC, offset DESC, rowid DESC LIMIT ? OFFSET ?"
+        else:
+            sql += " ORDER BY COALESCE(ts, ''), offset LIMIT ? OFFSET ?"
         args.extend([limit, offset])
         return list(self.conn.execute(sql, args))
 
-    def list_loot(self, character: str | None = None, limit: int = 500, offset: int = 0) -> list[dict]:
+    def list_loot(
+        self,
+        character: str | None = None,
+        limit: int = 500,
+        offset: int = 0,
+        newest: bool = False,
+    ) -> list[dict]:
         rows = []
-        for row in self._list_economy("loot_events", character, limit, offset):
+        for row in self._list_economy("loot_events", character, limit, offset, newest=newest):
             rows.append({
                 "ts": row["ts"],
                 "character": row["character"],

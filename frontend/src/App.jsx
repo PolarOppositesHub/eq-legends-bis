@@ -63,6 +63,7 @@ import ParserTab from './ParserTab.jsx'
 import { openParserStream } from './parserApi.js'
 import { LiveStatusBar } from './LiveStatusBar.jsx'
 import { OverlaysAlertsHub } from './OverlaysAlertsHub.jsx'
+import { overlayRetargetRequests, overlayTargetKey } from './overlayView.js'
 import { CreditsDialog, WhatsNewDialog } from './parserChrome.jsx'
 import { WHATS_NEW_ID } from './parserView.js'
 import {
@@ -1219,6 +1220,7 @@ export default function App() {
   const sessionReadyRef = useRef(false)
   const bisRunEpochRef = useRef(0)
   const workspaceSnapshotRef = useRef(null)
+  const overlayTargetRef = useRef(null)
   const [sessionReady, setSessionReady] = useState(false)
   const [resetArmed, setResetArmed] = useState(false)
   const ensuredImagesRef = useRef(new Set())
@@ -3260,6 +3262,30 @@ export default function App() {
     currencyCharacter,
     inventorySource: importMeta?.source || '',
   })
+
+  useEffect(() => {
+    const loadout = loadoutKey(classes, characterLevel)
+    const next = overlayTargetKey(wishCharacter, loadout)
+    if (overlayTargetRef.current == null) {
+      overlayTargetRef.current = next
+      return undefined
+    }
+    if (overlayTargetRef.current === next) return undefined
+    overlayTargetRef.current = next
+    const desk = typeof window !== 'undefined' ? window.eqDesktop : null
+    if (!desk?.getOverlayState || !desk?.openOverlay) return undefined
+    let cancel = false
+    desk.getOverlayState().then((state) => {
+      if (cancel || !state) return
+      for (const payload of overlayRetargetRequests(state, {
+        character: wishCharacter || '',
+        loadout,
+      })) {
+        desk.openOverlay(payload).catch(() => {})
+      }
+    }).catch(() => {})
+    return () => { cancel = true }
+  }, [wishCharacter, classes, characterLevel])
 
   useEffect(() => {
     setError('')

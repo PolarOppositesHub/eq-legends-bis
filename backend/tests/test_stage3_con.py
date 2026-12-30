@@ -75,8 +75,8 @@ FACTIONS = (
 
 
 class ConsiderFactionTests(unittest.TestCase):
-    def test_version_is_1_1_25(self):
-        self.assertEqual(__version__, "1.1.25")
+    def test_version_is_1_1_26(self):
+        self.assertEqual(__version__, "1.1.26")
 
     def test_all_nine_faction_levels_and_will_attack(self):
         for line, faction, will_attack, difficulty in FACTIONS:

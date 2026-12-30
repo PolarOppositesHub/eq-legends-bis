@@ -16,6 +16,8 @@ import {
   overlayChromeStyle,
   overlayCloseControl,
   overlayIdFromSearch,
+  overlayRetargetRequests,
+  overlayTargetKey,
 } from './overlayView.js'
 
 test('zone meter rows sum damage and heals and leave DPS off', () => {
@@ -119,6 +121,27 @@ test('overlay route ids include the meters and the tracking cards', () => {
   assert.equal(overlayIdFromSearch('?overlay=buffs'), 'buffs')
   assert.equal(overlayIdFromSearch('?overlay=keep'), 'keep')
   assert.equal(overlayIdFromSearch('?overlay=nope'), '')
+})
+
+test('open overlays retarget when the character or loadout changes', () => {
+  assert.equal(overlayTargetKey('Zasariz', 'WIZ / ENC / MAG · 50'), 'Zasariz\nWIZ / ENC / MAG · 50')
+  const requests = overlayRetargetRequests({
+    dps: { open: true, scope: 'fight' },
+    heal: { open: true, scope: 'zone' },
+    buffs: { open: false, scope: 'fight' },
+    xp: { open: true },
+    con: { open: true, scope: 'fight' },
+    keep: { open: true },
+    alert: { open: false },
+  }, { character: 'Amop', loadout: 'CLR · 50' })
+  assert.deepEqual(requests.map((row) => row.id), ['dps', 'heal', 'xp', 'con', 'keep'])
+  assert.equal(requests.every((row) => row.character === 'Amop' && row.loadout === 'CLR · 50'), true)
+  assert.equal(requests.find((row) => row.id === 'heal').scope, 'zone')
+  const app = readFileSync(new URL('./App.jsx', import.meta.url), 'utf8')
+  assert.match(app, /overlayRetargetRequests/)
+  assert.match(app, /overlayTargetRef/)
+  const overlays = readFileSync(new URL('./OverlaysPanel.jsx', import.meta.url), 'utf8')
+  assert.equal(overlays.includes('syncedTarget'), false)
 })
 
 test('meter polls back off when the parser is busy and overlays can listen for alerts only', () => {
