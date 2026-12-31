@@ -23,7 +23,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
-from .paths import APP_ROOT
+from .paths import APP_ROOT, cache_read_dirs, cache_write_dir
+from .wiki_http import http_get
 
 GUIDES_DIR = APP_ROOT / "data" / "quest-guides"
 USER_AGENT = "EQ-Legends-BiS/1.0.5 (local; Josh Monroe)"
@@ -214,13 +215,8 @@ def wiki_urls_for_quest(quest_name: str) -> list[str]:
     return out
 
 
-def _http_get(url: str, timeout: float = 20.0) -> bytes | None:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read()
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError):
-        return None
+def _http_get(url: str, timeout: float = 12.0) -> bytes | None:
+    return http_get(url, timeout=timeout, user_agent=USER_AGENT, accept="*/*")
 
 
 class _TextExtractor(HTMLParser):
@@ -1411,26 +1407,35 @@ def _attach_prerequisites(
     return g
 
 
+def _guides_write_dir() -> Path:
+    return cache_write_dir("quest-guides")
+
+
 def cache_path(quest_name: str) -> Path:
+    folder = _guides_write_dir()
     try:
-        GUIDES_DIR.mkdir(parents=True, exist_ok=True)
+        folder.mkdir(parents=True, exist_ok=True)
     except OSError:
         pass
-    return GUIDES_DIR / f"{_slug(quest_name)}.json"
+    return folder / f"{_slug(quest_name)}.json"
 
 
 def load_cached_guide(quest_name: str) -> dict[str, Any] | None:
-    try:
-        path = cache_path(quest_name)
+    slug = _slug(quest_name)
+    for folder in cache_read_dirs("quest-guides"):
+        path = folder / f"{slug}.json"
         if not path.is_file():
-            return None
-        data = json.loads(path.read_text(encoding="utf-8"))
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
         # Stale schema (pre zone/mob collect wording) — force refresh
         if int(data.get("format_version") or 0) != GUIDE_FORMAT_VERSION:
-            return None
-        return data
-    except Exception:
-        return None
+            continue
+        if isinstance(data, dict):
+            return data
+    return None
 
 
 def _write_cached_guide(quest_name: str, guide: dict[str, Any]) -> None:

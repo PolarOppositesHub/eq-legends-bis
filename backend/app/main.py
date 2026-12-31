@@ -684,7 +684,16 @@ def api_mob_detail(body: MobDetailRequest):
     try:
         return mh.mob_detail(name, fetch=bool(body.fetch))
     except Exception as e:
-        raise HTTPException(500, f"mob detail failed: {e}") from e
+        return {
+            "name": name,
+            "kinds": [],
+            "kind_labels": [],
+            "fields": {},
+            "drops": [],
+            "drop_count": 0,
+            "error": f"mob detail unavailable: {e}",
+            "note": "Local catalog lookup failed. No invented mob stats.",
+        }
 
 
 @app.get("/api/keep-advisor")

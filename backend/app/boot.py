@@ -5,6 +5,7 @@ Importing the planner, parser, and catalog stays on a background thread.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import threading
@@ -101,7 +102,10 @@ class BootApp:
                 "booting": True,
             })
             return
-        if not _ready.wait(60):
+        # wait() is blocking; keep it off the event loop so health and other
+        # requests can still be answered while the catalog imports.
+        ready = await asyncio.to_thread(_ready.wait, 60)
+        if not ready:
             await _drain(receive)
             await _send_json(send, 503, {"ok": False, "error": "starting"})
             return

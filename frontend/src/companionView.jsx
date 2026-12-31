@@ -231,6 +231,8 @@ export function CompanionPanel({
     <div className="dashboard-grid" data-testid="companion-panel">
       <p className="muted">Loadout {loadout || 'unknown'}. Entries that depend on class or level stay on this loadout.</p>
       {notice ? <p className="warn">{notice}</p> : null}
+      {buffs.error ? <p className="error">{buffs.error}</p> : null}
+      {respawns.error ? <p className="error">{respawns.error}</p> : null}
       <section className="dashboard-card">
         <h3>Buff and debuff timers</h3>
         <p className="muted">{buffs.body?.note || COMPANION_BUFF_NOTE}</p>
@@ -362,6 +364,7 @@ export function MapsPanel({ character = '' }) {
       <section className="dashboard-card">
         <h3>Maps</h3>
         <p className="muted">{maps.body?.note || COMPANION_MAP_NOTE}</p>
+        {maps.error ? <p className="error">{maps.error}</p> : null}
         {!who ? <p>Choose a character log in the Parser.</p> : null}
         <ul className="dashboard-list">
           {(maps.body?.zones || []).map((zone) => (

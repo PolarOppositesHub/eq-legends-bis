@@ -15,7 +15,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
-from .paths import APP_ROOT, decoded_dir
+from .paths import APP_ROOT, cache_read_dirs, cache_write_dir, decoded_dir
+from .wiki_http import http_get, ssl_context
 
 USER_AGENT = "EQ-Legends-BiS/1.0.12 (local; mobs-hub)"
 KINDS = ("raid", "mini_boss", "named", "standard", "merchant")
@@ -406,43 +407,35 @@ def _drops_by_mob() -> dict[str, list[dict[str, Any]]]:
 
 
 def _ssl_context():
-    try:
-        import ssl
-        import certifi
-        return ssl.create_default_context(cafile=certifi.where())
-    except Exception:
-        try:
-            import ssl
-            return ssl.create_default_context()
-        except Exception:
-            return None
+    return ssl_context()
 
 
-def _http_get(url: str, timeout: float = 25.0) -> bytes | None:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    ctx = _ssl_context()
-    try:
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-            return resp.read()
-    except Exception:
-        return None
+def _http_get(url: str, timeout: float = 12.0) -> bytes | None:
+    return http_get(url, timeout=timeout, user_agent=USER_AGENT, accept="*/*")
 
 
 def _mob_cache_dir() -> Path:
-    return APP_ROOT / "data" / "eqlwiki-mob-cache"
+    return cache_write_dir("eqlwiki-mob-cache")
+
+
+def _mob_cache_slug(name: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9]+", "-", (name or "").strip()).strip("-").lower() or "mob"
 
 
 def _mob_cache_path(name: str) -> Path:
-    slug = re.sub(r"[^a-zA-Z0-9]+", "-", (name or "").strip()).strip("-").lower() or "mob"
-    return _mob_cache_dir() / f"{slug}.json"
+    return _mob_cache_dir() / f"{_mob_cache_slug(name)}.json"
 
 
 def _load_mob_cache(name: str) -> dict[str, Any] | None:
-    path = _mob_cache_path(name)
-    if not path.is_file():
-        return None
-    data = _load_json(path)
-    return data if isinstance(data, dict) else None
+    slug = _mob_cache_slug(name)
+    for folder in cache_read_dirs("eqlwiki-mob-cache"):
+        path = folder / f"{slug}.json"
+        if not path.is_file():
+            continue
+        data = _load_json(path)
+        if isinstance(data, dict):
+            return data
+    return None
 
 
 def _write_mob_cache(name: str, payload: dict[str, Any]) -> None:

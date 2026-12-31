@@ -1,23 +1,45 @@
 const BASE = ''
 
 async function req(path, opts = {}) {
-  const res = await fetch(`${BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
-    ...opts,
-  })
-  if (!res.ok) {
-    let detail = res.statusText
-    try {
-      const body = await res.json()
-      detail = body.detail || JSON.stringify(body)
-    } catch (_) {
-      /* keep status text */
-    }
-    const error = new Error(typeof detail === 'string' ? detail : 'Parser request failed')
-    error.status = res.status
-    throw error
+  const timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : 20000
+  const { timeoutMs: _ignored, signal: userSignal, ...fetchOpts } = opts
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  const onUserAbort = () => controller.abort()
+  if (userSignal) {
+    if (userSignal.aborted) controller.abort()
+    else userSignal.addEventListener('abort', onUserAbort, { once: true })
   }
-  return res.json()
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      headers: { 'Content-Type': 'application/json', ...(fetchOpts.headers || {}) },
+      ...fetchOpts,
+      signal: controller.signal,
+    })
+    if (!res.ok) {
+      let detail = res.statusText
+      try {
+        const body = await res.json()
+        detail = body.detail || JSON.stringify(body)
+      } catch (_) {
+        /* keep status text */
+      }
+      const error = new Error(typeof detail === 'string' ? detail : 'Parser request failed')
+      error.status = res.status
+      throw error
+    }
+    return res.json()
+  } catch (err) {
+    if (err && (err.name === 'AbortError' || controller.signal.aborted)) {
+      const error = new Error(`Parser request timed out: ${path}`)
+      error.status = 0
+      throw error
+    }
+    throw err
+  } finally {
+    clearTimeout(timer)
+    if (userSignal) userSignal.removeEventListener('abort', onUserAbort)
+  }
 }
 
 export const getParserConfig = () => req('/api/parser/config')
@@ -28,7 +50,7 @@ export const postParserConfig = (body) =>
 export const getParserLogs = () => req('/api/parser/logs')
 
 export const postParserLoad = (path) =>
-  req('/api/parser/load', { method: 'POST', body: JSON.stringify({ path }) })
+  req('/api/parser/load', { method: 'POST', body: JSON.stringify({ path }), timeoutMs: 120000 })
 
 export const postParserLive = (body) =>
   req('/api/parser/live', { method: 'POST', body: JSON.stringify(body) })

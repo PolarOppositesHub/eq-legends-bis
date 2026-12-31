@@ -537,9 +537,19 @@ export function RaidsPanel({ character, onSelectMob }) {
     setTick((n) => n + 1)
   }
   const openMob = async (name) => {
-    const detail = await getDashboardMob(character, name)
-    setPage(detail)
-    if (onSelectMob) onSelectMob(name)
+    try {
+      const detail = await getDashboardMob(character, name)
+      setPage(detail)
+      if (onSelectMob) onSelectMob(name)
+    } catch (err) {
+      setPage({
+        name,
+        drop_rate_text: 'unknown',
+        wiki_level_note: String(err.message || err),
+        your_considers: [],
+        your_loots: [],
+      })
+    }
   }
   return (
     <div className="panel dashboard-panel" data-testid="raids-panel">

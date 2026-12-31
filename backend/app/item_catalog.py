@@ -16,7 +16,8 @@ from pathlib import Path
 from typing import Any
 
 from .item_names import canonical_item_name, item_id_text, owned_name_key
-from .paths import APP_ROOT, decoded_dir, image_seed_dirs, images_dir
+from .paths import APP_ROOT, cache_read_dirs, cache_write_dir, decoded_dir, image_seed_dirs, images_dir
+from .wiki_http import http_get, ssl_context
 
 USER_AGENT = "EQLegendsBiS/1.0.10 (local; josh; item-icon-cache)"
 
@@ -1441,7 +1442,7 @@ def catalog_coverage() -> dict[str, Any]:
 
 
 def _wiki_item_cache_dir() -> Path:
-    return APP_ROOT / "data" / "eqlwiki-item-cache"
+    return cache_write_dir("eqlwiki-item-cache")
 
 
 def _wiki_item_cache_path(name: str) -> Path:
@@ -1449,14 +1450,18 @@ def _wiki_item_cache_path(name: str) -> Path:
 
 
 def _load_wiki_item_cache(name: str) -> dict[str, Any] | None:
-    path = _wiki_item_cache_path(name)
-    if not path.is_file():
-        return None
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return None
-    return data if isinstance(data, dict) else None
+    slug = _slug(name)
+    for folder in cache_read_dirs("eqlwiki-item-cache"):
+        path = folder / f"{slug}.json"
+        if not path.is_file():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(data, dict):
+            return data
+    return None
 
 
 def _write_wiki_item_cache(name: str, payload: dict[str, Any]) -> None:
@@ -1769,28 +1774,11 @@ def _copy_seed_into_cache(name: str) -> Path | None:
 
 
 def _ssl_context():
-    try:
-        import ssl
-        import certifi
-
-        return ssl.create_default_context(cafile=certifi.where())
-    except Exception:
-        try:
-            import ssl
-
-            return ssl.create_default_context()
-        except Exception:
-            return None
+    return ssl_context()
 
 
-def _http_get(url: str, timeout: float = 20.0) -> bytes | None:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    ctx = _ssl_context()
-    try:
-        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-            return resp.read()
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError, OSError):
-        return None
+def _http_get(url: str, timeout: float = 12.0) -> bytes | None:
+    return http_get(url, timeout=timeout, user_agent=USER_AGENT, accept="*/*")
 
 
 def _wiki_urls_for_item(it: dict[str, Any]) -> list[str]:

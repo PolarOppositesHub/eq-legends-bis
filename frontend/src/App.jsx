@@ -1158,6 +1158,7 @@ export default function App() {
   const [questLoading, setQuestLoading] = useState(false)
   const [questDetail, setQuestDetail] = useState(null)
   const [questDetailLoading, setQuestDetailLoading] = useState(false)
+  const [questDetailError, setQuestDetailError] = useState('')
   const [selectedQuestName, setSelectedQuestName] = useState('')
   const [questListCollapsed, setQuestListCollapsed] = useState(false)
   const [questRewardUpgrade, setQuestRewardUpgrade] = useState(0)
@@ -1168,6 +1169,7 @@ export default function App() {
   const [mobLoading, setMobLoading] = useState(false)
   const [mobDetail, setMobDetail] = useState(null)
   const [mobDetailLoading, setMobDetailLoading] = useState(false)
+  const [mobDetailError, setMobDetailError] = useState('')
   const [selectedMobName, setSelectedMobName] = useState('')
   const [mobListCollapsed, setMobListCollapsed] = useState(false)
 
@@ -1207,6 +1209,8 @@ export default function App() {
   const [wikiConfirm, setWikiConfirm] = useState(null)
   const wikiConfirmRef = useRef(null)
   const itemDetailSeqRef = useRef(0)
+  const mobDetailSeqRef = useRef(0)
+  const questDetailSeqRef = useRef(0)
   const searchSelectedAtRef = useRef(0)
   const itemDetailPanelRef = useRef(null)
   const dropItemCacheRef = useRef(new Map())
@@ -3100,22 +3104,40 @@ export default function App() {
   const loadQuestDetail = useCallback(async (questName) => {
     const n = (questName || '').trim()
     if (!n) return
+    const seq = ++questDetailSeqRef.current
     setQuestDetailLoading(true)
     setSelectedQuestName(n)
+    setQuestDetailError('')
     setError('')
+    const inv = importMeta?.all_items || []
     try {
-      const inv = importMeta?.all_items || []
-      const d = await getQuestDetail({
+      const local = await getQuestDetail({
         name: n,
-        fetch: true,
+        fetch: false,
         inventory_items: inv,
       })
-      setQuestDetail(d)
+      if (questDetailSeqRef.current !== seq) return
+      setQuestDetail(local)
+      setQuestDetailLoading(false)
+      try {
+        const d = await getQuestDetail({
+          name: n,
+          fetch: true,
+          inventory_items: inv,
+        })
+        if (questDetailSeqRef.current !== seq) return
+        setQuestDetail(d)
+      } catch (wikiErr) {
+        if (questDetailSeqRef.current !== seq) return
+        setQuestDetailError(`eqlwiki steps unavailable: ${wikiErr.message || wikiErr}`)
+      }
     } catch (e) {
+      if (questDetailSeqRef.current !== seq) return
       setQuestDetail(null)
+      setQuestDetailError(String(e.message || e))
       setError(String(e.message || e))
     } finally {
-      setQuestDetailLoading(false)
+      if (questDetailSeqRef.current === seq) setQuestDetailLoading(false)
     }
   }, [importMeta])
 
@@ -3150,17 +3172,41 @@ export default function App() {
   const loadMobDetail = useCallback(async (mobName) => {
     const n = (mobName || '').trim()
     if (!n) return
+    const seq = ++mobDetailSeqRef.current
     setMobDetailLoading(true)
     setSelectedMobName(n)
+    setMobDetailError('')
     setError('')
     try {
-      const d = await getMobDetail({ name: n, fetch: true })
-      setMobDetail(d)
+      const local = await getMobDetail({ name: n, fetch: false })
+      if (mobDetailSeqRef.current !== seq) return
+      if (local?.error) {
+        setMobDetail(null)
+        setMobDetailError(String(local.error))
+        setError(String(local.error))
+        return
+      }
+      setMobDetail(local)
+      setMobDetailLoading(false)
+      try {
+        const d = await getMobDetail({ name: n, fetch: true })
+        if (mobDetailSeqRef.current !== seq) return
+        if (d?.error) {
+          setMobDetailError(String(d.error))
+          return
+        }
+        setMobDetail(d)
+      } catch (wikiErr) {
+        if (mobDetailSeqRef.current !== seq) return
+        setMobDetailError(`eqlwiki detail unavailable: ${wikiErr.message || wikiErr}`)
+      }
     } catch (e) {
+      if (mobDetailSeqRef.current !== seq) return
       setMobDetail(null)
+      setMobDetailError(String(e.message || e))
       setError(String(e.message || e))
     } finally {
-      setMobDetailLoading(false)
+      if (mobDetailSeqRef.current === seq) setMobDetailLoading(false)
     }
   }, [])
 
@@ -4262,6 +4308,7 @@ export default function App() {
                     <p className="muted">Select a quest to view steps, prerequisites, and inventory checks.</p>
                   )}
                   {questDetailLoading && <p className="muted">Loading quest…</p>}
+                  {questDetailError ? <p className="error">{questDetailError}</p> : null}
                   {questDetail && !questDetailLoading && (
                     <>
                       <div className="item-name">
@@ -4587,6 +4634,7 @@ export default function App() {
                     <p className="muted">Select a mob to view zone, level, and known drops.</p>
                   )}
                   {mobDetailLoading && <p className="muted">Loading mob…</p>}
+                  {mobDetailError ? <p className="error">{mobDetailError}</p> : null}
                   {mobDetail && !mobDetailLoading && (
                     <>
                       <div className="item-name">
