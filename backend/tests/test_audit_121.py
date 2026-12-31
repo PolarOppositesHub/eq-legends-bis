@@ -26,7 +26,7 @@ def _names(result: dict) -> dict[str, str]:
 
 class Audit121Tests(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(__version__, "1.1.27")
+        self.assertEqual(__version__, "1.1.28")
 
     def test_catalog_has_audit_items_and_repaired_haste(self):
         rows = json.loads((DECODED / "aggregate.json").read_text(encoding="utf-8"))

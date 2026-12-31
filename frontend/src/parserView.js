@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.27'
+export const WHATS_NEW_ID = '1.1.28'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.27"
+export const WHATS_NEW_TITLE = "What's new in 1.1.28"
 
 export const WHATS_NEW_POINTS = [
-  'The Con / Target overlay and Overview Con card update as soon as you consider a mob.',
-  'Overlay and dashboard refreshes no longer fail with a temporary "rebuilding" error while the live log is being read.',
-  'The XP overlay shows your level, XP percent with a progress bar, and trio, plus session %/hr, time to level, the last 30 minutes %/hr, kills to level, and your last XP gain.',
-  'New XP overlay windows open a little larger. Consider lines with unusual spacing around the dashes are read correctly.',
+  'Mob details in the Mobs tab now load immediately from local catalog data instead of hanging on "Loading mob", with live wiki details filling in afterward.',
+  'Quest Hub detail lookups use the same fast local-first loading and hard HTTP timeouts so slow wiki responses never stall the UI.',
+  'Wiki caches for mobs and items now write to your writable user-data folder in packaged Windows installs instead of failing on the read-only app folder.',
+  'Maps, Companion tabs, and Raid Mob views now display clean error states if a data request fails.',
 ]
 
 export function newestFightId(fights) {
