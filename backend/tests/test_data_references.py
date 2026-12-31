@@ -137,10 +137,11 @@ class PackagedDataReferenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with patch.dict(os.environ, {"EQ_USER_DATA": tmp}, clear=False):
                 written = cache_write_dir("eqlwiki-mob-cache")
-                self.assertEqual(written, Path(tmp) / "eqlwiki-mob-cache")
+                # Windows temp dirs can be 8.3 paths (RUNNER~1) while resolve() expands them.
+                self.assertEqual(written.resolve(), (Path(tmp) / "eqlwiki-mob-cache").resolve())
                 self.assertTrue(written.is_dir())
                 reads = cache_read_dirs("eqlwiki-mob-cache")
-                self.assertEqual(reads[0], written)
+                self.assertEqual(reads[0].resolve(), written.resolve())
 
     def test_api_routes_for_audited_views(self):
         client = TestClient(app)
