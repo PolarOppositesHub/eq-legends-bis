@@ -228,6 +228,56 @@ def xlsx_dir() -> Path:
     return legends_root()
 
 
+def user_data_dir() -> Path | None:
+    """Electron userData (or the sidecar's EQ_XLSX_DIR). None in a plain checkout."""
+    for key in ("EQ_USER_DATA", "EQ_XLSX_DIR"):
+        path = _env_path(key)
+        if path:
+            return path
+    return None
+
+
+def cache_write_dir(folder_name: str) -> Path:
+    """Writable cache folder. Packaged resources/ under Program Files is often read-only."""
+    name = (folder_name or "").strip() or "cache"
+    user = user_data_dir()
+    if user is not None:
+        cand = user / name
+        if _dir_writable(cand):
+            return cand
+    legacy = app_root() / "data" / name
+    if _dir_writable(legacy):
+        return legacy
+    fallback = Path.home() / ".eq-legends-bis" / name
+    try:
+        fallback.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        pass
+    return fallback
+
+
+def cache_read_dirs(folder_name: str) -> list[Path]:
+    """Writable cache first, then the checkout / packaged seed copies."""
+    name = (folder_name or "").strip() or "cache"
+    out: list[Path] = []
+    seen: set[str] = set()
+    for cand in (
+        cache_write_dir(name),
+        app_root() / "data" / name,
+        APP_ROOT / "data" / name,
+        Path(__file__).resolve().parents[2] / "data" / name,
+    ):
+        try:
+            key = str(cand.resolve())
+        except Exception:
+            key = str(cand)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(cand)
+    return out
+
+
 def packaged_mode() -> bool:
     if os.environ.get("EQ_PACKAGED") == "1":
         return True

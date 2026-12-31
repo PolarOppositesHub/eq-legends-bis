@@ -1,23 +1,44 @@
 const BASE = ''
+const DEFAULT_TIMEOUT_MS = 20000
 
 async function req(path, opts = {}) {
-  const res = await fetch(`${BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
-    ...opts,
-  })
-  if (!res.ok) {
-    let detail = res.statusText
-    try {
-      const j = await res.json()
-      detail = j.detail || JSON.stringify(j)
-    } catch (_) {}
-    throw new Error(detail)
+  const timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : DEFAULT_TIMEOUT_MS
+  const { timeoutMs: _ignored, signal: userSignal, ...fetchOpts } = opts
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
+  const onUserAbort = () => controller.abort()
+  if (userSignal) {
+    if (userSignal.aborted) controller.abort()
+    else userSignal.addEventListener('abort', onUserAbort, { once: true })
   }
-  return res.json()
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      headers: { 'Content-Type': 'application/json', ...(fetchOpts.headers || {}) },
+      ...fetchOpts,
+      signal: controller.signal,
+    })
+    if (!res.ok) {
+      let detail = res.statusText
+      try {
+        const j = await res.json()
+        detail = j.detail || j.error || JSON.stringify(j)
+      } catch (_) {}
+      throw new Error(detail)
+    }
+    return res.json()
+  } catch (err) {
+    if (err && (err.name === 'AbortError' || controller.signal.aborted)) {
+      throw new Error(`Request timed out: ${path}`)
+    }
+    throw err
+  } finally {
+    clearTimeout(timer)
+    if (userSignal) userSignal.removeEventListener('abort', onUserAbort)
+  }
 }
 
 export const getMeta = () => req('/api/meta')
-export const postBis = (body) => req('/api/bis', { method: 'POST', body: JSON.stringify(body) })
+export const postBis = (body) => req('/api/bis', { method: 'POST', body: JSON.stringify(body), timeoutMs: 60000 })
 export const getPriorityDefaults = (classes) => {
   const q = new URLSearchParams()
   for (const c of classes || []) q.append('classes', c)
@@ -33,11 +54,11 @@ export const searchItems = (params) => {
 }
 export const getItemDetail = (name) => {
   const q = new URLSearchParams({ name })
-  return req(`/api/item-detail?${q}`)
+  return req(`/api/item-detail?${q}`, { timeoutMs: 30000 })
 }
 export const ensureItemImage = async (name) => {
   const q = new URLSearchParams({ name })
-  const info = await req(`/api/item-image/ensure?${q}`, { method: 'POST' })
+  const info = await req(`/api/item-image/ensure?${q}`, { method: 'POST', timeoutMs: 30000 })
   if (!info || info.error || info.cached === false) {
     throw new Error((info && info.error) || 'image not available')
   }
@@ -51,8 +72,8 @@ export const spellIconUrl = (icon) => {
   if (!icon) return ''
   return `/api/spell-icon?name=${encodeURIComponent(icon)}`
 }
-export const postSimulate = (body) => req('/api/simulate', { method: 'POST', body: JSON.stringify(body) })
-export const exportXlsx = (classes) => req('/api/export/xlsx', { method: 'POST', body: JSON.stringify({ classes }) })
+export const postSimulate = (body) => req('/api/simulate', { method: 'POST', body: JSON.stringify(body), timeoutMs: 60000 })
+export const exportXlsx = (classes) => req('/api/export/xlsx', { method: 'POST', body: JSON.stringify({ classes }), timeoutMs: 120000 })
 export const getZones = () => req('/api/zones')
 export const getZone = (name, drops_mobs) => {
   const q = new URLSearchParams()
@@ -69,7 +90,7 @@ export const parseInventory = (text) =>
 export const importInventory = (text) =>
   req('/api/inventory/import', { method: 'POST', body: JSON.stringify({ text }) })
 export const upgradeSuggestions = (body) =>
-  req('/api/inventory/upgrade-suggestions', { method: 'POST', body: JSON.stringify(body) })
+  req('/api/inventory/upgrade-suggestions', { method: 'POST', body: JSON.stringify(body), timeoutMs: 60000 })
 export const getInventoryHelp = () => req('/api/help/inventory')
 export const listQuests = (params = {}) => {
   const q = new URLSearchParams(params)
@@ -80,13 +101,21 @@ export const getQuestGuide = (name, fetch = true) => {
   return req(`/api/quest-guide?${q}`)
 }
 export const getQuestDetail = (body) =>
-  req('/api/quest-detail', { method: 'POST', body: JSON.stringify(body) })
+  req('/api/quest-detail', {
+    method: 'POST',
+    body: JSON.stringify(body),
+    timeoutMs: body && body.fetch === false ? 12000 : 30000,
+  })
 export const listMobs = (params = {}) => {
   const q = new URLSearchParams(params)
   return req(`/api/mobs?${q}`)
 }
 export const getMobDetail = (body) =>
-  req('/api/mob-detail', { method: 'POST', body: JSON.stringify(body) })
+  req('/api/mob-detail', {
+    method: 'POST',
+    body: JSON.stringify(body),
+    timeoutMs: body && body.fetch === false ? 12000 : 30000,
+  })
 export const getCurrencies = (character) => {
   const q = new URLSearchParams({ character: character || '' })
   return req(`/api/currencies?${q}`)
