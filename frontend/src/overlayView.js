@@ -170,7 +170,42 @@ export function overlayRetargetRequests(state, { character = '', loadout = '' } 
  * Con reloads on a consider line; XP reloads on xp, level, slain, death, or
  * zone lines. An activity event without a kinds list reloads either overlay.
  */
-export const XP_OVERLAY_ACTIVITY_KINDS = ['xp', 'level', 'slain', 'death', 'zone']
+export const XP_OVERLAY_ACTIVITY_KINDS = ['xp', 'aa_xp', 'level', 'slain', 'death', 'zone']
+export const XP_OVERLAY_VIEWS = ['both', 'xp', 'aa']
+export const XP_OVERLAY_VIEW_KEY = 'eq-xp-overlay-view'
+
+/** Overlay view: both, regular XP only, or AA only. Unknown values become both. */
+export function normalizeXpOverlayView(value) {
+  const text = String(value || '').trim().toLowerCase()
+  return XP_OVERLAY_VIEWS.includes(text) ? text : 'both'
+}
+
+export function nextXpOverlayView(value) {
+  const current = normalizeXpOverlayView(value)
+  const index = XP_OVERLAY_VIEWS.indexOf(current)
+  return XP_OVERLAY_VIEWS[(index + 1) % XP_OVERLAY_VIEWS.length]
+}
+
+export function readStoredXpOverlayView(storage) {
+  try {
+    const store = storage || (typeof localStorage === 'undefined' ? null : localStorage)
+    return normalizeXpOverlayView(store?.getItem?.(XP_OVERLAY_VIEW_KEY))
+  } catch {
+    return 'both'
+  }
+}
+
+export function writeStoredXpOverlayView(view, storage) {
+  const next = normalizeXpOverlayView(view)
+  try {
+    const store = storage || (typeof localStorage === 'undefined' ? null : localStorage)
+    store?.setItem?.(XP_OVERLAY_VIEW_KEY, next)
+  } catch {
+    /* Overlay windows still keep the choice in memory if storage is blocked. */
+  }
+  return next
+}
+
 export const CON_OVERLAY_ACTIVITY_KINDS = ['consider']
 
 export function overlayActivityRefreshes(id, data) {
@@ -210,6 +245,11 @@ function finiteOrNull(value) {
   return Number.isFinite(n) ? n : null
 }
 
+function wholeOrFixed(value, digits) {
+  if (value == null) return null
+  return value % 1 === 0 ? value.toFixed(0) : value.toFixed(digits)
+}
+
 /** Display model for the XP overlay card. Missing numbers stay null. */
 export function xpOverlayModel(payload) {
   const body = payload && typeof payload === 'object' ? payload : null
@@ -219,6 +259,31 @@ export function xpOverlayModel(payload) {
   const kills = body ? finiteOrNull(body.kills_to_level) : null
   const session = body ? finiteOrNull(body.pct_per_hour) : null
   const rolling = body ? finiteOrNull(body.rolling_pct_per_hour) : null
+  const aaTotal = body && body.aa_total != null && body.aa_total !== '' ? body.aa_total : null
+  const aaSessionPoints = body ? finiteOrNull(body.aa_session_points) : null
+  const aaPointsPerHour = body ? finiteOrNull(body.aa_per_hour) : null
+  const aaGainsPerHour = body ? finiteOrNull(body.aa_gains_per_hour) : null
+  const aaPctPerHour = body ? finiteOrNull(body.aa_pct_per_hour) : null
+  const aaRollingPct = body ? finiteOrNull(body.aa_rolling_pct_per_hour) : null
+  const aaRollingGains = body ? finiteOrNull(body.aa_rolling_gains_per_hour) : null
+  const aaProgress = body ? finiteOrNull(body.aa_progress_pct) : null
+  const aaBarKnown = !!body && body.aa_bar_known !== false && aaProgress != null
+  const aaSessionGains = body ? finiteOrNull(body.aa_session_gains) : null
+  const latestAaPct = body?.aa_latest && typeof body.aa_latest === 'object' ? finiteOrNull(body.aa_latest.pct) : null
+  const latestAaPoint = body?.aa_latest_point && typeof body.aa_latest_point === 'object'
+    ? finiteOrNull(body.aa_latest_point.ability_points)
+    : null
+  let aaLastGainText = '—'
+  if (latestAaPct != null) aaLastGainText = `+${latestAaPct.toFixed(2)}%`
+  else if (body?.aa_latest) aaLastGainText = 'gain'
+  else if (latestAaPoint != null && latestAaPoint > 0) aaLastGainText = `+${wholeOrFixed(latestAaPoint, 1)} pt`
+  let aaSessionPaceText = '—'
+  if (aaPctPerHour != null) aaSessionPaceText = `${aaPctPerHour.toFixed(1)}%/hr`
+  else if (aaPointsPerHour != null) aaSessionPaceText = `${aaPointsPerHour.toFixed(2)} pts/hr`
+  else if (aaGainsPerHour != null) aaSessionPaceText = `${aaGainsPerHour.toFixed(1)}/hr`
+  let aaRollingText = '—'
+  if (aaRollingPct != null) aaRollingText = `${aaRollingPct.toFixed(1)}%/hr`
+  else if (aaRollingGains != null) aaRollingText = `${aaRollingGains.toFixed(1)}/hr`
   return {
     loaded: !!body,
     level: body && body.level != null && body.level !== '' ? body.level : null,
@@ -232,5 +297,24 @@ export function xpOverlayModel(payload) {
     rollingText: rolling == null ? '—' : `${rolling.toFixed(1)}%/hr`,
     killsText: kills == null ? '—' : `~${Math.max(0, Math.ceil(kills - 1e-9))} kills`,
     lastGainText: latest == null ? '—' : `+${latest.toFixed(2)}%`,
+    aaTotal,
+    aaTotalText: aaTotal == null ? '—' : `${aaTotal} pts`,
+    aaSessionPoints,
+    aaSessionPointsText: aaSessionPoints == null ? '—' : `+${wholeOrFixed(aaSessionPoints, 1)}`,
+    aaPointsPerHour,
+    aaPointsPaceText: aaPointsPerHour == null ? '—' : `${aaPointsPerHour.toFixed(2)} pts/hr`,
+    aaGainsPerHour,
+    aaGainsPaceText: aaGainsPerHour == null ? '—' : `${aaGainsPerHour.toFixed(1)}/hr`,
+    aaPctPerHour,
+    aaPctPaceText: aaPctPerHour == null ? '—' : `${aaPctPerHour.toFixed(1)}%/hr`,
+    aaRollingText,
+    aaSessionPaceText,
+    aaProgressPct: aaProgress,
+    aaProgressText: aaProgress == null ? '—' : `${aaProgress.toFixed(1)}%`,
+    aaBarKnown,
+    aaBarPct: aaBarKnown ? Math.max(0, Math.min(100, aaProgress)) : 0,
+    aaSessionGains,
+    aaSessionGainsText: aaSessionGains == null ? '—' : String(Math.max(0, Math.round(aaSessionGains))),
+    aaLastGainText,
   }
 }

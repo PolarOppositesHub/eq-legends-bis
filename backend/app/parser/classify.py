@@ -170,6 +170,14 @@ _XP_RE = re.compile(
     r"^You gain (?P<party>party )?(?P<raid>raid )?experience(?: \(with a bonus\))?!{0,2}"
     r"(?: \((?P<pct>\d+(?:\.\d+)?)%\))?$"
 )
+# Classic EQ and EQ Legends both print an AA tick. A percent is kept only when
+# the line itself prints one. Regular XP percent is never copied onto AA.
+_AA_XP_RE = re.compile(
+    r"^You (?:have )?gain(?:ed)? (?P<party>party )?(?:alternate|aa) experience"
+    r"(?: \(with a bonus\))?!{0,2}"
+    r"(?: \((?P<pct>\d+(?:\.\d+)?)%\))?$",
+    re.IGNORECASE,
+)
 _LOGIN_RE = re.compile(r"^Welcome to EverQuest Legends!$")
 _AA_SPEND = re.compile(
     r"^You have (?:spent|improved|trained) .+?(?:ability|abilities).*$",
@@ -182,10 +190,12 @@ _AA_LEFT = re.compile(
 _LEVEL_RE = re.compile(r"^You have gained a level! Welcome to level (?P<level>\d+)!$")
 _WELCOME_RE = re.compile(r"^Welcome to level (?P<level>\d+)!$")
 _AA_ONE = re.compile(
-    r"^You have gained an ability point!\s+You now have (?P<now>\d+) ability points?\.$"
+    r"^You have gained an (?:alternate )?ability points?!"
+    r"(?:\s+You now have (?P<now>\d+) ability points?\.)?$"
 )
 _AA_N = re.compile(
-    r"^You have gained (?P<n>\d+) ability points?!\s+You now have (?P<now>\d+) ability points?\.$"
+    r"^You have gained (?P<n>\d+) (?:alternate )?ability points?!"
+    r"(?:\s+You now have (?P<now>\d+) ability points?\.)?$"
 )
 _ZONE_RE = re.compile(r"^You have entered (?P<zone>.+)\.$")
 # SPEC §5.1. Example: Key Master regards you indifferently -- looks like he
@@ -1001,6 +1011,17 @@ def _parse_zone(zone: str) -> tuple[str, dict]:
 def _progress(msg: str) -> ParsedEvent | None:
     if _LOGIN_RE.match(msg):
         return _event("login", source="You", text=msg)
+    match = _AA_XP_RE.match(msg)
+    if match:
+        pct = match.group("pct")
+        party = bool(match.group("party"))
+        return _event(
+            "aa_xp",
+            source="You",
+            xp_pct=float(pct) if pct else None,
+            party_xp=party,
+            extra={"bonus": "(with a bonus)" in msg, "party": party, "aa": True},
+        )
     match = _XP_RE.match(msg)
     if match:
         pct = match.group("pct")
@@ -1030,19 +1051,21 @@ def _progress(msg: str) -> ParsedEvent | None:
         return _event("level", source="You", level=int(match.group("level")))
     match = _AA_N.match(msg)
     if match:
+        now = match.group("now")
         return _event(
             "level",
             source="You",
             ability_points=int(match.group("n")),
-            ability_total=int(match.group("now")),
+            ability_total=int(now) if now is not None else None,
         )
     match = _AA_ONE.match(msg)
     if match:
+        now = match.group("now")
         return _event(
             "level",
             source="You",
             ability_points=1,
-            ability_total=int(match.group("now")),
+            ability_total=int(now) if now is not None else None,
         )
     match = _ZONE_RE.match(msg)
     if match:
@@ -1054,6 +1077,10 @@ def _progress(msg: str) -> ParsedEvent | None:
 def _fix_xp_party(event: ParsedEvent, msg: str) -> ParsedEvent:
     if event.kind == "xp":
         event.party_xp = msg.startswith("You gain party experience")
+        event.extra["party"] = event.party_xp
+        event.extra["bonus"] = "(with a bonus)" in msg
+    elif event.kind == "aa_xp":
+        event.party_xp = "party" in msg.lower()
         event.extra["party"] = event.party_xp
         event.extra["bonus"] = "(with a bonus)" in msg
     return event
@@ -1308,6 +1335,8 @@ def classify_message(message: str) -> ParsedEvent | None:
         or msg.startswith("Welcome to EverQuest Legends")
         or msg.startswith("You have entered ")
         or msg.startswith("You have ") and "ability point" in msg
+        or "alternate experience" in msg.lower()
+        or "aa experience" in msg.lower()
     ):
         event = _progress(msg)
         if event:

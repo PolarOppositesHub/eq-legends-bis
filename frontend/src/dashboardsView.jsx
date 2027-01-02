@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { openParserStream } from './parserApi.js'
-import { xpOverlayModel } from './overlayView.js'
+import { normalizeXpOverlayView, xpOverlayModel } from './overlayView.js'
 import {
   getDashboardConsidered,
   getDashboardLeveling,
@@ -686,35 +686,86 @@ export function ConTargetCard({ consider, compact = false }) {
   )
 }
 
-export function XpOverlayCard({ payload }) {
+export function XpOverlayCard({ payload, viewMode = 'both', onViewMode }) {
   const xp = xpOverlayModel(payload)
+  const view = normalizeXpOverlayView(viewMode)
   if (!xp.loaded) return <p className="overlay-banner xp-overlay-loading">Loading…</p>
+  const showXp = view !== 'aa'
+  const showAa = view !== 'xp'
   return (
-    <div className="xp-overlay-card" data-testid="xp-overlay-card">
-      <div className="xp-overlay-head">
-        <span className="xp-overlay-level" data-testid="xp-overlay-level">{xp.level == null ? 'Lv —' : `Lv ${xp.level}`}</span>
-        <span className="xp-overlay-pct" data-testid="xp-overlay-pct">{xp.progressText}</span>
-        {xp.trio ? <span className="xp-overlay-trio" data-testid="xp-overlay-trio" title={xp.trio}>{xp.trio}</span> : null}
+    <div className="xp-overlay-card" data-testid="xp-overlay-card" data-view={view}>
+      <div className="xp-overlay-toolbar">
+        <div className="xp-overlay-views" role="group" aria-label="Experience overlay view">
+          {['both', 'xp', 'aa'].map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              className={`overlay-no-drag xp-overlay-view${view === choice ? ' active' : ''}`}
+              data-testid={`xp-overlay-view-${choice}`}
+              aria-pressed={view === choice}
+              onClick={() => onViewMode?.(choice)}
+            >
+              {choice === 'both' ? 'Both' : choice === 'xp' ? 'XP' : 'AA'}
+            </button>
+          ))}
+        </div>
       </div>
-      <div
-        className="xp-overlay-bar"
-        role="progressbar"
-        aria-label="Experience toward next level"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={xp.barKnown ? Math.round(xp.barPct) : undefined}
-        data-known={xp.barKnown ? '1' : '0'}
-        data-testid="xp-overlay-bar"
-      >
-        <div className="xp-overlay-bar-fill" style={{ width: `${xp.barPct}%` }} />
-      </div>
-      <div className="xp-overlay-grid">
-        <span className="xp-overlay-stat" data-testid="xp-overlay-session"><span className="xp-overlay-label">Session</span> {xp.sessionText}</span>
-        <span className="xp-overlay-stat xp-overlay-eta" data-testid="xp-overlay-eta"><span className="xp-overlay-label">To level</span> {xp.etaText}</span>
-        <span className="xp-overlay-stat" data-testid="xp-overlay-rolling"><span className="xp-overlay-label">30m</span> {xp.rollingText}</span>
-        <span className="xp-overlay-stat" data-testid="xp-overlay-kills"><span className="xp-overlay-label">Kills</span> {xp.killsText}</span>
-        <span className="xp-overlay-stat" data-testid="xp-overlay-last"><span className="xp-overlay-label">Last</span> {xp.lastGainText}</span>
-      </div>
+      {showXp ? (
+        <div className="xp-overlay-block" data-testid="xp-overlay-xp-block">
+          <div className="xp-overlay-head">
+            <span className="xp-overlay-level" data-testid="xp-overlay-level">{xp.level == null ? 'Lv —' : `Lv ${xp.level}`}</span>
+            <span className="xp-overlay-pct" data-testid="xp-overlay-pct">{xp.progressText}</span>
+            {xp.trio ? <span className="xp-overlay-trio" data-testid="xp-overlay-trio" title={xp.trio}>{xp.trio}</span> : null}
+          </div>
+          <div
+            className="xp-overlay-bar"
+            role="progressbar"
+            aria-label="Experience toward next level"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={xp.barKnown ? Math.round(xp.barPct) : undefined}
+            data-known={xp.barKnown ? '1' : '0'}
+            data-testid="xp-overlay-bar"
+          >
+            <div className="xp-overlay-bar-fill" style={{ width: `${xp.barPct}%` }} />
+          </div>
+          <div className="xp-overlay-grid">
+            <span className="xp-overlay-stat" data-testid="xp-overlay-session"><span className="xp-overlay-label">Session</span> {xp.sessionText}</span>
+            <span className="xp-overlay-stat xp-overlay-eta" data-testid="xp-overlay-eta"><span className="xp-overlay-label">To level</span> {xp.etaText}</span>
+            <span className="xp-overlay-stat" data-testid="xp-overlay-rolling"><span className="xp-overlay-label">30m</span> {xp.rollingText}</span>
+            <span className="xp-overlay-stat" data-testid="xp-overlay-kills"><span className="xp-overlay-label">Kills</span> {xp.killsText}</span>
+            <span className="xp-overlay-stat" data-testid="xp-overlay-last"><span className="xp-overlay-label">Last</span> {xp.lastGainText}</span>
+          </div>
+        </div>
+      ) : null}
+      {showAa ? (
+        <div className="xp-overlay-block xp-overlay-aa" data-testid="xp-overlay-aa-block">
+          <div className="xp-overlay-head">
+            <span className="xp-overlay-level" data-testid="xp-overlay-aa-label">AA</span>
+            <span className="xp-overlay-pct" data-testid="xp-overlay-aa-total">{xp.aaTotalText}</span>
+            <span className="xp-overlay-pct" data-testid="xp-overlay-aa-progress">{xp.aaProgressText}</span>
+          </div>
+          <div
+            className="xp-overlay-bar xp-overlay-aa-bar"
+            role="progressbar"
+            aria-label="AA experience toward next ability point"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={xp.aaBarKnown ? Math.round(xp.aaBarPct) : undefined}
+            data-known={xp.aaBarKnown ? '1' : '0'}
+            data-testid="xp-overlay-aa-bar"
+          >
+            <div className="xp-overlay-bar-fill" style={{ width: `${xp.aaBarPct}%` }} />
+          </div>
+          <div className="xp-overlay-grid">
+            <span className="xp-overlay-stat" data-testid="xp-overlay-aa-session"><span className="xp-overlay-label">Session</span> {xp.aaSessionPaceText}</span>
+            <span className="xp-overlay-stat" data-testid="xp-overlay-aa-points"><span className="xp-overlay-label">Points</span> {xp.aaSessionPointsText}</span>
+            <span className="xp-overlay-stat" data-testid="xp-overlay-aa-rolling"><span className="xp-overlay-label">30m</span> {xp.aaRollingText}</span>
+            <span className="xp-overlay-stat" data-testid="xp-overlay-aa-gains"><span className="xp-overlay-label">Gains</span> {xp.aaSessionGainsText}</span>
+            <span className="xp-overlay-stat" data-testid="xp-overlay-aa-last"><span className="xp-overlay-label">Last</span> {xp.aaLastGainText}</span>
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }

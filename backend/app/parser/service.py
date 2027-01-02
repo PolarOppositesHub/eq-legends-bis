@@ -761,7 +761,7 @@ class ParserService:
                         if event.kind in {"loot", "give", "merge"}:
                             saw_loot = True
                             activity_kinds.add(event.kind)
-                        elif event.kind in {"xp", "level", "slain", "death", "zone", "consider"}:
+                        elif event.kind in {"xp", "aa_xp", "level", "slain", "death", "zone", "consider"}:
                             activity_kinds.add(event.kind)
                 if seg.fight is not None and seg.fight.open:
                     self.db.save_fight(file_id, generation, seg.fight)
@@ -897,6 +897,7 @@ class ParserService:
             "fights": fight_count,
             "loot": self.db.count_where("loot_events", file_id),
             "xp": self.db.count_where("xp_events", file_id),
+            "aa_xp": self.db.count_where("aa_xp_events", file_id),
             "levels": self.db.count_where("level_events", file_id),
             "merges": self.db.count_where("merge_events", file_id),
             "gives": self.db.count_where("give_events", file_id),
@@ -1737,6 +1738,7 @@ class ParserService:
             scope = self._leveling_scope(character)
             server = scope["server"]
             xp_rows = self.db.list_xp_events(character, server)
+            aa_xp_rows = self.db.list_aa_xp_events(character, server)
             level_rows = self.db.list_level_events(character, server)
             current = self._current_locked(character) or {}
             zones = self.db.list_kind_events(character, ["zone"], server)
@@ -1770,6 +1772,7 @@ class ParserService:
             kills=kills,
             checkpoint=checkpoint,
             session_reset=session_reset,
+            aa_xp_rows=aa_xp_rows,
         )
         summary["character"] = character
         summary["server"] = server
@@ -1982,6 +1985,22 @@ class ParserService:
             "bar_note": summary.get("bar_note"),
             "needs_recalibration": summary.get("needs_recalibration"),
             "kills_to_level": summary.get("kills_to_level"),
+            "aa_per_hour": summary.get("aa_per_hour"),
+            "aa_total": summary.get("aa_total"),
+            "aa_pct_per_hour": summary.get("aa_pct_per_hour"),
+            "aa_rolling_pct_per_hour": summary.get("aa_rolling_pct_per_hour"),
+            "aa_gains_per_hour": summary.get("aa_gains_per_hour"),
+            "aa_rolling_gains_per_hour": summary.get("aa_rolling_gains_per_hour"),
+            "aa_session_gains": summary.get("aa_session_gains"),
+            "aa_session_points": summary.get("aa_session_points"),
+            "aa_xp_lines": summary.get("aa_xp_lines"),
+            "aa_xp_lines_without_percent": summary.get("aa_xp_lines_without_percent"),
+            "aa_progress_pct": summary.get("aa_progress_pct"),
+            "aa_bar_known": summary.get("aa_bar_known"),
+            "aa_latest": summary.get("aa_latest"),
+            "aa_latest_point": summary.get("aa_latest_point"),
+            "aa_honesty": summary.get("aa_honesty"),
+            "aa_note": summary.get("aa_note"),
         }
 
     def _companion_key(self, character: str) -> str:

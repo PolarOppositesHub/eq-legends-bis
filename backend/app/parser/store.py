@@ -28,7 +28,8 @@ from .models import ParsedEvent
 
 # 1 is a 1.1.0 database: fights exist, fight breakdowns do not. Bump this when
 # derived aggregates change so the next launch rebuilds them from the logs.
-SCHEMA_VERSION = 3
+# 4 stores AA experience ticks separately from regular XP.
+SCHEMA_VERSION = 4
 SCHEMA_VERSION_KEY = "schema_version"
 # 0 keeps every closed fight. A positive value is a maximum age in days.
 RETENTION_DAYS_KEY = "fight_retention_days"
@@ -42,6 +43,7 @@ _DERIVED_TABLES = (
     "give_events",
     "merge_events",
     "xp_events",
+    "aa_xp_events",
     "level_events",
     "consider_events",
 )
@@ -170,6 +172,18 @@ CREATE TABLE IF NOT EXISTS merge_events (
 );
 
 CREATE TABLE IF NOT EXISTS xp_events (
+    file_id INTEGER NOT NULL,
+    generation INTEGER NOT NULL,
+    offset INTEGER NOT NULL,
+    ts TEXT,
+    character TEXT,
+    pct REAL,
+    party INTEGER NOT NULL DEFAULT 0,
+    bonus INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (file_id, generation, offset)
+);
+
+CREATE TABLE IF NOT EXISTS aa_xp_events (
     file_id INTEGER NOT NULL,
     generation INTEGER NOT NULL,
     offset INTEGER NOT NULL,
@@ -738,6 +752,18 @@ class ParserDB:
                     1 if event.party_xp else 0, 1 if extra.get("bonus") else 0,
                 ),
             )
+        elif event.kind == "aa_xp":
+            self._writer.execute(
+                """
+                INSERT OR IGNORE INTO aa_xp_events(
+                    file_id, generation, offset, ts, character, pct, party, bonus
+                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    file_id, generation, offset, _iso(event.ts), character, event.xp_pct,
+                    1 if event.party_xp else 0, 1 if extra.get("bonus") else 0,
+                ),
+            )
         elif event.kind == "level":
             # A drop from 50 to 29 is a class-loadout swap, not a bad parse.
             # Welcome lines name no trio, so classes stays null.
@@ -1263,7 +1289,7 @@ class ParserDB:
         return int(row["n"])
 
     def count_where(self, table: str, file_id: int | None = None) -> int:
-        if table not in {"loot_events", "give_events", "merge_events", "xp_events", "level_events", "fights", "consider_events"}:
+        if table not in {"loot_events", "give_events", "merge_events", "xp_events", "aa_xp_events", "level_events", "fights", "consider_events"}:
             raise ValueError(table)
         if file_id is None:
             row = self.conn.execute(f"SELECT COUNT(*) AS n FROM {table}").fetchone()
@@ -1541,6 +1567,41 @@ class ParserDB:
         else:
             rows = self.conn.execute(
                 "SELECT ts, character, pct, party, bonus, offset, file_id, generation FROM xp_events ORDER BY COALESCE(ts, ''), offset"
+            )
+        return [
+            {
+                "ts": row["ts"],
+                "character": row["character"],
+                "pct": row["pct"],
+                "party": bool(row["party"]),
+                "bonus": bool(row["bonus"]),
+                "offset": row["offset"],
+                "file_id": row["file_id"],
+                "generation": row["generation"],
+            }
+            for row in rows
+        ]
+
+    def list_aa_xp_events(self, character: str | None = None, server: str | None = None) -> list[dict]:
+        if character:
+            files = self.scoped_log_files(character, server)
+            if not files:
+                return []
+            clauses = []
+            args: list = [character]
+            for row in files:
+                clauses.append("(file_id=? AND generation=?)")
+                args.extend([int(row["id"]), int(row["generation"])])
+            sql = f"""
+                SELECT ts, character, pct, party, bonus, offset, file_id, generation
+                FROM aa_xp_events
+                WHERE character=? COLLATE NOCASE AND ({" OR ".join(clauses)})
+                ORDER BY file_id, generation, offset
+            """
+            rows = self.conn.execute(sql, args)
+        else:
+            rows = self.conn.execute(
+                "SELECT ts, character, pct, party, bonus, offset, file_id, generation FROM aa_xp_events ORDER BY COALESCE(ts, ''), offset"
             )
         return [
             {
