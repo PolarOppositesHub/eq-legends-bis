@@ -59,7 +59,7 @@ class LiveStatusAndDiagnoseTests(unittest.TestCase):
         return service, path
 
     def test_version_is_1_1_26(self):
-        self.assertEqual(__version__, "1.1.28")
+        self.assertEqual(__version__, "1.1.29")
 
     def test_live_status_waiting_then_event_age(self):
         service, path = self._service()

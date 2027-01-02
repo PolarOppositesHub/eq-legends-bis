@@ -8,7 +8,7 @@
  * after a class swap. A lower later number is never an error.
  */
 
-export const WHATS_NEW_ID = '1.1.28'
+export const WHATS_NEW_ID = '1.1.29'
 
 export const PARSER_EMPTY = {
   title: 'No combat logs found',
@@ -23,13 +23,13 @@ export const PARSER_EMPTY = {
 export const LEVEL_LOADOUT_NOTE =
   'Level follows each 3-class loadout. The same character can be 50 and later 29 after a class swap. Both readings are kept.'
 
-export const WHATS_NEW_TITLE = "What's new in 1.1.28"
+export const WHATS_NEW_TITLE = "What's new in 1.1.29"
 
 export const WHATS_NEW_POINTS = [
-  'Mob details in the Mobs tab now load immediately from local catalog data instead of hanging on "Loading mob", with live wiki details filling in afterward.',
-  'Quest Hub detail lookups use the same fast local-first loading and hard HTTP timeouts so slow wiki responses never stall the UI.',
-  'Wiki caches for mobs and items now write to your writable user-data folder in packaged Windows installs instead of failing on the read-only app folder.',
-  'Maps, Companion tabs, and Raid Mob views now display clean error states if a data request fails.',
+  'The XP overlay tracks Alternate Advancement from your log: AA ticks, points earned, points/hr, and your last AA gain.',
+  'A Both / XP / AA switch on the XP overlay and in Overlays & Alerts picks which experience view to show, and the choice is saved across restarts.',
+  'Item Search and Quest Hub stay editable while Best in Slot and item icons load in the background.',
+  'Clearing parser fight history now asks for confirmation inside the app, and file and update dialogs return keyboard focus to the main window on Windows.',
 ]
 
 export function newestFightId(fights) {
