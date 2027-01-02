@@ -682,6 +682,7 @@ function overlayConfig(id, saved) {
     scope: saved.scope === 'zone' ? 'zone' : 'fight',
     character: saved.character || '',
     loadout: saved.loadout || '',
+    xpView: saved.xpView === 'xp' || saved.xpView === 'aa' || saved.xpView === 'both' ? saved.xpView : 'both',
     ...appearance,
   };
 }
@@ -1173,6 +1174,18 @@ ipcMain.handle('eq:overlay-opacity', async (_evt, args) => {
   }
   broadcastOverlayState();
   return { ok: true };
+});
+
+ipcMain.handle('eq:overlay-xp-view', async (_evt, args) => {
+  const id = args && args.id === 'xp' ? 'xp' : '';
+  if (!id) return { ok: false };
+  const xpView = args && (args.xpView === 'xp' || args.xpView === 'aa' || args.xpView === 'both') ? args.xpView : 'both';
+  saveOverlay(id, { xpView });
+  const saved = overlayLib.readOverlayMap(readSettings())[id] || {};
+  const win = overlayWindows.get(id);
+  if (overlayAlive(win)) sendOverlayConfig(win, id, { ...saved, xpView });
+  broadcastOverlayState();
+  return { ok: true, xpView };
 });
 
 ipcMain.handle('eq:overlay-appearance', async (_evt, args) => {

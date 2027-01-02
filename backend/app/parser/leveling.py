@@ -20,6 +20,12 @@ _XP_HONESTY = (
     "The log records an experience percent, not raw experience points. "
     "Pace is percent of a level per hour. A line with no percent stays out of the sum."
 )
+_AA_HONESTY = (
+    "AA experience ticks come from alternate-experience log lines. "
+    "A percent is counted only when that line prints one. "
+    "Ability points are the gained amounts on the point lines. "
+    "Regular XP percent is never treated as AA percent."
+)
 
 
 def _order_key(row: dict[str, Any]) -> tuple:
@@ -250,12 +256,15 @@ def leveling_summary(
     checkpoint: dict[str, Any] | None = None,
     session_reset: dict[str, Any] | None = None,
     now: datetime | None = None,
+    aa_xp_rows: Iterable[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Current-session XP pace, trio progress, and AA pace."""
     xp = [row for row in xp_rows if isinstance(row, dict)]
     levels = [row for row in level_rows if isinstance(row, dict)]
+    aa_xp = [row for row in (aa_xp_rows or []) if isinstance(row, dict)]
     xp.sort(key=_order_key)
     levels.sort(key=_order_key)
+    aa_xp.sort(key=_order_key)
     tagged, walked_trio, walked_level, jump_uncertain = _walk_trios(xp, levels)
 
     selected = _expand_classes(classes)
@@ -361,7 +370,10 @@ def leveling_summary(
 
     login_times = [_as_dt(row.get("ts")) for row in (logins or []) if isinstance(row, dict)]
     xp_times = [_as_dt(row.get("ts")) for row in trio_xp]
-    sessions = split_sessions([stamp for stamp in xp_times if stamp], [stamp for stamp in login_times if stamp])
+    aa_times = [_as_dt(row.get("ts")) for row in aa_xp]
+    ability_times = [_as_dt(row.get("ts")) for row in levels if _is_ability(row)]
+    session_marks = [stamp for stamp in xp_times + aa_times + ability_times if stamp]
+    sessions = split_sessions(session_marks, [stamp for stamp in login_times if stamp])
     reset_at = _as_dt((session_reset or {}).get("ts")) if session_reset else None
     current_session = sessions[-1] if sessions else None
     if reset_at and current_session and reset_at > current_session[0]:
@@ -392,7 +404,19 @@ def leveling_summary(
         last_xp_at = _as_dt(row.get("ts"))
         if last_xp_at:
             break
-    clock = now or last_xp_at
+    last_aa_at = None
+    for row in reversed(aa_xp):
+        last_aa_at = _as_dt(row.get("ts"))
+        if last_aa_at:
+            break
+    last_ability_at = None
+    for row in reversed(levels):
+        if _is_ability(row):
+            last_ability_at = _as_dt(row.get("ts"))
+            if last_ability_at:
+                break
+    stamps = [stamp for stamp in (last_xp_at, last_aa_at, last_ability_at) if stamp]
+    clock = now or (max(stamps) if stamps else None)
     rolling_points = []
     if clock is not None:
         window_start = clock - ROLLING_WINDOW
@@ -454,6 +478,67 @@ def leveling_summary(
         gains = [item for item in session_aa if item[1] > 0]
         aa_per_hour = _pace_pct(gains, start=current_session[0] if current_session else None)
 
+    session_aa_xp = [row for row in aa_xp if in_session(row, current_session)]
+    session_aa_points = sum(value for _, value in session_aa if value > 0)
+    aa_session_gains = len(session_aa_xp)
+    aa_xp_known = []
+    aa_xp_missing = 0
+    session_aa_pct_points = []
+    for row in session_aa_xp:
+        when = _as_dt(row.get("ts"))
+        pct = _pct(row.get("pct"))
+        if pct is None:
+            aa_xp_missing += 1
+            continue
+        aa_xp_known.append(pct)
+        if when is not None:
+            session_aa_pct_points.append((when, pct))
+    aa_pct_per_hour = _pace_pct(session_aa_pct_points, start=session_start)
+    session_aa_gain_points = []
+    for row in session_aa_xp:
+        when = _as_dt(row.get("ts"))
+        if when is not None:
+            session_aa_gain_points.append((when, 1.0))
+    aa_gains_per_hour = _pace_pct(session_aa_gain_points, start=session_start)
+
+    rolling_aa_pct = []
+    rolling_aa_gains = []
+    if clock is not None:
+        window_start = clock - ROLLING_WINDOW
+        for row in aa_xp:
+            when = _as_dt(row.get("ts"))
+            if when is None or when < window_start:
+                continue
+            rolling_aa_gains.append((when, 1.0))
+            pct = _pct(row.get("pct"))
+            if pct is not None:
+                rolling_aa_pct.append((when, pct))
+    aa_rolling_pct_per_hour = _pace_pct(rolling_aa_pct)
+    aa_rolling_gains_per_hour = _pace_pct(rolling_aa_gains)
+
+    last_point_row = None
+    for row in levels:
+        if _is_ability(row) and row.get("ability_points"):
+            last_point_row = row
+    aa_since_point = []
+    for row in aa_xp:
+        if last_point_row is None or _is_after(row, last_point_row):
+            aa_since_point.append(row)
+    aa_known_since = [_pct(row.get("pct")) for row in aa_since_point]
+    aa_known_since = [pct for pct in aa_known_since if pct is not None]
+    aa_missing_since = sum(1 for row in aa_since_point if _pct(row.get("pct")) is None)
+    aa_progress_pct = sum(aa_known_since) if aa_known_since else None
+    aa_bar_known = bool(aa_known_since) and aa_missing_since == 0
+    if aa_progress_pct is not None and aa_progress_pct > 100:
+        aa_bar_known = False
+
+    latest_aa_xp = aa_xp[-1] if aa_xp else None
+    latest_aa_point = None
+    for row in reversed(levels):
+        if _is_ability(row) and row.get("ability_points"):
+            latest_aa_point = row
+            break
+
     current_level = level if level is not None else walked_level
     remaining = None if progress_pct is None else max(0.0, 100.0 - float(progress_pct))
     kill_stats = _kills_to_level(since, [row for row in (kills or []) if isinstance(row, dict)], remaining)
@@ -478,6 +563,19 @@ def leveling_summary(
         "aa_per_hour": aa_per_hour,
         "aa_total": aa_total,
         "aa_note": "Ability points are the gained amounts on the log lines. Spending that lowers the stored total is counted. Pace uses the current session.",
+        "aa_honesty": _AA_HONESTY,
+        "aa_pct_per_hour": aa_pct_per_hour,
+        "aa_rolling_pct_per_hour": aa_rolling_pct_per_hour,
+        "aa_gains_per_hour": aa_gains_per_hour,
+        "aa_rolling_gains_per_hour": aa_rolling_gains_per_hour,
+        "aa_session_gains": aa_session_gains,
+        "aa_session_points": session_aa_points,
+        "aa_xp_lines": len(aa_xp),
+        "aa_xp_lines_without_percent": sum(1 for row in aa_xp if _pct(row.get("pct")) is None),
+        "aa_progress_pct": aa_progress_pct,
+        "aa_bar_known": aa_bar_known,
+        "aa_latest": latest_aa_xp,
+        "aa_latest_point": latest_aa_point,
         "history": level_history(levels),
         "new_at_level": spells_new_at_level(spells or [], selected, current_level),
         "classes": selected,

@@ -21,6 +21,7 @@ function emptyState() {
       open: false,
       locked: false,
       scope: 'fight',
+      xpView: 'both',
       ...DEFAULT_OVERLAY_APPEARANCE,
     }
   }
@@ -50,6 +51,7 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
             open: !!row.open,
             locked: !!row.locked,
             scope: row.scope === 'zone' ? 'zone' : 'fight',
+            xpView: row.xpView === 'xp' || row.xpView === 'aa' ? row.xpView : 'both',
           }
         }
         return next
@@ -69,6 +71,7 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
             open: !!row.open,
             locked: !!row.locked,
             scope: row.scope === 'zone' ? 'zone' : (current[choice.id]?.scope || 'fight'),
+            xpView: row.xpView === 'xp' || row.xpView === 'aa' ? row.xpView : (row.xpView === 'both' ? 'both' : (current[choice.id]?.xpView || 'both')),
           }
         }
         return next
@@ -211,6 +214,25 @@ export function OverlaysPanel({ character, folder = '', fullscreenWarning = '', 
                 >
                   Reset position
                 </button>
+                {choice.id === 'xp' ? (
+                <label>
+                  View
+                  <select
+                    aria-label="XP overlay view"
+                    data-testid="overlay-xp-view"
+                    value={row.xpView === 'xp' || row.xpView === 'aa' ? row.xpView : 'both'}
+                    onChange={(event) => {
+                      const xpView = event.target.value === 'xp' || event.target.value === 'aa' ? event.target.value : 'both'
+                      setRows((current) => ({ ...current, [choice.id]: { ...current[choice.id], xpView } }))
+                      desktop()?.setOverlayXpView?.({ id: 'xp', xpView })?.catch(fail)
+                    }}
+                  >
+                    <option value="both">Both</option>
+                    <option value="xp">XP</option>
+                    <option value="aa">AA</option>
+                  </select>
+                </label>
+                ) : null}
                 {choice.id === 'keep' ? null : (
                 <label>
                   Scope
