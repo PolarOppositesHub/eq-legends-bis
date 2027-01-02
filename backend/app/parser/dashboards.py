@@ -257,6 +257,7 @@ def leveling_summary(
     checkpoint: dict[str, Any] | None = None,
     session_reset: dict[str, Any] | None = None,
     now: datetime | None = None,
+    aa_xp_rows: Iterable[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """XP pace, trio progress, and AA pace. See ``leveling.leveling_summary``."""
     from .leveling import leveling_summary as _summary
@@ -275,6 +276,7 @@ def leveling_summary(
         checkpoint=checkpoint,
         session_reset=session_reset,
         now=now,
+        aa_xp_rows=aa_xp_rows,
     )
 
 

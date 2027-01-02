@@ -18,6 +18,9 @@ import {
   overlayActivityRefreshes,
   overlayIdFromSearch,
   overlayNeedsAlertStream,
+  normalizeXpOverlayView,
+  readStoredXpOverlayView,
+  writeStoredXpOverlayView,
 } from './overlayView.js'
 
 function startPoll(load, apply) {
@@ -64,6 +67,7 @@ export default function OverlayApp() {
   const [scope, setScope] = useState(params.get('scope') === 'zone' ? 'zone' : 'fight')
   const [locked, setLocked] = useState(params.get('locked') === '1')
   const [look, setLook] = useState(() => overlayAppearance({}))
+  const [xpView, setXpView] = useState(() => readStoredXpOverlayView())
 
   const applyConfig = (config) => {
     if (!config || (config.id && config.id !== id)) return
@@ -71,7 +75,14 @@ export default function OverlayApp() {
     if (typeof config.loadout === 'string') setLoadout(config.loadout)
     if (config.scope === 'zone' || config.scope === 'fight') setScope(config.scope)
     if (typeof config.locked === 'boolean') setLocked(config.locked)
+    if (config.xpView != null) setXpView(normalizeXpOverlayView(config.xpView))
     setLook(overlayAppearance(config))
+  }
+
+  const changeXpView = (next) => {
+    const view = writeStoredXpOverlayView(next)
+    setXpView(view)
+    desktop()?.setOverlayXpView?.({ id: 'xp', xpView: view })
   }
   const [meter, setMeter] = useState(null)
   const [banner, setBanner] = useState(null)
@@ -225,6 +236,7 @@ export default function OverlayApp() {
       data-overlay-id={id || 'dps'}
       data-locked={locked ? '1' : '0'}
       data-compact={look.compact ? '1' : '0'}
+      data-xp-view={id === 'xp' ? xpView : undefined}
       data-aggro={id === 'con' ? (conFaction?.will_attack === true ? 'hostile' : conFaction?.will_attack === false ? 'peaceful' : 'unknown') : undefined}
     >
       {locked ? null : (
@@ -260,7 +272,7 @@ export default function OverlayApp() {
           </p>
         ) : id === 'xp' ? (
           <div className="overlay-banner overlay-xp" data-testid="overlay-xp">
-            {character ? <XpOverlayCard payload={card} /> : 'Choose a character log in the Parser.'}
+            {character ? <XpOverlayCard payload={card} viewMode={xpView} onViewMode={changeXpView} /> : 'Choose a character log in the Parser.'}
           </div>
         ) : id === 'con' ? (
           <div className="overlay-banner" data-testid="overlay-con">

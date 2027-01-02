@@ -28,6 +28,7 @@ contextBridge.exposeInMainWorld('eqDesktop', {
   setOverlayLock: (args) => ipcRenderer.invoke('eq:overlay-lock', args),
   setOverlayOpacity: (args) => ipcRenderer.invoke('eq:overlay-opacity', args),
   setOverlayAppearance: (args) => ipcRenderer.invoke('eq:overlay-appearance', args),
+  setOverlayXpView: (args) => ipcRenderer.invoke('eq:overlay-xp-view', args),
   getOverlayState: () => ipcRenderer.invoke('eq:overlay-state'),
   getVideoMode: (args) => ipcRenderer.invoke('eq:video-mode', args),
   getLogFlag: (args) => ipcRenderer.invoke('eq:log-flag', args),

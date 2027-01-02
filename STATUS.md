@@ -5,6 +5,7 @@ Version: **1.1.27** — live Con / Target updates, no spurious rebuilding errors
 ## Unreleased
 - Item Search and Quest Hub stay editable after a session restore. Background Best in Slot calculation and icon fetches no longer cover the window with the wait overlay, which left the restored query visible but greyed out and blocked typing.
 - Parser fight-history clear asks in the app instead of `window.confirm`, and native file dialogs restore keyboard focus to the main window.
+- The XP overlay tracks Alternate Advancement from the game log: AA experience ticks, ability-point gains, session AA pace, and a Both / XP / AA view switch that stays selected after reopen.
 - Mobs detail no longer stays on "Loading mob…" while eqlwiki is slow or unreachable. The pane shows local catalog drops first, then fills wiki fields. A failed or timed-out request shows an error in the detail pane.
 - Quest Hub uses the same local-then-wiki load, and a failed quest or wiki request is shown instead of a blank panel.
 - eqlwiki fetches have a hard deadline. Mob, item, and quest caches write under the desktop user-data folder when the packaged resources directory is read-only.

@@ -2041,6 +2041,41 @@ button.linkish {
   line-height: 1.2;
   min-width: 0;
 }
+.xp-overlay-toolbar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.xp-overlay-views {
+  display: flex;
+  gap: 0.2em;
+}
+.xp-overlay-view {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 0 0.45em;
+  font: inherit;
+  font-size: 0.78em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.xp-overlay-view.active {
+  border-color: #c9a13b;
+  background: rgba(201, 161, 59, 0.28);
+  font-weight: 700;
+}
+.xp-overlay-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  min-width: 0;
+}
+.xp-overlay-aa { margin-top: 0.1em; }
+.xp-overlay-aa-bar .xp-overlay-bar-fill {
+  background: linear-gradient(90deg, #4f8fbf, #8ec8ea);
+}
 .xp-overlay-head {
   display: flex;
   align-items: baseline;
@@ -2085,3 +2120,4 @@ button.linkish {
 .xp-overlay-label { opacity: 0.7; font-size: 0.85em; margin-right: 0.15em; }
 .xp-overlay-eta { font-weight: 700; }
 .overlay-shell[data-overlay-id="xp"] .overlay-body { overflow: hidden; }
+.overlay-shell[data-overlay-id="xp"][data-xp-view="both"] .overlay-body { overflow: auto; }
