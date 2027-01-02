@@ -21,6 +21,24 @@ test('the tray notice is shown once the first time the app stays open', () => {
   assert.match(lifecycle.TRAY_NOTICE, /Open EQ Legends BiS/)
 })
 
+test('renderer focus returns to the window and its webContents', () => {
+  const calls = []
+  const win = {
+    isDestroyed: () => false,
+    focus: () => calls.push('win'),
+    webContents: {
+      isDestroyed: () => false,
+      focus: () => calls.push('contents'),
+    },
+  }
+  assert.equal(lifecycle.restoreRendererFocus(win), true)
+  assert.deepEqual(calls, ['win', 'contents'])
+  assert.equal(lifecycle.restoreRendererFocus(null), false)
+  const main = fs.readFileSync(path.join(__dirname, 'main.js'), 'utf8')
+  assert.match(main, /restoreRendererFocus/)
+  assert.equal(main.includes('dialog.showOpenDialog({'), false)
+})
+
 test('revealing a window restores, shows, and focuses it', () => {
   const calls = []
   const win = {

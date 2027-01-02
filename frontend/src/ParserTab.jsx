@@ -1216,6 +1216,7 @@ export default function ParserTab({
   const [roster, setRoster] = useState(emptyRoster)
   const [retentionDays, setRetentionDays] = useState(0)
   const [historyBusy, setHistoryBusy] = useState(false)
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false)
   const [fightsTruncated, setFightsTruncated] = useState(false)
   const [timeline, setTimeline] = useState(null)
   const [timelineStatus, setTimelineStatus] = useState('idle')
@@ -1583,15 +1584,22 @@ export default function ParserTab({
     }
   }
 
-  const onClearHistory = async () => {
+  const onClearHistory = () => {
     if (!selected?.character) return
-    const label = selected.character
-    if (typeof window !== 'undefined' && typeof window.confirm === 'function') {
-      const ok = window.confirm(
-        `Clear saved fights for ${label}? Pet assignments, dismissals, and the group allowlist stay. Other characters stay.`,
-      )
-      if (!ok) return
+    setConfirmClearHistory(true)
+  }
+
+  const cancelClearHistory = () => {
+    setConfirmClearHistory(false)
+  }
+
+  const confirmClearHistoryNow = async () => {
+    if (!selected?.character) {
+      setConfirmClearHistory(false)
+      return
     }
+    const label = selected.character
+    setConfirmClearHistory(false)
     setHistoryBusy(true)
     setNotice('')
     try {
@@ -1623,6 +1631,7 @@ export default function ParserTab({
   }
 
   return (
+    <>
     <ParserPanel
       loadout={loadout}
       onManageOverlays={onManageOverlays}
@@ -1848,5 +1857,29 @@ export default function ParserTab({
       onClearHistory={onClearHistory}
       historyBusy={historyBusy}
     />
+    {confirmClearHistory ? (
+      <div className="modal-backdrop" onClick={cancelClearHistory} role="presentation">
+        <div
+          className="modal"
+          onClick={(event) => event.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Clear saved fights"
+          data-testid="parser-clear-history-confirm"
+        >
+          <h2>Clear saved fights</h2>
+          <p className="muted" style={{ marginTop: 0 }}>
+            Clear saved fights for {selected?.character || 'this character'}? Pet assignments, dismissals, and the group allowlist stay. Other characters stay.
+          </p>
+          <div className="modal-actions">
+            <button type="button" onClick={cancelClearHistory}>Cancel</button>
+            <button type="button" className="primary" data-testid="parser-clear-history-confirm-ok" onClick={confirmClearHistoryNow}>
+              Clear this character
+            </button>
+          </div>
+        </div>
+      </div>
+    ) : null}
+    </>
   )
 }

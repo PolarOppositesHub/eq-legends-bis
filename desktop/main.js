@@ -439,7 +439,9 @@ function showMainUi() {
   appUiShown = true;
   // Origin is http://127.0.0.1:<port>/ and the port changes every launch, so
   // localStorage does not survive relaunch. Working session is userData instead.
-  mainWindow.loadURL(`http://127.0.0.1:${apiPort}/`).catch((e) => {
+  mainWindow.loadURL(`http://127.0.0.1:${apiPort}/`).then(() => {
+    lifecycle.restoreRendererFocus(mainWindow);
+  }).catch((e) => {
     console.error('[eq] load UI', e);
   });
   setupUpdater();
@@ -621,6 +623,7 @@ function setupUpdater() {
         cancelId: 1,
         noLink: true,
       });
+      lifecycle.restoreRendererFocus(mainWindow);
       if (response !== 0) return;
       try {
         autoUpdater.autoDownload = true;
@@ -630,6 +633,7 @@ function setupUpdater() {
           ? '\n\nPortable builds may need a manual re-download of EQ-Legends-BiS-*-portable.exe from the GitHub release.'
           : '';
         dialog.showErrorBox('Update download failed', String(e && e.message ? e.message : e) + extra);
+        lifecycle.restoreRendererFocus(mainWindow);
       }
     });
 
@@ -644,6 +648,7 @@ function setupUpdater() {
         cancelId: 1,
         noLink: true,
       });
+      lifecycle.restoreRendererFocus(mainWindow);
       if (response === 0) {
         setImmediate(() => autoUpdater.quitAndInstall(false, true));
       }
@@ -1224,12 +1229,13 @@ ipcMain.handle('eq:overlay-reset-bounds', async (_evt, args) => {
 ipcMain.handle('eq:pick-eq-log-file', async () => {
   const settings = readSettings();
   const folder = settings.eqInstallFolder || '';
-  const result = await dialog.showOpenDialog({
+  const result = await dialog.showOpenDialog(mainWindow || undefined, {
     title: 'Choose an EQ log file',
     defaultPath: folder ? path.join(folder, 'Logs') : undefined,
     properties: ['openFile'],
     filters: [{ name: 'EQ logs', extensions: ['txt'] }],
   });
+  lifecycle.restoreRendererFocus(mainWindow);
   if (result.canceled || !result.filePaths || !result.filePaths[0]) return { path: '' };
   return { path: result.filePaths[0] };
 });
@@ -1249,11 +1255,12 @@ ipcMain.handle('eq:overlay-state', async () => {
 });
 
 ipcMain.handle('eq:pick-sound-file', async () => {
-  const result = await dialog.showOpenDialog({
+  const result = await dialog.showOpenDialog(mainWindow || undefined, {
     title: 'Choose a .wav or .mp3',
     properties: ['openFile'],
     filters: [{ name: 'Sound', extensions: ['wav', 'mp3'] }],
   });
+  lifecycle.restoreRendererFocus(mainWindow);
   if (result.canceled || !result.filePaths || !result.filePaths[0]) return { ok: false, canceled: true };
   return { ok: true, path: result.filePaths[0] };
 });
@@ -1524,6 +1531,7 @@ ipcMain.handle('eq:pick-eq-install-folder', async () => {
     properties: ['openDirectory'],
     defaultPath,
   });
+  lifecycle.restoreRendererFocus(mainWindow);
   if (result.canceled || !result.filePaths || !result.filePaths[0]) {
     return { ok: false, canceled: true, message: 'Folder selection canceled.' };
   }
@@ -2030,10 +2038,11 @@ ipcMain.handle('eq:sync-touch', async () => {
 ipcMain.handle('eq:sync-now', async () => runSync('now'));
 
 ipcMain.handle('eq:pick-sync-folder', async () => {
-  const result = await dialog.showOpenDialog({
+  const result = await dialog.showOpenDialog(mainWindow || undefined, {
     title: 'Choose a sync folder',
     properties: ['openDirectory', 'createDirectory'],
   });
+  lifecycle.restoreRendererFocus(mainWindow);
   if (result.canceled || !result.filePaths || !result.filePaths[0]) return { ok: false, canceled: true };
   const folder = result.filePaths[0];
   startSyncWatch(folder);

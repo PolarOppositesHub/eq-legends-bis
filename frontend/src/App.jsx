@@ -33,6 +33,7 @@ import {
 } from './api.js'
 import { KeepAdvisorPanel } from './KeepAdvisorPanel.jsx'
 import LoadingOverlay from './LoadingOverlay.jsx'
+import { blockingLoadJobs } from './loadJobs.js'
 import {
   APP_HELP,
   THEME_OPTIONS,
@@ -3555,12 +3556,14 @@ export default function App() {
     })
   }, [wishCharacter])
 
+  const blockingJobs = blockingLoadJobs(loadJobs)
+
   return (
     <div className="app" data-workspace-ready={sessionReady ? '1' : '0'} data-active-tab={tab} data-active-workspace={activeWorkspace.id} data-leaf-tabs={navItems.length}>
       <SyncBridge snapshot={syncSnapshot} onApply={applySync} enabled={sessionReady} />
       <LoadingOverlay
-        open={loadJobs.length > 0}
-        jobs={loadJobs}
+        open={blockingJobs.length > 0}
+        jobs={blockingJobs}
         funnyTips={uiSettings.funnyLoadingTips !== false}
         light={parserBusy}
       />
