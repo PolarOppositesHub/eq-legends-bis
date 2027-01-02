@@ -37,6 +37,23 @@ function revealWindow(win) {
   return { action: 'focus' }
 }
 
+/**
+ * Native dialogs and the splash page can leave the renderer without keyboard
+ * focus on Windows. Put focus back on the window and its webContents.
+ */
+function restoreRendererFocus(win) {
+  if (!win || (typeof win.isDestroyed === 'function' && win.isDestroyed())) return false
+  try {
+    if (typeof win.focus === 'function') win.focus()
+  } catch (_) { /* ignore */ }
+  try {
+    const contents = win.webContents
+    if (contents && typeof contents.isDestroyed === 'function' && contents.isDestroyed()) return false
+    if (contents && typeof contents.focus === 'function') contents.focus()
+  } catch (_) { /* ignore */ }
+  return true
+}
+
 /** Windows fallback so an orphaned python child does not stay alive. */
 function taskkillArgs(pid) {
   return ['/PID', String(pid), '/T', '/F']
@@ -146,6 +163,7 @@ module.exports = {
   shouldMinimizeToTray,
   shouldShowTrayNotice,
   revealWindow,
+  restoreRendererFocus,
   taskkillArgs,
   shouldReclaimSidecar,
   listenerPidFromListing,
